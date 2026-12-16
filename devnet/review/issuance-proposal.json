@@ -1,0 +1,386 @@
+{
+  "rules": {
+    "name": "QBX economic proposal 1",
+    "status": "review-only",
+    "mainnetReady": false,
+    "activation": null,
+    "genesis": null,
+    "networkId": null,
+    "productionKeys": 0,
+    "carryOverFromTestnets": false,
+    "atomPerQBX": "100000000",
+    "capAtoms": "2100000000000000",
+    "initialAllocationAtoms": "0",
+    "firstGroupSubsidyAtoms": "5000000000",
+    "groupBlocks": "60",
+    "targetSeconds": 10,
+    "blocksPerEra": "12600000",
+    "payingEras": 33,
+    "lastPayingHeight": "415800000",
+    "scheduledAtoms": "2099999997690000",
+    "unissuedAtoms": "2310000",
+    "subsidy": "floor(j*R/60)-floor((j-1)*R/60), j=1..12600000, R=5000000000 >> era",
+    "feePolicy": "Core 0.7 fees-1 payable to producing node",
+    "limits": {
+      "transactions": 64,
+      "encodedBytes": 983040,
+      "actionBytes": 512
+    }
+  },
+  "sha256": "e3ea0f4601db27cfd56593050b892659156d3d13c471a7a3e90039c6676d6c2b",
+  "boundaries": [
+    {
+      "era": 0,
+      "start": "1",
+      "end": "12600000",
+      "perGroup": "5000000000",
+      "cumulative": "1050000000000000"
+    },
+    {
+      "era": 1,
+      "start": "12600001",
+      "end": "25200000",
+      "perGroup": "2500000000",
+      "cumulative": "1575000000000000"
+    },
+    {
+      "era": 2,
+      "start": "25200001",
+      "end": "37800000",
+      "perGroup": "1250000000",
+      "cumulative": "1837500000000000"
+    },
+    {
+      "era": 3,
+      "start": "37800001",
+      "end": "50400000",
+      "perGroup": "625000000",
+      "cumulative": "1968750000000000"
+    },
+    {
+      "era": 4,
+      "start": "50400001",
+      "end": "63000000",
+      "perGroup": "312500000",
+      "cumulative": "2034375000000000"
+    },
+    {
+      "era": 5,
+      "start": "63000001",
+      "end": "75600000",
+      "perGroup": "156250000",
+      "cumulative": "2067187500000000"
+    },
+    {
+      "era": 6,
+      "start": "75600001",
+      "end": "88200000",
+      "perGroup": "78125000",
+      "cumulative": "2083593750000000"
+    },
+    {
+      "era": 7,
+      "start": "88200001",
+      "end": "100800000",
+      "perGroup": "39062500",
+      "cumulative": "2091796875000000"
+    },
+    {
+      "era": 8,
+      "start": "100800001",
+      "end": "113400000",
+      "perGroup": "19531250",
+      "cumulative": "2095898437500000"
+    },
+    {
+      "era": 9,
+      "start": "113400001",
+      "end": "126000000",
+      "perGroup": "9765625",
+      "cumulative": "2097949218750000"
+    },
+    {
+      "era": 10,
+      "start": "126000001",
+      "end": "138600000",
+      "perGroup": "4882812",
+      "cumulative": "2098974609270000"
+    },
+    {
+      "era": 11,
+      "start": "138600001",
+      "end": "151200000",
+      "perGroup": "2441406",
+      "cumulative": "2099487304530000"
+    },
+    {
+      "era": 12,
+      "start": "151200001",
+      "end": "163800000",
+      "perGroup": "1220703",
+      "cumulative": "2099743652160000"
+    },
+    {
+      "era": 13,
+      "start": "163800001",
+      "end": "176400000",
+      "perGroup": "610351",
+      "cumulative": "2099871825870000"
+    },
+    {
+      "era": 14,
+      "start": "176400001",
+      "end": "189000000",
+      "perGroup": "305175",
+      "cumulative": "2099935912620000"
+    },
+    {
+      "era": 15,
+      "start": "189000001",
+      "end": "201600000",
+      "perGroup": "152587",
+      "cumulative": "2099967955890000"
+    },
+    {
+      "era": 16,
+      "start": "201600001",
+      "end": "214200000",
+      "perGroup": "76293",
+      "cumulative": "2099983977420000"
+    },
+    {
+      "era": 17,
+      "start": "214200001",
+      "end": "226800000",
+      "perGroup": "38146",
+      "cumulative": "2099991988080000"
+    },
+    {
+      "era": 18,
+      "start": "226800001",
+      "end": "239400000",
+      "perGroup": "19073",
+      "cumulative": "2099995993410000"
+    },
+    {
+      "era": 19,
+      "start": "239400001",
+      "end": "252000000",
+      "perGroup": "9536",
+      "cumulative": "2099997995970000"
+    },
+    {
+      "era": 20,
+      "start": "252000001",
+      "end": "264600000",
+      "perGroup": "4768",
+      "cumulative": "2099998997250000"
+    },
+    {
+      "era": 21,
+      "start": "264600001",
+      "end": "277200000",
+      "perGroup": "2384",
+      "cumulative": "2099999497890000"
+    },
+    {
+      "era": 22,
+      "start": "277200001",
+      "end": "289800000",
+      "perGroup": "1192",
+      "cumulative": "2099999748210000"
+    },
+    {
+      "era": 23,
+      "start": "289800001",
+      "end": "302400000",
+      "perGroup": "596",
+      "cumulative": "2099999873370000"
+    },
+    {
+      "era": 24,
+      "start": "302400001",
+      "end": "315000000",
+      "perGroup": "298",
+      "cumulative": "2099999935950000"
+    },
+    {
+      "era": 25,
+      "start": "315000001",
+      "end": "327600000",
+      "perGroup": "149",
+      "cumulative": "2099999967240000"
+    },
+    {
+      "era": 26,
+      "start": "327600001",
+      "end": "340200000",
+      "perGroup": "74",
+      "cumulative": "2099999982780000"
+    },
+    {
+      "era": 27,
+      "start": "340200001",
+      "end": "352800000",
+      "perGroup": "37",
+      "cumulative": "2099999990550000"
+    },
+    {
+      "era": 28,
+      "start": "352800001",
+      "end": "365400000",
+      "perGroup": "18",
+      "cumulative": "2099999994330000"
+    },
+    {
+      "era": 29,
+      "start": "365400001",
+      "end": "378000000",
+      "perGroup": "9",
+      "cumulative": "2099999996220000"
+    },
+    {
+      "era": 30,
+      "start": "378000001",
+      "end": "390600000",
+      "perGroup": "4",
+      "cumulative": "2099999997060000"
+    },
+    {
+      "era": 31,
+      "start": "390600001",
+      "end": "403200000",
+      "perGroup": "2",
+      "cumulative": "2099999997480000"
+    },
+    {
+      "era": 32,
+      "start": "403200001",
+      "end": "415800000",
+      "perGroup": "1",
+      "cumulative": "2099999997690000"
+    }
+  ],
+  "vectors": [
+    {
+      "height": "0",
+      "subsidy": "0",
+      "fees": "0",
+      "producer": "0",
+      "issued": "0",
+      "remaining": "2099999997690000"
+    },
+    {
+      "height": "1",
+      "subsidy": "83333333",
+      "fees": "0",
+      "producer": "83333333",
+      "issued": "83333333",
+      "remaining": "2099999914356667"
+    },
+    {
+      "height": "2",
+      "subsidy": "83333333",
+      "fees": "0",
+      "producer": "83333333",
+      "issued": "166666666",
+      "remaining": "2099999831023334"
+    },
+    {
+      "height": "3",
+      "subsidy": "83333334",
+      "fees": "0",
+      "producer": "83333334",
+      "issued": "250000000",
+      "remaining": "2099999747690000"
+    },
+    {
+      "height": "59",
+      "subsidy": "83333333",
+      "fees": "0",
+      "producer": "83333333",
+      "issued": "4916666666",
+      "remaining": "2099995081023334"
+    },
+    {
+      "height": "60",
+      "subsidy": "83333334",
+      "fees": "0",
+      "producer": "83333334",
+      "issued": "5000000000",
+      "remaining": "2099994997690000"
+    },
+    {
+      "height": "61",
+      "subsidy": "83333333",
+      "fees": "0",
+      "producer": "83333333",
+      "issued": "5083333333",
+      "remaining": "2099994914356667"
+    },
+    {
+      "height": "3153600",
+      "subsidy": "83333334",
+      "fees": "0",
+      "producer": "83333334",
+      "issued": "262800000000000",
+      "remaining": "1837199997690000"
+    },
+    {
+      "height": "12599999",
+      "subsidy": "83333333",
+      "fees": "0",
+      "producer": "83333333",
+      "issued": "1049999916666666",
+      "remaining": "1050000081023334"
+    },
+    {
+      "height": "12600000",
+      "subsidy": "83333334",
+      "fees": "0",
+      "producer": "83333334",
+      "issued": "1050000000000000",
+      "remaining": "1049999997690000"
+    },
+    {
+      "height": "12600001",
+      "subsidy": "41666666",
+      "fees": "0",
+      "producer": "41666666",
+      "issued": "1050000041666666",
+      "remaining": "1049999956023334"
+    },
+    {
+      "height": "415799999",
+      "subsidy": "0",
+      "fees": "0",
+      "producer": "0",
+      "issued": "2099999997689999",
+      "remaining": "1"
+    },
+    {
+      "height": "415800000",
+      "subsidy": "1",
+      "fees": "0",
+      "producer": "1",
+      "issued": "2099999997690000",
+      "remaining": "0"
+    },
+    {
+      "height": "415800001",
+      "subsidy": "0",
+      "fees": "0",
+      "producer": "0",
+      "issued": "2099999997690000",
+      "remaining": "0"
+    },
+    {
+      "height": "415800001",
+      "subsidy": "0",
+      "fees": "268",
+      "producer": "268",
+      "issued": "2099999997690000",
+      "remaining": "0"
+    }
+  ]
+}

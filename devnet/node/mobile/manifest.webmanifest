@@ -1,0 +1,41 @@
+{
+  "id": "/",
+  "name": "QBX Local Testnet",
+  "short_name": "QBX Testnet",
+  "description": "Local QBX 0.5 wallet and block explorer for test coins only.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Test wallet",
+      "url": "/#wallet"
+    },
+    {
+      "name": "Block explorer",
+      "url": "/#explorer"
+    }
+  ]
+}

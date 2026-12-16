@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="en" data-local="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="color-scheme" content="dark" />
+    <title>QBX Studio · Core 0.7</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        --bg: #090909;
+        --card: #111111;
+        --line: #323232;
+        --muted: #b5b5b2;
+        --fg: #f7f6f3;
+        --mint: #ff813f;
+        --purple: #ffa878;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          15px/1.55 Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          "Noto Sans CJK SC",
+          sans-serif;
+      }
+      body,
+      h1,
+      h2,
+      p,
+      pre {
+        margin: 0;
+      }
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header,
+      footer {
+        border-bottom: 1px solid var(--line);
+        background: #090909e6;
+      }
+      main,
+      .wrap {
+        max-width: 1136px;
+        margin: auto;
+        padding: 0 28px;
+      }
+      .row,
+      .wrap,
+      .pair,
+      .tabs,
+      .btns {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .wrap,
+      .pair {
+        justify-content: space-between;
+      }
+      .wrap {
+        min-height: 74px;
+      }
+      .brand {
+        font-weight: 760;
+        letter-spacing: -0.8px;
+        font-size: 21px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .brand span {
+        color: var(--muted);
+        font-weight: 500;
+        letter-spacing: 0;
+        border-left: 1px solid var(--line);
+        padding-left: 12px;
+      }
+      .brand svg {
+        width: 32px;
+        height: 36px;
+      }
+      .eyebrow,
+      small,
+      .badge,
+      code,
+      pre,
+      output {
+        font-family: var(--mono);
+      }
+      .eyebrow,
+      small,
+      .badge {
+        font-size: 12px;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+      }
+      .badge {
+        color: var(--mint);
+        background: #211913;
+        border: 1px solid #533624;
+        padding: 5px 10px;
+        border-radius: 20px;
+        letter-spacing: 0.025em;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .badge:before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: currentColor;
+        border-radius: 50%;
+      }
+      button,
+      input,
+      textarea,
+      select,
+      .button {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #414141;
+        border-radius: 9px;
+        padding: 11px 14px;
+        background: #191919;
+        min-height: 44px;
+        min-width: 0;
+      }
+      button,
+      .button {
+        cursor: pointer;
+        font-weight: 600;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+      }
+      button:hover,
+      .button:hover {
+        background: #292929;
+        border-color: #757575;
+      }
+      .primary,
+      .primary:hover {
+        color: #110a06;
+        background: var(--mint);
+        border-color: transparent;
+      }
+      .primary:hover {
+        background: #ffab76;
+      }
+      button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: 3px;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        margin-top: 7px;
+        color: var(--fg);
+        background: #0e0e0e;
+        font: 15px/1.55 var(--mono);
+        letter-spacing: 0;
+      }
+      select {
+        font-family: inherit;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 115px;
+      }
+      h1 {
+        font-size: clamp(34px, 4.6vw, 52px);
+        font-weight: 720;
+        letter-spacing: -0.045em;
+        line-height: 1.13;
+        margin: 10px 0 12px;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.025em;
+      }
+      p {
+        color: var(--muted);
+      }
+      .hero {
+        position: relative;
+        padding: 38px 0 32px;
+      }
+      .hero p {
+        max-width: 690px;
+      }
+      .hero .eyebrow {
+        color: var(--mint);
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .tabs button {
+        flex-wrap: wrap;
+        padding: 16px;
+        background: #141414a8;
+        border-color: #383838;
+        justify-content: flex-start;
+        gap: 14px;
+        color: #c7c6c3;
+      }
+      .tabs svg {
+        width: 23px;
+        height: 23px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.55;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .tabs button[aria-pressed="true"] {
+        color: var(--mint);
+        border-color: #ff752c;
+        background: #281911;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.18fr 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .layout > * {
+        min-width: 0;
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 25px;
+      }
+      .panel + .panel,
+      .top {
+        margin-top: 18px;
+      }
+      .panel h2 + p {
+        margin-top: 6px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px;
+      }
+      .fields label {
+        min-width: 0;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      label {
+        display: block;
+        color: #d2d2ce;
+        font-weight: 500;
+        font-size: 14px;
+      }
+      #fields {
+        margin: 21px 0 8px;
+      }
+      #hint,
+      #warning,
+      .note,
+      #notice {
+        font-size: 13px;
+        margin: 12px 0 0;
+        overflow-wrap: anywhere;
+      }
+      #warning,
+      .warn {
+        color: #ffcb86;
+      }
+      .divider {
+        height: 1px;
+        background: var(--line);
+        margin: 20px 0;
+      }
+      .amount {
+        color: var(--mint);
+        font-size: 17px;
+      }
+      .preview {
+        position: relative;
+        background: var(--card);
+        overflow: hidden;
+        padding: 21px;
+        border-radius: 12px;
+        border: 1px solid #383838;
+        margin: 18px 0;
+      }
+      .preview strong {
+        display: block;
+        position: relative;
+        font-size: 25px;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        margin-top: 8px;
+        max-width: 75%;
+        overflow-wrap: anywhere;
+      }
+      .preview small {
+        color: #ffaa78;
+      }
+      .preview svg {
+        position: absolute;
+        width: 136px;
+        right: -14px;
+        top: -8px;
+      }
+      .preview span {
+        display: block;
+        position: relative;
+        color: #bbbab8;
+        font-family: var(--mono);
+        margin-top: 6px;
+        max-width: 77%;
+        overflow-wrap: anywhere;
+      }
+      pre,
+      .code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        line-height: 1.65;
+        color: #e3e3df;
+        background: #0b0b0b;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #383838;
+      }
+      .btns {
+        margin-top: 18px;
+      }
+      .btns > * {
+        flex: 1;
+      }
+      .pair p {
+        font-size: 14px;
+      }
+      a {
+        color: var(--mint);
+      }
+      .mini {
+        font-size: 13px;
+        padding: 7px 12px;
+        min-height: 37px;
+      }
+      .cmd {
+        margin-top: 12px;
+        display: block;
+      }
+      .note a {
+        margin-left: 4px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--purple);
+        font-size: 13px;
+      }
+      summary + pre {
+        margin-top: 10px;
+      }
+      #notice {
+        color: var(--mint);
+      }
+      #local code,
+      .break {
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      #local code {
+        font-size: 13px;
+        color: var(--mint);
+      }
+      #holdings {
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      #portfolioBalance {font: 600 18px var(--mono); color: var(--mint)}
+      #portfolioStatus {margin: 6px 0 12px}
+      #assetRows {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr));
+        max-height: 390px;
+        overflow: auto;
+        padding: 3px;
+      }
+      .holding {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .holding strong {font: 600 17px/1.6 var(--mono)}
+      .holding p {font-size: 14px}
+      .holding summary {font-size: 14px; padding: 8px 0}
+      .holding .mini, #assetPages .mini {min-height: 44px; font-size: 14px}
+      .holding .row {gap: 8px; margin-top: 8px}
+      .holding .row button {flex: 1 1 auto}
+      .holding .locked {color: #ffcb86}
+      #assetPages {margin-top: 12px}
+      #registry {
+        max-height: 450px;
+        overflow: auto;
+      }
+      #registry details {
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+      }
+      #registry summary {
+        overflow-wrap: anywhere;
+      }
+      #registry button {
+        margin: 8px 8px 0 0;
+      }
+      #guide {
+        margin: 20px 0 40px;
+      }
+      #guide p {
+        max-width: 88ch;
+      }
+      footer {
+        border: 0;
+        border-top: 1px solid var(--line);
+        padding: 22px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #refresh {
+        margin-left: auto;
+      }
+      #local {
+        margin: 0 0 18px;
+      }
+      .flags {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .ico {
+        height: 18px;
+        width: 18px;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        fill: none;
+      }
+      .tiny {
+        font-size: 12px;
+        color: var(--muted);
+        font-family: var(--mono);
+      }
+      @media (max-width: 780px) {
+        main,
+        .wrap {
+          padding: 0 16px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .tabs {
+          grid-template-columns: 1fr 1fr;
+        }
+        .tabs button {
+          padding: 11px;
+          gap: 8px;
+          font-size: 14px;
+        }
+        .tabs svg {
+          width: 19px;
+          height: 19px;
+        }
+        .hero {
+          padding: 26px 0 22px;
+        }
+        .panel {
+          padding: 18px;
+          border-radius: 12px;
+        }
+        .brand {
+          font-size: 18px;
+          gap: 7px;
+        }
+        .brand span {
+          padding-left: 8px;
+        }
+        .wrap {
+          min-height: 62px;
+        }
+        .badge {
+          font-size: 10px;
+        }
+        .flags {
+          gap: 7px;
+        }
+        .brand svg {
+          width: 26px;
+        }
+        .mini {
+          padding: 6px 9px;
+        }
+        input,
+        textarea,
+        select {
+          font-size: 16px;
+        }
+        .btns {
+          align-items: stretch;
+        }
+        .btns > * {
+          min-width: 110px;
+        }
+        .pair {
+          gap: 8px;
+        }
+        .fields {
+          gap: 14px;
+        }
+        #guide {
+          margin-bottom: 25px;
+        }
+        .tiny {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 410px) {
+        .brand span {
+          display: none;
+        }
+        .fields {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .flags {
+          gap: 6px;
+        }
+        .tabs button {
+          font-size: 13px;
+        }
+        .btns > * {
+          flex: auto;
+        }
+      }
+      #program {min-height: 10em; font-size: 16px; line-height: 1.65; color: #fed3ba}
+      #vmStats {font: 14px/1.6 var(--mono); color: var(--mint); overflow-wrap: anywhere}
+      #vmBuild > * {margin-top: 12px}
+      #vmBuild summary, #vmSection .note, #vmHelp, #vmSource {font-size: 14px}
+      #vmSection .btns {margin-top: 12px}
+      #vmCalls {min-height: 5em; overflow-wrap: anywhere}
+      #vmChecks {margin-top: 12px}
+      #vmChecks summary {font-size:14px}
+      #vmStatus.matched {color:var(--mint)}
+      #vmSteps p {overflow-wrap:anywhere}
+      #vmSection button {min-width:110px}
+      #vmRun {border-color: #b56435; color: #ffb388}
+      #vmSteps {display:grid; gap:8px; max-height:380px; overflow:auto; margin-top:10px}
+      #vmSteps .holding {font-size:14px}
+      #vmSteps code {font-size: 15px; color: #fed3ba}
+      .brand {letter-spacing:.025em}
+      .brand span {font:400 14px var(--mono)}
+      h1 {letter-spacing:-.045em}
+      .hero {border-bottom:1px solid var(--line);margin-bottom:20px}
+      .eyebrow {color:var(--mint);letter-spacing:.1em}
+      input,select,.button,button {border-radius:5px}
+      :focus-visible {outline:2px solid var(--mint);outline-offset:3px}
+      @media(prefers-reduced-motion:no-preference) {
+        .tabs button {transition:background .16s, border-color .16s, transform .16s}
+        .tabs button:active {transform:translateY(2px)}
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" id="home" href="/#downloads"
+          ><svg viewBox="0 0 64 64" fill="#ff702e" aria-hidden="true"><path d="M20 3H42L58 19V41L52 47L45 40L48 37V23L38 13H24L13 24V38L24 49H34L44 59H20L3 42V20Z M25 29H38L63 54H50Z"/></svg
+          >QBX <span>Studio</span></a
+        >
+        <div class="flags">
+          <span class="badge" id="mode"></span
+          ><button class="mini" id="lang">简体中文</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <span class="eyebrow">QBX STUDIO &nbsp; / &nbsp; CORE 0.7</span>
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+      </section>
+      <section class="panel" id="local" hidden>
+        <div class="pair">
+          <h2 id="wallet"></h2>
+          <button class="mini" id="refresh"></button>
+        </div>
+        <code id="address"></code>
+        <p id="health" class="note"></p>
+        <div class="btns">
+          <button id="copyaddr"></button><button id="mine"></button>
+          <button id="import"></button
+          ><input
+            id="upload"
+            type="file"
+            accept=".json,application/json"
+            hidden
+          />
+        </div>
+        <div id="holdings">
+          <div class="pair">
+            <h2 id="portfolioTitle"></h2>
+            <output id="portfolioBalance"></output>
+          </div>
+          <p class="note" role="status" id="portfolioStatus"></p>
+          <div id="assetRows"></div>
+          <div class="pair" id="assetPages" hidden>
+            <button class="mini" id="previousAssets"></button>
+            <span class="tiny" id="assetPage"></span>
+            <button class="mini" id="nextAssets"></button>
+          </div>
+        </div>
+      </section>
+      <nav class="tabs" id="tabs"></nav>
+      <div class="layout">
+        <section class="panel">
+          <div class="pair">
+            <h2 id="heading"></h2>
+            <small id="standard"></small>
+          </div>
+          <div class="divider"></div>
+          <label
+            ><span id="what"></span
+            ><select id="actions"></select
+          ></label>
+          <div id="fields" class="fields"></div>
+          <p id="hint"></p>
+          <p id="warning" role="alert"></p>
+          <div id="vmBuild" hidden>
+            <p id="vmStats" role="status"></p>
+            <details>
+              <summary id="vmCodeLabel"></summary>
+              <pre id="vmCode"></pre>
+            </details>
+            <details>
+              <summary id="vmHelpLabel"></summary>
+              <p class="note" id="vmHelp"></p>
+            </details>
+            <button id="vmSource" class="mini"></button>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="pair">
+            <h2 id="review"></h2>
+            <span class="tiny">ML-DSA-87</span>
+          </div>
+          <div class="preview">
+            <svg viewBox="0 0 150 150" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="l" x2="1" y2="1">
+                  <stop stop-color="#ffa962" />
+                  <stop offset="1" stop-color="#ee5416" />
+                </linearGradient>
+                <g id="ring" stroke="url(#l)">
+                  <path
+                    d="M75 26 132 56 75 86 18 56Z"
+                    fill="#984220"
+                    fill-opacity=".29"
+                  />
+                  <path d="M18 56V64L75 94 132 64V56M75 86V94" />
+                </g>
+              </defs>
+              <use href="#ring" y="33" opacity=".35" />
+              <use href="#ring" y="22" opacity=".6" />
+              <use href="#ring" y="11" opacity=".8" />
+              <use href="#ring" />
+              <path
+                d="m50 56 25-13 25 13-25 13Z"
+                stroke="#ff8a45"
+                fill="#ff8a45"
+                fill-opacity=".12"
+              /></svg
+            ><small id="kind"></small><strong id="headline"></strong
+            ><span id="detail"></span>
+          </div>
+          <div class="pair">
+            <p id="feeLabel"></p>
+            <output id="fee" class="amount"></output>
+          </div>
+          <div class="pair top">
+            <p id="debitLabel"></p>
+            <output id="debit"></output>
+          </div>
+          <div class="divider"></div>
+          <details>
+            <summary id="dataLabel"></summary>
+            <pre id="data"></pre>
+          </details>
+          <div class="btns">
+            <button class="primary" id="submit"></button
+            ><button id="save"></button>
+          </div>
+          <p class="note" id="safety"></p>
+          <div id="notice" role="status" aria-live="polite"></div>
+          <div id="vmSection" hidden>
+            <div class="divider"></div>
+            <div class="pair">
+              <h2 id="vmTitle"></h2>
+              <small>VM1</small>
+            </div>
+            <p class="note" id="vmIntro"></p>
+            <div class="fields top">
+              <label><span id="vmHeightLabel"></span>
+                <input id="vmHeight" inputmode="numeric" value="125" maxlength="16" autocomplete="off" />
+              </label>
+              <label><span id="vmFundsLabel"></span>
+                <input id="vmFunds" inputmode="numeric" value="0" maxlength="16" autocomplete="off" />
+              </label>
+              <label class="wide"><span id="vmRoleLabel"></span>
+                <select id="vmRole">
+                  <option value="owner" id="vmOwner"></option>
+                  <option value="guest" id="vmGuest"></option>
+                </select>
+              </label>
+              <label class="wide"><span id="vmCallsLabel"></span>
+                <textarea dir="ltr" spellcheck="false" id="vmCalls" rows="3" maxlength="8192" autocomplete="off">25 0
+10 25</textarea>
+              </label>
+            </div>
+            <details id="vmChecks">
+              <summary id="vmChecksTitle"></summary>
+              <p class="note" id="vmChecksHelp"></p>
+              <pre dir="ltr">25 0 | slot0=25
+10 25 | slot0=35
+5 0 | revert=assertion slot0=35 fee=0</pre>
+            </details>
+            <div class="btns">
+              <button id="vmRun"></button>
+              <button id="vmExport" disabled></button>
+            </div>
+            <div class="btns">
+              <button id="vmRecord" disabled></button>
+              <button id="vmSaveChecks" disabled></button>
+            </div>
+            <p id="vmStatus" role="status" class="note"></p>
+            <div id="vmSteps"></div>
+          </div>
+        </section>
+      </div>
+      <section class="panel top" id="records" hidden>
+        <div class="pair">
+          <h2 id="registryTitle"></h2>
+          <select id="filters" style="width: auto"></select>
+        </div>
+        <p class="note" id="info"></p>
+        <div id="registry"></div>
+        <button class="mini" id="next" hidden></button>
+      </section>
+      <section class="panel" id="guide">
+        <h2 id="start"></h2>
+        <p id="instructions" class="note"></p>
+        <code class="cmd code" id="command"></code>
+        <div class="btns" id="links">
+          <a class="button" href="/QBX-Core-0.7.0.zip" download id="kit"></a
+          ><a class="button" href="/QBX-Core-0.7.0.sha256" download>SHA-256</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span id="private"></span><span>QBX-devnet-v7</span>
+      </div>
+    </footer>
+    <script>
+      "use strict";
+      /* VM-SHARED */
+    </script>
+    <script>
+      "use strict";
+      (() => {
+        const $ = (id) => document.getElementById(id);
+        const local = document.documentElement.dataset.local;
+        let zh = new URLSearchParams(location.search).get("lang") === "zh-CN",
+          group = 0,
+          op = "token",
+          plan = null,
+          busy = false,
+          last = "",
+          owner = "",
+          cursor = "",
+          page = null;
+        const t = (en, cn) => (zh ? cn : en);
+        const put = (key, text) => ($(key).textContent = text);
+        const make = (tag, text) => {
+          const el = document.createElement(tag);
+          el.textContent = text;
+          return el;
+        };
+        const groups = [
+          [
+            "Tokens",
+            "代币",
+            "QBX-20",
+            "M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0M3 6v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0",
+          ],
+          [
+            "NFTs",
+            "数字藏品",
+            "QBX-721",
+            "M12 2 21 7 21 17 12 22 3 17 3 7ZM3 7l9 5 9-5M12 12v10",
+          ],
+          [
+            "Contracts",
+            "智能合约",
+            "QBX VM 1",
+            "m7 6-5 6 5 6m10-12 5 6-5 6m-4-15-2 18",
+          ],
+          [
+            "Exchange",
+            "交易市场",
+            "P2P",
+            "M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4",
+          ],
+        ];
+        const ops = {
+          token: [0, "Create token", "创建代币", "name symbol decimals supply"],
+          transfer: [0, "Transfer tokens", "转移代币", "asset recipient units"],
+          burn: [0, "Burn tokens", "销毁代币", "asset units"],
+          approve: [
+            0,
+            "Set spending allowance",
+            "设置支出额度",
+            "asset spender current limit",
+          ],
+          spend: [
+            0,
+            "Use allowance",
+            "使用授权额度",
+            "asset owner recipient units",
+          ],
+          pay: [0, "Send test QBX", "发送测试 QBX", "recipient value"],
+          collection: [1, "Create collection", "创建系列", "name symbol cap"],
+          mint: [1, "Mint NFT", "铸造 NFT", "asset serial recipient digest"],
+          move: [1, "Transfer NFT", "转移 NFT", "asset serial recipient"],
+          delegate: [
+            1,
+            "Approve NFT transfer",
+            "授权转移 NFT",
+            "asset serial spender",
+          ],
+          deploy: [2, "Deploy contract", "部署合约", "name program"],
+          call: [2, "Call contract", "调用合约", "asset argA argB"],
+          fund: [2, "Deposit into contract", "向合约存入资金", "asset value"],
+          sell: [3, "List tokens", "挂单出售代币", "asset units price"],
+          list: [3, "List NFT", "挂单出售 NFT", "asset serial price"],
+          buy: [3, "Buy entire listing", "购买整笔挂单", "offer price"],
+          cancel: [3, "Cancel listing", "取消挂单", "offer"],
+        };
+        const labels = {
+          name: ["Name", "名称"],
+          symbol: ["Symbol", "代号"],
+          decimals: ["Decimal places", "小数位数"],
+          supply: ["Supply in base units", "发行量（最小单位）"],
+          cap: ["Maximum NFTs", "最大发行数量"],
+          asset: ["Asset or contract ID", "资产或合约 ID"],
+          offer: ["Listing ID", "挂单 ID"],
+          recipient: ["Recipient address", "收款地址"],
+          owner: ["Owner address", "持有人地址"],
+          spender: ["Approved address", "授权地址"],
+          current: ["Current allowance", "当前额度"],
+          limit: ["New allowance", "新额度"],
+          units: ["Token base units", "代币最小单位"],
+          serial: ["Serial number", "序列号"],
+          digest: ["Metadata SHA-256", "元数据 SHA-256"],
+          price: ["Total price in QBX base units", "总价（QBX 最小单位）"],
+          value: ["QBX base units", "QBX 最小单位"],
+          program: ["Source or VM1 instructions", "源码或 VM1 指令"],
+          argA: ["Argument A", "参数 A"],
+          argB: ["Argument B", "参数 B"],
+        };
+        const presets = [
+          ["Capped counter", "有上限的计数器",
+            "require owner\nrequire slot0 == b\nslot0 = min(slot0 + a, 1000)\nslot1 = height"],
+          ["Release after block 100", "区块高度 100 后释放",
+            "require owner\nrequire 100 < height\nrequire slot0 == 0\nrelease a\nslot0 = 1"],
+          ["Owner counter", "仅创建者可累加", "OWNER ASSERT GET0 A ADD SET0"],
+          ["Owner withdrawal", "创建者提款", "OWNER ASSERT A RELEASE"],
+          [
+            "One withdrawal after height 100",
+            "高度 100 后可提取一次",
+            "99 HEIGHT LT ASSERT OWNER ASSERT GET0 0 EQ ASSERT 1 SET0 A RELEASE",
+          ],
+          ["Public counter", "公开计数器", "GET0 A ADD SET0"],
+        ];
+        const numberKeys =
+          "decimals supply cap units serial price current limit value argA argB".split(
+            " ",
+          );
+        const rawKeys = "asset offer recipient spender owner digest".split(" ");
+        function fixed(units, places) {
+          const digits = String(units).padStart(places + 1, "0");
+          return places ? digits.slice(0, -places) + "." + digits.slice(-places) : digits;
+        }
+        const money = (n) => fixed(n, 8) + " QBX";
+        let rehearsal = null;
+        function diagnostic(e) {
+          const messages = {
+            "program length": ["Use up to 64 VM1 instructions.", "最多可用 64 条 VM1 指令。"],
+            "source size": ["Use up to 4,096 characters.", "最多可输入 4,096 个字符。"],
+            "empty program": ["Enter a program.", "请输入合约程序。"],
+            "unknown opcode": ["Unknown VM1 instruction. Check the syntax guide.", "未知 VM1 指令。请查阅语法说明。"],
+            "action fields": ["Use a 1–32 character Latin name starting with a letter or digit.", "名称限 1 至 32 个拉丁字符，以字母或数字开头。"],
+            "action size": ["Shorten the program or name to fit 512 encoded bytes.", "请缩短程序或名称，编码后最多 512 字节。"],
+            "stack depth": ["The stack holds at most 16 values.", "栈最多可存放 16 个值。"],
+            "stack underflow": ["Instruction needs more input values.", "指令缺少输入值。"],
+            "program result": ["Finish with an empty stack and at least one write, release or refund.", "结束时栈必须为空，且至少写入、释放或退还一次。"],
+            "integer": ["Use whole numbers from 0 to 9007199254740991 without leading zeros.", "请使用 0 至 9007199254740991 的整数，开头不能有多余的零。"],
+            "nesting": ["Reduce the nesting depth.", "请减少嵌套层数。"],
+            "operand": ["Expected a number, input, slot0–slot7 or min(…).", "此处需要数字、输入值、slot0 至 slot7 或 min(…)。"],
+            "comparison": ["Use one comparison per expression or add parentheses.", "每个表达式仅用一次比较，或加括号。"],
+            "statement": ["Start with require, slot0–slot7, release or refund.", "请以 require、slot0 至 slot7、release 或 refund 开头。"],
+            "trailing input": ["Write one statement per line.", "请每行写一条语句。"],
+            "calls": ["Enter 1–16 calls. Each line needs two whole numbers.", "输入 1 至 16 次调用，每行填写两个整数。"],
+            "check": ["Use a field once per line, for example slot0=25 or revert=assertion.", "每个字段每行仅可使用一次，例如 slot0=25 或 revert=assertion。"],
+            "last revert": ["Only the last call can expect a revert.", "只能在最后一次调用中预期回退。"],
+            "funds": ["Starting funds exceed the QBX limit.", "初始资金超出 QBX 上限。"],
+            "height": ["Use a positive starting height with room for all calls.", "起始高度必须为正数，并为全部调用留出高度空间。"],
+            "contract assertion": ["A required condition failed.", "未满足程序要求的条件。"],
+            "contract arithmetic": ["Calculation below zero or above the integer limit.", "计算结果小于零或超出整数上限。"],
+            "contract funds": ["The program tried to pay more than it holds.", "合约支出超过所持资金。"],
+          };
+          const prefix = e.line ? t("Line ", "行 ") + e.line + t(", column ", "，列 ") + e.column + " · " : "";
+          if (e.message.startsWith("expected "))
+            return prefix + t("Expected ", "此处需要 ") + e.message.slice(9);
+          return prefix + t(...(messages[e.message] ?? ["Check the program inputs.", "请核对程序输入。"]));
+        }
+        function clearRehearsal() {
+          rehearsal = null;
+          $("vmSteps").replaceChildren();
+          $("vmExport").disabled = $("vmRecord").disabled = $("vmSaveChecks").disabled = true;
+          $("vmStatus").className = "note";
+          put("vmStatus", "");
+        }
+        function showEditor() {
+          $("vmBuild").hidden = $("vmSection").hidden = op !== "deploy";
+          if (op !== "deploy") return;
+          put("vmCodeLabel", t("Compiled instructions", "编译后的指令"));
+          put("vmHelpLabel", t("Syntax and limits", "语法与限制"));
+          put("vmHelp", t(
+            "Write one statement per line. Use require, slot0 = … through slot7 = …, release or refund. Inputs are a, b, owner (1 for creator), height and funds. Use +, − (typed as -), *, <, ==, min(x,y) and parentheses. Add comments with #. You can also paste a complete VM1 instruction list instead.",
+            "每行一条语句。支持 require、slot0 = … 至 slot7 = …、release、refund。输入有 a、b、owner（创建者为 1）、height 和 funds。支持 +、-、*、<、==、min(x,y) 和括号。用 # 添加注释。也可改为粘贴完整的 VM1 指令列表。"));
+          put("vmSource", t("Save source", "保存源码"));
+          put("vmTitle", t("Test calls", "测试调用"));
+          put("vmIntro", t(
+            "Start with eight empty slots. Each line simulates one block. Values are in atoms. This test never submits a transaction.",
+            "从八个空存储槽开始。每行模拟一个区块。金额使用最小单位。测试不会提交交易。"));
+          put("vmHeightLabel", t("First block height", "起始区块高度"));
+          put("vmFundsLabel", t("Starting funds", "初始合约资金"));
+          put("vmRoleLabel", t("Caller", "调用方"));
+          put("vmOwner", t("Creator", "创建者"));
+          put("vmGuest", t("Another account", "其他账户"));
+          put("vmCallsLabel", t("A and B · one pair per line", "参数 A 和 B · 每行一组"));
+          put("vmChecksTitle", t("Check expected results", "检查预期结果"));
+          put("vmChecksHelp", t(
+            "After | check slot0–slot7, funds, balance, refund or fee. The final call can expect revert=assertion, revert=funds or revert=arithmetic. Record results fills in the observed values. Review them before saving. Save checks includes your source and inputs for offline replay.",
+            "在 | 后核对 slot0 至 slot7、funds、balance、refund 或 fee。最后一次调用可预期 revert=assertion、revert=funds 或 revert=arithmetic。点击“记录结果”填入实际值，保存前请复核。检查文件包含源码和输入，可离线重放。"));
+          put("vmRecord", t("Record results", "记录结果"));
+          put("vmSaveChecks", t("Save checks", "保存检查文件"));
+          put("vmRun", t("Run locally", "本地运行"));
+          put("vmExport", t("Save test JSON", "保存测试 JSON"));
+        }
+        function runEditor() {
+          clearRehearsal();
+          if (busy || plan?.action[0] !== "deploy") return;
+          try {
+            const file = {
+              format:"QBX-VM1-checks-1", network:plan.network, source:$("program").value,
+              name:$("name").value.trim(), calls:$("vmCalls").value, guest:$("vmRole").value === "guest",
+              funds:$("vmFunds").value.trim(), height:$("vmHeight").value.trim(),
+            };
+            const report = editor.rehearse(plan.action,file);
+            rehearsal = {...report,file};
+            const {steps,fees,ok,checks} = report;
+            $("vmExport").disabled = false;
+            $("vmRecord").disabled = checks.count > 0 || checks.skipped > 0;
+            $("vmSaveChecks").disabled = !checks.count;
+            $("vmStatus").className = checks.ok ? "note matched" : "note warn";
+            let status = ok ? t("All calls passed", "全部通过") :
+              t("Stopped at call ", "停止于调用 ") + steps.at(-1).index +
+              t(". Its changes were discarded.", "，本次更改已撤销。");
+            if (checks.count) {
+              status = checks.ok ? t("All checks passed", "全部检查通过") + " · " + checks.count :
+                t("Mismatch at call ", "结果不符，调用序号 ") + checks.failed;
+              if (checks.skipped) status += t(" · Skipped ", " · 已跳过 ") + checks.skipped;
+            }
+            put("vmStatus", status + t(" · Call fees ", " · 调用手续费 ") + fees);
+            for (const step of steps) {
+              const card = make("article", "");
+              card.className = "holding";
+              card.append(make("b", "#" + step.height + " · " +
+                (step.ok ? t("Applied", "执行成功") : t("Reverted", "已回退"))));
+              if (checks.count) {
+                const value = v => typeof v === "number" ? v :
+                  v === "applied" ? t("Applied", "执行成功") : diagnostic({message:"contract " + v});
+                for (const diff of step.mismatches) {
+                  const mismatch = make("p", diff.field + t(" · Expected ", " · 预期 ") +
+                    value(diff.expected) + t(" · Actual ", " · 实际 ") + value(diff.actual));
+                  mismatch.className = "warn";
+                  card.append(mismatch);
+                }
+              }
+              if (!step.ok) {
+                const why = make("p", diagnostic({message:step.reason}));
+                if (step.mismatches.length) why.className = "warn";
+                card.append(why);
+              }
+              card.append(make("p",t("Funds ", "资金 ") + step.funds +
+                t(" · Fee ", " · 手续费 ") + (step.ok ? step.fee : 0)),
+                make("p",t("Slots 0–7", "存储槽 0 至 7")),
+                make("code",step.slots.join(" · ")));
+              if (step.refund) card.append(make("p", t("Returned to creator ", "已退还创建者 ") + step.refund));
+              $("vmSteps").append(card);
+            }
+          } catch(e) {
+            $("vmStatus").className = "note warn";
+            put("vmStatus", diagnostic(e));
+          }
+        }
+        for (const id of ["vmCalls","vmFunds","vmHeight","vmRole"]) $(id).oninput = clearRehearsal;
+        $("vmRun").onclick = runEditor;
+        $("vmRecord").onclick = () => {
+          if (!rehearsal || $("vmRecord").disabled) return;
+          $("vmCalls").value = editor.record(rehearsal);
+          $("vmCalls").rows = Math.min(10, rehearsal.steps.length * 3);
+          runEditor();
+        };
+        $("vmSaveChecks").onclick = () => {
+          if (rehearsal?.checks.count) download("vm1-checks.json", JSON.stringify(rehearsal.file, null, 2));
+        };
+        $("vmExport").onclick = () => {
+          if (rehearsal) download("vm1-scenario.json", JSON.stringify(rehearsal.scenario, null, 2));
+        };
+        $("vmSource").onclick = () => download("program.vm1", $("program").value, "text/plain");
+        function showFields(saved = {}) {
+          showEditor();
+          const area = $("fields");
+          area.replaceChildren();
+          const defaults = {
+            name: group === 2 ? "Counter" : group === 1 ? "Orbit" : "Aurora",
+            symbol: group === 1 ? "ORB" : "AUR",
+            supply: "100000000",
+            decimals: "2",
+            cap: "100",
+            serial: "1",
+            units: "1",
+            argA: "1",
+            argB: "0",
+            current: "0",
+            limit: "0",
+            program: presets[0][2],
+          };
+          for (const key of ops[op][3].split(" ")) {
+            if (key === "program") {
+              const wrap = make("label", t("Template", "模板"));
+              wrap.className = "wide";
+              const picker = make("select", "");
+              picker.id = "template";
+              for (const [en, cn, code] of presets)
+                picker.add(new Option(t(en, cn), code));
+              picker.add(new Option(t("Custom", "自定义"), ""));
+              picker.value =
+                saved.program === undefined
+                  ? defaults.program
+                  : presets.find((p) => p[2] === saved.program)?.[2] || "";
+              picker.onchange = () => {
+                if (picker.value) $("program").value = picker.value;
+                preview();
+              };
+              wrap.append(picker);
+              area.append(wrap);
+            }
+            const field = make("label", t(...labels[key])),
+              input = make(key === "program" ? "textarea" : "input", "");
+            input.id = key;
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            input.maxLength = key === "program" ? 4096 : 128;
+            if (
+              rawKeys.includes(key) ||
+              key === "program" ||
+              key === "name" ||
+              key === "price"
+            )
+              field.className = "wide";
+            if (rawKeys.includes(key))
+              input.placeholder = t(
+                "64 lowercase hex characters",
+                "64 位小写十六进制字符",
+              );
+            if (numberKeys.includes(key)) {
+              input.inputMode = "numeric";
+              input.placeholder = "0";
+            }
+            input.value = saved[key] ?? defaults[key] ?? "";
+            input.oninput = () => {
+              if (key === "program")
+                $("template").value =
+                  presets.find((p) => p[2] === input.value)?.[2] || "";
+              preview();
+            };
+            field.append(input);
+            area.append(field);
+            if (key === "digest") {
+              const f = make(
+                "label",
+                t(
+                  "Or hash a local metadata file",
+                  "或计算本地元数据文件的哈希值",
+                ),
+              );
+              f.className = "wide";
+              const picker = make("input", "");
+              picker.type = "file";
+              picker.accept = "application/json,text/plain";
+              picker.onchange = async () => {
+                const file = picker.files[0];
+                if (!file) return;
+                if (file.size > 2 ** 20) {
+                  put(
+                    "warning",
+                    t("Use a file up to 1 MiB.", "文件大小上限为 1 MiB。"),
+                  );
+                  return;
+                }
+                const hash = await crypto.subtle.digest(
+                  "SHA-256",
+                  await file.arrayBuffer(),
+                );
+                input.value = Array.from(new Uint8Array(hash), (v) =>
+                  v.toString(16).padStart(2, "0"),
+                ).join("");
+                preview();
+              };
+              f.append(picker);
+              area.append(f);
+            }
+          }
+          const tips = {
+            token: t(
+              "Fixed supply. Use a Latin name, a 2–10 character uppercase symbol and 0–8 decimal places. Only the ID is unique.",
+              "固定供应量。名称使用拉丁字母，代号为 2 至 10 个大写字母或数字，小数位数为 0 至 8。仅 ID 唯一。",
+            ),
+            collection: t(
+              "A collection has a permanent cap. Use a Latin name and uppercase symbol. Only the creator can mint.",
+              "系列发行上限不可变。名称使用拉丁字母，代号使用大写字母。仅创建者可铸造。",
+            ),
+            mint: t(
+              "Positive serial numbers are unique per collection. The file stays local. Only its hash is recorded.",
+              "每个系列的正整数序列号唯一。文件保留在本地，仅记录哈希值。",
+            ),
+            delegate: t(
+              "Enter the current owner's address to revoke approval.",
+              "填写当前持有人的地址以撤销授权。",
+            ),
+            deploy: t(
+              "Immutable. Up to 64 instructions and eight storage slots. Check the program before funding. This VM does not run Solidity.",
+              "合约不可修改，最多 64 条指令、8 个存储槽。存入资金前请检查程序。此虚拟机不运行 Solidity。",
+            ),
+            burn: t(
+              "Burned units cannot be recovered.",
+              "销毁的代币无法恢复。",
+            ),
+            approve: t(
+              "Enter the exact current allowance. Set the new limit to zero to revoke.",
+              "请输入准确的当前额度。将新额度设为零可撤销授权。",
+            ),
+            fund: t(
+              "Only the program can release deposited funds. Check its instructions first.",
+              "仅合约程序可释放存入的资金。请先核对指令。",
+            ),
+          };
+          put(
+            "hint",
+            tips[op] ||
+              (group === 3
+                ? t(
+                    "Fixed price, full fills only. Assets remain locked until purchase or cancellation.",
+                    "固定价格，仅支持全部成交。资产在购买或取消前锁定。",
+                  )
+                : t(
+                    "Use raw Core 0.7 IDs and addresses. 100,000,000 base units equal 1 QBX.",
+                    "请使用 0.7 版原始 ID 和地址。1 QBX 等于一亿个最小单位。",
+                  )),
+          );
+          preview();
+        }
+        function preview() {
+          const [g, en, cn, fields] = ops[op];
+          put("kind", t(en, cn));
+          plan = null;
+          clearRehearsal();
+          put("vmStats", "");
+          put("vmCode", "—");
+          put("headline", $("name")?.value || t(en, cn));
+          put(
+            "detail",
+            op === "token" || op === "collection"
+              ? $("symbol").value
+              : groups[g][2],
+          );
+          put("fee", "—");
+          put("debit", "—");
+          put("data", "—");
+          put("warning", "");
+          try {
+            const parts = fields.split(" ").map((k) => {
+              const v = $(k).value.trim();
+              if (numberKeys.includes(k)) {
+                if (!/^(0|[1-9][0-9]*)$/.test(v)) throw Error();
+                return Number(v);
+              }
+              if (k === "program") {
+                const result = editor.compile($(k).value, $("name").value.trim());
+                const code = result.action[2];
+                put("vmStats", code.length + t("/64 instructions", "/64 条指令") +
+                  t(" · Stack ", " · 栈 ") + result.peak + "/16 · " +
+                  result.bytes + t("/512 bytes", "/512 字节"));
+                put("vmCode", code.join(" "));
+                return code;
+              }
+              return v;
+            });
+            const action = [op, ...parts],
+              fee = feeFor(action);
+            const total = debit({ fee, action });
+            if (total > 2100000000000000) throw Error();
+            plan = { network: "QBX-devnet-v7", action };
+            if (op === "token") {
+              const [name, sym, d, supply] = parts,
+                base = String(supply).padStart(d + 1, "0");
+              put(
+                "detail",
+                (d ? base.slice(0, -d) + "." + base.slice(-d) : base) +
+                  " " +
+                  sym,
+              );
+            }
+            put("fee", money(fee));
+            put("debit", money(total));
+            put("data", JSON.stringify(plan, null, 2));
+          } catch (e) {
+            put(
+              "warning",
+              op === "deploy" ? diagnostic(e) : t(
+                "Check the fields and enter whole base units. IDs must have 64 lowercase hex characters.",
+                "请核对各字段并以最小单位输入整数。ID 必须为 64 位小写十六进制字符。",
+              ),
+            );
+          }
+          $("vmRun").disabled = busy || !plan;
+          $("submit").disabled = busy || !plan;
+          $("save").disabled = !plan;
+        }
+        function render(saved = {}) {
+          document.documentElement.lang = zh ? "zh-CN" : "en";
+          put("lang", zh ? "English" : "简体中文");
+          put(
+            "mode",
+            local
+              ? t("Local session", "本地会话")
+              : t("Draft mode", "草稿模式"),
+          );
+          put("title", t("Asset & contract studio", "资产与合约工作台"));
+          put(
+            "subtitle",
+            local
+              ? t(
+                  "Prepare an action, review its fee and confirm in your terminal. Mine one block to confirm pending actions.",
+                  "准备操作，核对费用并在终端确认。手动挖出一个区块即可确认待处理操作。",
+                )
+              : t(
+                  "Build an unsigned request for the private network. Signing and confirmation happen on your local node.",
+                  "为私有网络创建未签名请求。签名和确认均在本地节点上进行。",
+                ),
+          );
+          put("heading", t("Configure action", "配置操作"));
+          put("standard", groups[group][2]);
+          put("what", t("Action", "操作"));
+          put("review", t("Review", "核对信息"));
+          put("feeLabel", t("Network fee", "网络手续费"));
+          put("debitLabel", t("Total QBX debit", "QBX 总扣款"));
+          put("dataLabel", t("View unsigned request", "查看未签名请求"));
+          put(
+            "submit",
+            local
+              ? t("Review in terminal", "在终端核对")
+              : t("Save request ↓", "保存请求 ↓"),
+          );
+          put(
+            "save",
+            local ? t("Save JSON", "保存 JSON") : t("Copy JSON", "复制 JSON"),
+          );
+          put(
+            "safety",
+            t(
+              "Only use test assets. Never enter private keys or passwords on this page.",
+              "仅使用测试资产。切勿在本页输入私钥或密码。",
+            ),
+          );
+          put(
+            "private",
+            t(
+              "Private devnet · No monetary value · Unaudited",
+              "私有开发网络 · 无实际价值 · 未经审计",
+            ),
+          );
+          put(
+            "start",
+            local
+              ? t("Verify the ledger", "验证账本")
+              : t("Run Studio locally", "在本地运行工作台"),
+          );
+          put(
+            "instructions",
+            local
+              ? t(
+                  "Export from node 1 and compare with a checkpoint from node 2 in a second terminal. These commands assume the sandbox below.",
+                  "在另一终端导出节点 1 的数据并与节点 2 的检查点比较。下列命令使用默认沙盒目录。",
+                )
+              : t(
+                  "Download and verify the Linux kit in a new folder. Use Node.js 24.24, Python 3.12 and OpenSSL 3.5. Create a test passphrase in the terminal and open the local address it prints. The sandbox starts three local peers. Mine a test block to fund your wallet. Choose Load request to import your draft.",
+                  "在新目录中下载并核对 Linux 软件包。使用 Node.js 24.24、Python 3.12 和 OpenSSL 3.5。在终端设置测试口令并打开显示的本地地址。沙盒启动三个本地节点。手动挖出一个测试区块为钱包提供测试币。选择“载入请求”导入草稿。",
+                ),
+          );
+          const network = "QBX-devnet-v7";
+          const profile = network.endsWith("-velocity") ? "velocity"
+            : network.endsWith("-rapid") ? "rapid"
+            : network.endsWith("-capacity") ? "capacity" : "";
+          put(
+            "command",
+            local
+              ? (profile ? "export QBX_PROFILE=" + profile + "\n" : "") +
+                "node qbx7.mjs checkpoint demo/node2 tip.json\nnode qbx7.mjs export demo/node1 ledger.jsonl\npython3 verify.py --contracts ledger.jsonl --tip tip.json"
+              : "sha256sum -c QBX-Core-0.7.0.sha256 &&\nunzip -n QBX-Core-0.7.0.zip &&\ncd QBX-Core-0.7.0 &&\nnode qbx7.mjs sandbox demo",
+          );
+          put("kit", t("Download Core 0.7", "下载核心程序 0.7"));
+          $("links").hidden = !!local || location.protocol === "file:";
+          $("home").href =
+            local || location.protocol === "file:"
+              ? "#"
+              : "/?lang=" + (zh ? "zh-CN" : "en") + "#downloads";
+          for (const k of ["local", "records"]) $(k).hidden = !local;
+          put("wallet", t("Test wallet", "测试钱包"));
+          put("portfolioTitle", t("Confirmed holdings", "已确认资产"));
+          put("previousAssets", t("Previous", "上一页"));
+          put("nextAssets", t("Next", "下一页"));
+          put("import", t("Load request", "载入请求"));
+          put("refresh", t("Refresh", "刷新"));
+          put("copyaddr", t("Copy raw address", "复制原始地址"));
+          put("mine", t("Mine one test block", "挖出一个测试区块"));
+          put("registryTitle", t("Confirmed state", "已确认状态"));
+          put("next", t("Next page", "下一页"));
+          const old = $("filters").value;
+          $("filters").replaceChildren();
+          for (const [k, en, cn] of [
+            ["", "All records", "全部记录"],
+            ["asset:", "Assets", "资产"],
+            ["units:", "Balances", "余额"],
+            ["nft:", "NFTs", "数字藏品"],
+            ["offer:", "Listings", "挂单"],
+            ["allow:", "Allowances", "授权额度"],
+          ])
+            $("filters").add(new Option(t(en, cn), k));
+          $("filters").value = old;
+          $("tabs").replaceChildren();
+          groups.forEach(([en, cn, code, path], i) => {
+            const btn = make("button", t(en, cn));
+            btn.setAttribute("aria-pressed", i === group);
+            btn.insertAdjacentHTML(
+              "afterbegin",
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+                path +
+                '"/></svg>',
+            );
+            btn.onclick = () => {
+              if (i === group) return;
+              group = i;
+              op = Object.keys(ops).find((k) => ops[k][0] === i);
+              render();
+            };
+            $("tabs").append(btn);
+          });
+          $("actions").replaceChildren();
+          for (const [k, [g, en, cn]] of Object.entries(ops))
+            if (g === group) $("actions").add(new Option(t(en, cn), k));
+          $("actions").value = op;
+          showFields(saved);
+          if (local) refresh();
+        }
+        function save() {
+          if (plan) download("request.json", JSON.stringify(plan, null, 2));
+        }
+        function download(name, body, type = "application/json") {
+          const a = make("a", "");
+          a.href = URL.createObjectURL(new Blob([body], {type}));
+          a.download = name;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }
+        async function copy(value) {
+          try {
+            await navigator.clipboard.writeText(value);
+            put("notice", t("Copied.", "已复制。"));
+          } catch {
+            window.prompt(t("Copy this value", "复制此内容"), value);
+          }
+        }
+        async function api(data) {
+          const r = await fetch("/local", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-QBX-Studio": local,
+            },
+            body: JSON.stringify(data),
+          });
+          const body = await r.json();
+          if (!r.ok) throw Error(body.error);
+          return body;
+        }
+        function holdingCard(entry) {
+          const card = make("article", "");
+          card.className = "holding";
+          const locked = Boolean(entry.listing);
+          const nft = entry.kind === "QBX-721";
+          const vm = entry.kind === "QBX-VM1";
+          const line = make("div", "");
+          line.className = "pair";
+          line.append(make("b", entry.name), make("small", vm ? "QBX-VM1" : nft ? "QBX-721" : "QBX-20"));
+          card.append(line);
+          const amount = nft ? entry.symbol + " #" + entry.serial
+            : vm ? money(entry.funds) : fixed(entry.units, entry.decimals) + " " + entry.symbol;
+          card.append(make("strong", amount));
+          const note = make("p", vm
+            ? t("Contract funds · Calls ", "合约资金 · 调用次数 ") + entry.calls
+            : nft ? (entry.delegate ? t("Delegate approved", "已授权代理") : t("Collectible", "数字藏品"))
+            : entry.units + t(" base units", " 最小单位"));
+          card.append(note);
+          if (locked) {
+            const lock = make("p", t("Locked in listing", "挂单锁定") +
+              (entry.price !== undefined ? " · " + money(entry.price) : ""));
+            lock.className = "locked";
+            card.append(lock);
+          }
+          const detail = make("details", "");
+          detail.append(make("summary", "ID · " + entry.id.slice(0, 10) + "…" + entry.id.slice(-6)),
+            make("code", entry.id));
+          for (const [v, title] of [
+            [entry.listing, t("Listing ID", "挂单 ID")],
+            [entry.digest, "SHA-256"],
+            [entry.delegate, t("Delegate", "授权代理")],
+            [entry.slots?.join(" · "), t("Storage", "存储槽")],
+          ]) if (v) detail.append(make("p", title), make("code", v));
+          const actions = make("div", "");
+          actions.className = "row";
+          const copyID = make("button", t("Copy ID", "复制 ID"));
+          copyID.className = "mini";
+          copyID.onclick = () => copy(entry.id);
+          const nextOp = locked ? "cancel" : vm ? "call" : nft ? "move" : "transfer";
+          const draft = make("button", locked ? t("Draft cancellation", "草拟撤单")
+            : vm ? t("Draft call", "草拟调用") : t("Draft transfer", "草拟转账"));
+          draft.className = "mini";
+          draft.onclick = () => {
+            if (busy) return;
+            group = ops[nextOp][0];
+            op = nextOp;
+            render({ asset: entry.id, serial: String(entry.serial), offer: entry.listing,
+              recipient: "", units: "", argA: "", argB: "" });
+            put("notice", t("Draft only. Check the ID and all values before signing.",
+              "仅生成草稿。签名前请核对 ID 与各项参数。"));
+            $("tabs").scrollIntoView();
+          };
+          actions.append(copyID, draft);
+          card.append(detail, actions);
+          return card;
+        }
+        let portfolioRequest = 0, viewRequest = 0;
+        function clearHoldings(message) {
+          ++portfolioRequest;
+          put("portfolioBalance", "—");
+          put("portfolioStatus", message);
+          $("assetRows").replaceChildren();
+          $("assetPages").hidden = true;
+        }
+        async function loadHoldings(address, history = [null]) {
+          clearHoldings(t("Reading assets…", "正在读取资产…"));
+          const seq = portfolioRequest;
+          try {
+            const data = await api({ cmd: "portfolio", cursor: history.at(-1) });
+            if (seq !== portfolioRequest) return;
+            if (data.address !== address || data.network !== "QBX-devnet-v7") throw Error();
+            const rows = $("assetRows");
+            rows.replaceChildren(...data.entries.map(holdingCard));
+            rows.scrollTop = 0;
+            put("portfolioBalance", money(data.balance));
+            put("portfolioStatus", data.network + " · #" + data.height + " · " +
+              (data.entries.length ? t("Check asset IDs. Names and symbols can repeat.",
+                "请核对资产 ID，名称和代号可能重复。") : t("No other assets on this page.", "本页无其他资产。")));
+            $("assetPages").hidden = !data.next && history.length === 1;
+            put("assetPage", t("Page ", "页码 ") + history.length);
+            $("previousAssets").disabled = history.length === 1;
+            $("nextAssets").disabled = !data.next;
+            $("previousAssets").onclick = () => loadHoldings(address, history.slice(0, -1));
+            $("nextAssets").onclick = () => loadHoldings(address, [...history, data.next]);
+          } catch (e) {
+            if (seq === portfolioRequest)
+              clearHoldings(e.message === "stale_cursor"
+                ? t("The chain changed. Refresh to restart at page one.", "链已更新。请刷新并从第一页开始。")
+                : t("Assets unavailable. Refresh to retry.", "无法读取资产。请刷新重试。"));
+          }
+        }
+        async function refresh() {
+          if (!local) return;
+          const seq = ++viewRequest;
+          clearHoldings(t("Reading assets…", "正在读取资产…"));
+          try {
+            const result = await api({
+              cmd: "view",
+              prefix: $("filters").value,
+              after: cursor,
+            });
+            if (seq !== viewRequest) return;
+            owner = result.owner;
+            loadHoldings(owner);
+            page = result.state;
+            put("address", owner);
+            put(
+              "health",
+              t("Spendable ", "可用余额 ") + money(result.balance.spendable) +
+                "  ·  " +
+                t("Block ", "区块 ") +
+                page.height +
+                "  ·  " +
+                result.peers +
+                t(" peers", " 个对端") +
+                "  ·  " +
+                result.pending +
+                t(" pending", " 笔待处理"),
+            );
+            const box = $("registry");
+            box.replaceChildren();
+            $("next").hidden = !page.next;
+            put(
+              "info",
+              page.entries.length
+                ? t(
+                    "Open a row to inspect its data or copy its ID.",
+                    "展开记录查看数据或复制 ID。",
+                  )
+                : t(
+                    "No confirmed records in this view.",
+                    "此视图暂无已确认记录。",
+                  ),
+            );
+            for (const row of page.entries) {
+              const [type, key] = row.key.split(":"),
+                detail = make("details", "");
+              const name = row.data?.name || row.data?.kind || type;
+              detail.append(
+                make("summary", name + "  ·  " + key.slice(0, 12) + "…"),
+                make("pre", JSON.stringify(row, null, 2)),
+              );
+              const c = make("button", t("Copy ID", "复制 ID"));
+              c.className = "mini";
+              c.onclick = () => copy(key);
+              detail.append(c);
+              if (type === "offer") {
+                const own = row.data.seller === owner,
+                  btn = make(
+                    "button",
+                    own
+                      ? t("Cancel listing", "取消挂单")
+                      : t("Review purchase", "核对购买"),
+                  );
+                btn.className = "mini";
+                btn.onclick = () => {
+                  group = 3;
+                  op = own ? "cancel" : "buy";
+                  render({ offer: key, price: String(row.data.price) });
+                  $("tabs").scrollIntoView();
+                };
+                detail.append(btn);
+              }
+              box.append(detail);
+            }
+            if (last && !busy) {
+              const r = await api({ cmd: "receipt", id: last });
+              if (seq !== viewRequest || busy) return;
+              put(
+                "notice",
+                (r.state === "confirmed"
+                  ? t("Confirmed", "已确认")
+                  : r.state === "pending"
+                    ? t("Pending", "待处理")
+                    : t("Unknown", "未知")) +
+                  " · " +
+                  last,
+              );
+            }
+          } catch {
+            if (seq !== viewRequest) return;
+            owner = "";
+            clearHoldings(t("Assets unavailable.", "资产不可用。"));
+            put(
+              "health",
+              t(
+                "Node unavailable. Check your terminal.",
+                "节点不可用。请检查终端。",
+              ),
+            );
+            put("address", "");
+            $("registry").replaceChildren();
+            $("mine").disabled = true;
+          }
+        }
+        async function request(cmd) {
+          if (busy || !local) return;
+          busy = true;
+          for (const node of [
+            $("tabs"),
+            $("fields"),
+            $("actions"),
+            $("lang"),
+            $("records"),
+            $("holdings"),
+            $("import"),
+          ])
+            node.inert = true;
+          preview();
+          $("mine").disabled = true;
+          put(
+            "notice",
+            cmd === "block"
+              ? t("Building one test block…", "正在生成一个测试区块…")
+              : t(
+                  "Check the action in your terminal. Enter your test passphrase there or press Enter to cancel.",
+                  "请在终端核对操作。输入测试口令或直接回车取消。",
+                ),
+          );
+          try {
+            const result = await api(
+              cmd === "block" ? { cmd } : { cmd, ...plan },
+            );
+            if (cmd === "sign") {
+              last = result.id;
+              put("notice", t("Pending", "待处理") + " · " + last);
+            } else
+              put(
+                "notice",
+                t("Block confirmed", "区块已确认") + " · " + result.height,
+              );
+            cursor = "";
+            busy = false;
+            await refresh();
+          } catch (e) {
+            put(
+              "notice",
+              e.message === "balance"
+                ? t(
+                    "Insufficient test QBX. Mine one block first.",
+                    "测试币不足。请先挖出一个区块。",
+                  )
+                : t(
+                    "Request cancelled or rejected. Check your balance, inputs and terminal.",
+                    "请求已取消或被拒绝。请检查余额、输入及终端。",
+                  ),
+            );
+          } finally {
+            busy = false;
+            for (const node of [
+              $("tabs"),
+              $("fields"),
+              $("actions"),
+              $("lang"),
+              $("records"),
+              $("holdings"),
+              $("import"),
+            ])
+              node.inert = false;
+            $("mine").disabled = false;
+            preview();
+          }
+        }
+        $("import").onclick = () => $("upload").click();
+        $("upload").onchange = async () => {
+          const file = $("upload").files[0];
+          $("upload").value = "";
+          if (!file || busy) return;
+          try {
+            if (file.size > 4096) throw Error();
+            const r = JSON.parse(await file.text());
+            if (r.network !== "QBX-devnet-v7" || Object.keys(r).length !== 2)
+              throw Error();
+            feeFor(r.action);
+            const action = r.action[0],
+              spec = ops[action];
+            const values = Object.fromEntries(
+              spec[3]
+                .split(" ")
+                .map((k, i) => [
+                  k,
+                  k === "program"
+                    ? r.action[i + 1].join(" ")
+                    : String(r.action[i + 1]),
+                ]),
+            );
+            group = spec[0];
+            op = action;
+            render(values);
+            if (
+              !plan ||
+              JSON.stringify(plan.action) !== JSON.stringify(r.action)
+            )
+              throw Error();
+            put(
+              "notice",
+              t(
+                "Draft loaded. Review every field before signing.",
+                "草稿已载入，签名前请核对所有字段。",
+              ),
+            );
+            $("tabs").scrollIntoView();
+          } catch {
+            put(
+              "notice",
+              t(
+                "Select a valid unsigned Core 0.7 request.",
+                "请选择有效的 0.7 版未签名请求。",
+              ),
+            );
+          }
+        };
+        $("lang").onclick = () => {
+          const saved = Object.fromEntries(
+            ops[op][3].split(" ").map((k) => [k, $(k).value]),
+          );
+          const rerun = !!rehearsal;
+          zh = !zh;
+          put("notice", "");
+          render(saved);
+          if (rerun) runEditor();
+        };
+        $("actions").onchange = () => {
+          op = $("actions").value;
+          showFields();
+        };
+        $("submit").onclick = () => (local ? request("sign") : save());
+        $("save").onclick = () =>
+          local ? save() : copy(JSON.stringify(plan, null, 2));
+        $("refresh").onclick = () => {
+          cursor = "";
+          $("mine").disabled = busy;
+          refresh();
+        };
+        $("filters").onchange = () => {
+          cursor = "";
+          refresh();
+        };
+        $("next").onclick = () => {
+          cursor = page?.next || "";
+          refresh();
+        };
+        $("mine").onclick = () => request("block");
+        $("copyaddr").onclick = () => owner && copy(owner);
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,267 @@
+{
+  "scope": "Local Linux, standard profile, in-memory SQLite. Three fresh processes per build for each shared signed input. Admission excludes signing. Adoption includes inventory reads. Peak process RSS through adoption includes setup. Closing audit excluded from timing.",
+  "benchmark": "test/tx-paths.mjs",
+  "benchmarkSha256": "ddf14c059c93dd77cb65836d36326f6db5394d7066ca51f24042c14390d284b5",
+  "runs": [
+    {
+      "chain": "QBX-devnet-v6",
+      "previous": "3ddf7ab6143a6082576cbdf1dfbdb92230c0431f",
+      "sources": {
+        "ledger.mjs": "a33e61e0916c329e3920d82e9cdf75313f57154df1d5d6a7f06fe14c754ff348",
+        "protocol.mjs": "7534ca83fdb4cb87843493554b349678108731e32abc4d32b4d26ab7de71c5ea",
+        "vm.mjs": "4d32d1ab7079de32fb847e229ada44a0e937f9ccadf8ac72e26995a7af95e6b2"
+      },
+      "node": "v24.24.0",
+      "senders": 8,
+      "payments": 256,
+      "perBlock": 8,
+      "blocks": 32,
+      "matchingOutcomes": 6,
+      "inputSha256": "aed570265a301ff3d0d25f0446da04d5eea8f05fd986d65d221109df8fa4f1c3",
+      "outputSha256": "ab3cd5b6942fe12ea9a28cde0b43a708d351d75040881720a080e922176bf867",
+      "samples": {
+        "prior": [
+          {
+            "admissionMs": 95.83,
+            "adoptionMs": 219.14,
+            "peakKiB": 97692
+          },
+          {
+            "admissionMs": 99.71,
+            "adoptionMs": 228.57,
+            "peakKiB": 97132
+          },
+          {
+            "admissionMs": 97.55,
+            "adoptionMs": 219.71,
+            "peakKiB": 97724
+          }
+        ],
+        "current": [
+          {
+            "admissionMs": 135.76,
+            "adoptionMs": 194.23,
+            "peakKiB": 81636
+          },
+          {
+            "admissionMs": 122.17,
+            "adoptionMs": 156.23,
+            "peakKiB": 81692
+          },
+          {
+            "admissionMs": 104.38,
+            "adoptionMs": 141.91,
+            "peakKiB": 81052
+          }
+        ]
+      },
+      "medians": {
+        "prior": {
+          "admissionMs": 97.55,
+          "adoptionMs": 219.71,
+          "peakKiB": 97692
+        },
+        "current": {
+          "admissionMs": 122.17,
+          "adoptionMs": 156.23,
+          "peakKiB": 81636
+        }
+      }
+    },
+    {
+      "chain": "QBX-devnet-v7",
+      "previous": "3ddf7ab6143a6082576cbdf1dfbdb92230c0431f",
+      "sources": {
+        "ledger.mjs": "a33e61e0916c329e3920d82e9cdf75313f57154df1d5d6a7f06fe14c754ff348",
+        "protocol.mjs": "7534ca83fdb4cb87843493554b349678108731e32abc4d32b4d26ab7de71c5ea",
+        "vm.mjs": "4d32d1ab7079de32fb847e229ada44a0e937f9ccadf8ac72e26995a7af95e6b2"
+      },
+      "node": "v24.24.0",
+      "senders": 8,
+      "payments": 256,
+      "perBlock": 8,
+      "blocks": 32,
+      "matchingOutcomes": 6,
+      "inputSha256": "bf8ab29307409dbd7f031104241d5bfc613bde60d81fad79e9b7e6ef82f499b0",
+      "outputSha256": "1bebfd61722edc6a0357667d6425967f314eb8ca1b63c506078d3ad46db55df2",
+      "samples": {
+        "prior": [
+          {
+            "admissionMs": 125.85,
+            "adoptionMs": 458.62,
+            "peakKiB": 127172
+          },
+          {
+            "admissionMs": 164.5,
+            "adoptionMs": 485.43,
+            "peakKiB": 127604
+          },
+          {
+            "admissionMs": 109.88,
+            "adoptionMs": 466.13,
+            "peakKiB": 126908
+          }
+        ],
+        "current": [
+          {
+            "admissionMs": 102.24,
+            "adoptionMs": 139.89,
+            "peakKiB": 85412
+          },
+          {
+            "admissionMs": 107.5,
+            "adoptionMs": 143.88,
+            "peakKiB": 86000
+          },
+          {
+            "admissionMs": 101.33,
+            "adoptionMs": 146.34,
+            "peakKiB": 85172
+          }
+        ]
+      },
+      "medians": {
+        "prior": {
+          "admissionMs": 125.85,
+          "adoptionMs": 466.13,
+          "peakKiB": 127172
+        },
+        "current": {
+          "admissionMs": 102.24,
+          "adoptionMs": 143.88,
+          "peakKiB": 85412
+        }
+      }
+    },
+    {
+      "chain": "QBX-devnet-v6",
+      "previous": "3ddf7ab6143a6082576cbdf1dfbdb92230c0431f",
+      "sources": {
+        "ledger.mjs": "a33e61e0916c329e3920d82e9cdf75313f57154df1d5d6a7f06fe14c754ff348",
+        "protocol.mjs": "7534ca83fdb4cb87843493554b349678108731e32abc4d32b4d26ab7de71c5ea",
+        "vm.mjs": "4d32d1ab7079de32fb847e229ada44a0e937f9ccadf8ac72e26995a7af95e6b2"
+      },
+      "node": "v24.24.0",
+      "senders": 8,
+      "payments": 256,
+      "perBlock": 32,
+      "blocks": 8,
+      "matchingOutcomes": 6,
+      "inputSha256": "09010f7b9c8241b22f3854cc215b01026c4b0e3e7bc29996c4cc60572140d6ca",
+      "outputSha256": "3fd5006bb51e6826ace82a1659c6a620e73fafdeb1da1afcf56560e5b4b49431",
+      "samples": {
+        "prior": [
+          {
+            "admissionMs": 107.36,
+            "adoptionMs": 161.45,
+            "peakKiB": 82008
+          },
+          {
+            "admissionMs": 126.5,
+            "adoptionMs": 156.33,
+            "peakKiB": 82148
+          },
+          {
+            "admissionMs": 112.05,
+            "adoptionMs": 140.58,
+            "peakKiB": 82248
+          }
+        ],
+        "current": [
+          {
+            "admissionMs": 106.27,
+            "adoptionMs": 114,
+            "peakKiB": 86832
+          },
+          {
+            "admissionMs": 109.37,
+            "adoptionMs": 127.29,
+            "peakKiB": 86304
+          },
+          {
+            "admissionMs": 108.61,
+            "adoptionMs": 121.04,
+            "peakKiB": 86872
+          }
+        ]
+      },
+      "medians": {
+        "prior": {
+          "admissionMs": 112.05,
+          "adoptionMs": 156.33,
+          "peakKiB": 82148
+        },
+        "current": {
+          "admissionMs": 108.61,
+          "adoptionMs": 121.04,
+          "peakKiB": 86832
+        }
+      }
+    },
+    {
+      "chain": "QBX-devnet-v7",
+      "previous": "3ddf7ab6143a6082576cbdf1dfbdb92230c0431f",
+      "sources": {
+        "ledger.mjs": "a33e61e0916c329e3920d82e9cdf75313f57154df1d5d6a7f06fe14c754ff348",
+        "protocol.mjs": "7534ca83fdb4cb87843493554b349678108731e32abc4d32b4d26ab7de71c5ea",
+        "vm.mjs": "4d32d1ab7079de32fb847e229ada44a0e937f9ccadf8ac72e26995a7af95e6b2"
+      },
+      "node": "v24.24.0",
+      "senders": 8,
+      "payments": 256,
+      "perBlock": 32,
+      "blocks": 8,
+      "matchingOutcomes": 6,
+      "inputSha256": "39f4393518a9f56adaa21182164f75e90593e02a3b91932488469122ee8355b6",
+      "outputSha256": "c7c7cdf4b02aed896b9ecc338a038fe51faf4ca8c11be8739d10142b5c3e2d07",
+      "samples": {
+        "prior": [
+          {
+            "admissionMs": 110.39,
+            "adoptionMs": 195.04,
+            "peakKiB": 105036
+          },
+          {
+            "admissionMs": 119.88,
+            "adoptionMs": 198.35,
+            "peakKiB": 102080
+          },
+          {
+            "admissionMs": 112.6,
+            "adoptionMs": 188.02,
+            "peakKiB": 101444
+          }
+        ],
+        "current": [
+          {
+            "admissionMs": 112.64,
+            "adoptionMs": 137.21,
+            "peakKiB": 85228
+          },
+          {
+            "admissionMs": 109.18,
+            "adoptionMs": 131,
+            "peakKiB": 85356
+          },
+          {
+            "admissionMs": 97.54,
+            "adoptionMs": 129.12,
+            "peakKiB": 84868
+          }
+        ]
+      },
+      "medians": {
+        "prior": {
+          "admissionMs": 112.6,
+          "adoptionMs": 195.04,
+          "peakKiB": 102080
+        },
+        "current": {
+          "admissionMs": 109.18,
+          "adoptionMs": 131,
+          "peakKiB": 85228
+        }
+      }
+    }
+  ]
+}

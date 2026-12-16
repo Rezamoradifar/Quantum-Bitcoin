@@ -1,0 +1,172 @@
+{
+  "input": "Single Linux host. Three processes per release and version. Compare byte-identical SQLite snapshots. Count checks and hashing. See lab/PERFORMANCE.md.",
+  "sha256": {
+    "lab/ledger.mjs": "85e3c48be849e0d78c483590d4184320a2f23ccd8a8982021721be5ba8170cc2",
+    "lab/peer.mjs": "406c0de74845cd292d2447588f9bf559daab1ac2ce55a6ad08e4a7571512e7ee",
+    "lab/PERFORMANCE.md": "778e23a7e9af70f1855cebe57d2efe67bcaa8a619d973533807b2703bdd7e6e9",
+    "lab/test/performance.test.mjs": "da209a53a685b73ae36e70adb1504c6b02192ba1362c36ccab2553456e46b2fe",
+    "test/perf-read-paths.mjs": "782c8a7f72c6c99b893f3366d2504f631d765411c31ec25e8d2ba0dc5a241be5"
+  },
+  "runs": [
+    {
+      "chain": "QBX-devnet-v6",
+      "previous": "f2e5e9524a9d8536134d847dd81e4e311b48a029",
+      "node": "v24.24.0",
+      "senders": 4,
+      "height": 16,
+      "confirmed": 256,
+      "pending": 256,
+      "snapshots": 128,
+      "membershipChecks": 32768,
+      "adjacentReads": 768,
+      "alternatingReads": 256,
+      "matchingOutcomes": 6,
+      "inputSha256": "689ecfa3bb7109afd1c3cccfeb4847743479eb66ee4e4209680d080ebe885005",
+      "outputSha256": "20409f3ef6b51aeebe25599a292453cd2c5f715dd1ee42e944fb940b449e741a",
+      "samples": {
+        "prior": [
+          {
+            "peerMs": 74.3,
+            "adjacentMs": 285.69,
+            "alternatingMs": 165.9,
+            "beforeKiB": 68112,
+            "peakKiB": 169544
+          },
+          {
+            "peerMs": 62.53,
+            "adjacentMs": 299.45,
+            "alternatingMs": 172.67,
+            "beforeKiB": 67760,
+            "peakKiB": 163292
+          },
+          {
+            "peerMs": 59.12,
+            "adjacentMs": 203.78,
+            "alternatingMs": 203.51,
+            "beforeKiB": 67992,
+            "peakKiB": 181196
+          }
+        ],
+        "current": [
+          {
+            "peerMs": 11.27,
+            "adjacentMs": 30.49,
+            "alternatingMs": 38.66,
+            "beforeKiB": 67868,
+            "peakKiB": 82548
+          },
+          {
+            "peerMs": 11.78,
+            "adjacentMs": 39.43,
+            "alternatingMs": 43.09,
+            "beforeKiB": 67788,
+            "peakKiB": 82632
+          },
+          {
+            "peerMs": 12.28,
+            "adjacentMs": 42.23,
+            "alternatingMs": 42.27,
+            "beforeKiB": 67760,
+            "peakKiB": 82956
+          }
+        ]
+      },
+      "medians": {
+        "prior": {
+          "peerMs": 62.53,
+          "adjacentMs": 285.69,
+          "alternatingMs": 172.67,
+          "beforeKiB": 67992,
+          "peakKiB": 169544
+        },
+        "current": {
+          "peerMs": 11.78,
+          "adjacentMs": 39.43,
+          "alternatingMs": 42.27,
+          "beforeKiB": 67788,
+          "peakKiB": 82632
+        }
+      }
+    },
+    {
+      "chain": "QBX-devnet-v7",
+      "previous": "f2e5e9524a9d8536134d847dd81e4e311b48a029",
+      "node": "v24.24.0",
+      "senders": 4,
+      "height": 16,
+      "confirmed": 256,
+      "pending": 256,
+      "snapshots": 128,
+      "membershipChecks": 32768,
+      "adjacentReads": 768,
+      "alternatingReads": 256,
+      "matchingOutcomes": 6,
+      "inputSha256": "ab578da9c8b53c2649e37de39953d05a32cf90d572a03df3f76104e7adfd6686",
+      "outputSha256": "b97b52d440318a8392a7ee04536969422309d649a70de93c1151ae3facaa9652",
+      "samples": {
+        "prior": [
+          {
+            "peerMs": 60.39,
+            "adjacentMs": 221.05,
+            "alternatingMs": 101.44,
+            "beforeKiB": 80288,
+            "peakKiB": 184912
+          },
+          {
+            "peerMs": 77.92,
+            "adjacentMs": 206.29,
+            "alternatingMs": 87.28,
+            "beforeKiB": 77544,
+            "peakKiB": 183976
+          },
+          {
+            "peerMs": 64.57,
+            "adjacentMs": 216.85,
+            "alternatingMs": 133.1,
+            "beforeKiB": 77592,
+            "peakKiB": 184292
+          }
+        ],
+        "current": [
+          {
+            "peerMs": 13.59,
+            "adjacentMs": 41.17,
+            "alternatingMs": 46.09,
+            "beforeKiB": 77100,
+            "peakKiB": 85664
+          },
+          {
+            "peerMs": 12.28,
+            "adjacentMs": 28.16,
+            "alternatingMs": 43.79,
+            "beforeKiB": 78552,
+            "peakKiB": 86096
+          },
+          {
+            "peerMs": 11.49,
+            "adjacentMs": 30.78,
+            "alternatingMs": 38.4,
+            "beforeKiB": 78540,
+            "peakKiB": 84664
+          }
+        ]
+      },
+      "medians": {
+        "prior": {
+          "peerMs": 64.57,
+          "adjacentMs": 216.85,
+          "alternatingMs": 101.44,
+          "beforeKiB": 77592,
+          "peakKiB": 184292
+        },
+        "current": {
+          "peerMs": 12.28,
+          "adjacentMs": 30.78,
+          "alternatingMs": 43.79,
+          "beforeKiB": 78540,
+          "peakKiB": 85664
+        }
+      }
+    }
+  ]
+}

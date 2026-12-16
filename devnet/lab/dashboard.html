@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBX · Local explorer</title>
+<style>
+:root{color-scheme:dark;--base:#080e17;--panel:#101924;--line:#233244;--text:#f1f5fe;--sub:#98adc3;--accent:#51dfd6;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);background:#0b131e}
+nav,main{max-width:1220px;margin:auto;padding:0 32px}
+nav,section h2,.row,.tabs,form,footer,.title{display:flex;align-items:center;gap:14px}
+nav{height:74px}
+nav b{font:bold 23px var(--mono);letter-spacing:1px}
+nav span{color:var(--sub);padding-left:15px;border-left:1px solid var(--line)}
+nav button{margin-left:auto}
+input,select,button{color:inherit;background:transparent;font:inherit;border:0;min-height:44px}
+button,select{cursor:pointer}
+button{border-radius:8px;padding:0 14px}
+button:hover{color:var(--accent);background:#173439}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+nav button,select{border:1px solid var(--line);border-radius:8px;padding:0 12px}
+select{height:44px;line-height:1.25;appearance:none;padding-right:34px;background:linear-gradient(45deg,transparent 50%,var(--sub) 50%) right 17px center/5px 5px no-repeat,linear-gradient(135deg,var(--sub) 50%,transparent 50%) right 12px center/5px 5px no-repeat,var(--panel)}
+.title{justify-content:space-between;margin:36px 0 22px;flex-wrap:wrap}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(28px,4vw,36px);letter-spacing:-.04em;font-weight:650}
+p,small,dt,footer{color:var(--sub);font-size:14px}
+.live{display:flex;flex-direction:column;align-items:end}
+#signal{display:flex;align-items:center;gap:8px;color:#edbe70;font-weight:600}
+#signal:before{content:"";height:8px;width:8px;background:currentColor;border-radius:50%;box-shadow:0 0 9px currentColor}
+#signal.online{color:var(--accent)}
+#network,#timestamp,.row,dd,input{font:14px/1.6 var(--mono)}
+#network{color:var(--accent);overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(115deg,#113335,#101e2d 40%,#111b29);border:1px solid #26424d;border-radius:15px;padding:24px 0}
+.stats div{padding:0 24px;border-right:1px solid #294052}
+.stats div:last-child{border:0}
+.stats dd{font-size:clamp(24px,3vw,34px);font-weight:bold;letter-spacing:-.04em}
+.stats div:first-child dd{color:var(--accent)}
+form{margin:22px 0;padding:8px;border:1px solid #324559;border-radius:12px;background:var(--panel)}
+input{padding:0 8px;flex:1;min-width:0}
+input::placeholder{color:var(--sub)}
+form button{background:var(--accent);color:#082122;font-weight:650;padding:0 25px}
+form button:hover{background:#8ff6ed;color:#051b20}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;align-items:start}
+section{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tabs,section h2{padding:10px 20px;min-height:66px;border-bottom:1px solid var(--line);font-size:17px;font-weight:600;gap:10px}
+.tabs button{font:inherit;color:var(--sub);padding:0 12px}
+.tabs button[aria-pressed=true]{color:var(--accent);background:#173439}
+#rows{max-height:656px;overflow:auto}
+.row{width:100%;border-radius:0;padding:16px 21px;text-align:left;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b,.link,a{color:var(--accent)}
+.row b{min-width:19%}
+.row span{margin-left:auto}
+.row small{min-width:21%;text-align:right}
+.row[aria-current=true]{background:#132932;box-shadow:inset 3px 0 var(--accent)}
+.empty{padding:36px 22px}
+#detail{padding:6px 22px 18px}
+#detail div{display:grid;grid-template-columns:25% 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+#detail div:last-child{border:0}
+dd{overflow-wrap:anywhere}
+#detail .observation{grid-template-columns:1fr;gap:4px;padding:14px 16px;margin:12px 0 0;border-radius:9px;border:1px solid var(--line);background:#0b141f}
+#detail .holding{grid-template-columns:1fr;gap:6px;overflow-wrap:anywhere}
+.holding b{color:var(--accent);font-size:16px}
+.holding dt{color:var(--text);font-weight:600}
+.holding .locked{color:#edbe70}
+.holding dd small,.holding .link{display:block}
+.holding .link{padding:7px 0}
+#detail .pages{grid-template-columns:1fr auto;align-items:center}
+.pages button,.portfolio{border:1px solid var(--line);color:var(--accent);padding:4px 10px}
+.observation dd{font:600 16px/1.5 system-ui,sans-serif;color:#edbe70}
+.observation dd small{display:block;font-weight:400;margin-top:3px}
+.observation[data-state=unanimous] dd,.observation[data-state=majority] dd{color:var(--accent)}
+.observation[data-state=conflict] dd{color:#ff938e}
+.link{font:inherit;text-align:left;padding:0;min-height:0;word-break:break-all;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#296465}
+footer{justify-content:space-between;padding:20px 2px 38px;flex-wrap:wrap}
+@media(max-width:780px){
+ nav,main{padding:0 16px}.grid{grid-template-columns:1fr}
+ .title{margin:24px 0 16px;gap:10px}.live{flex-direction:row;align-items:center;gap:12px}
+ .stats{grid-template-columns:1fr 1fr;padding:16px 0;gap:12px 0}
+ .stats div{padding:0 16px}.stats div:nth-child(even){border:0}
+ nav{gap:8px;height:64px}nav span{padding-left:8px;font-size:13px}
+ form{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0}
+ input{grid-column:1/-1;grid-row:1;width:100%}
+ .tabs,section h2{font-size:16px;padding:8px 12px}
+ .row{padding:15px 12px;gap:8px;font-size:13px}.row small{font-size:12px}
+ #rows{max-height:245px}#detail{padding:4px 16px 12px}
+ #detail div{grid-template-columns:1fr;gap:5px}
+}
+@media(max-width:390px){nav span{display:none}.tabs button{padding:0 7px}.stats div{padding:0 11px}}
+.wallet{margin:20px 0;background:linear-gradient(112deg,#101f2d,#101924);border:1px solid #2b4353;border-radius:14px}
+.wallet summary{cursor:pointer;padding:15px 20px;font-size:16px;font-weight:650;color:var(--accent)}
+.wallet summary span+span{font-size:14px;color:var(--sub);margin-left:14px;font-weight:400}
+.wallet-inner{padding:0 20px 18px}
+.wallet form{margin:14px 0;background:#0a141f}
+.wallet label{display:grid;min-width:0;gap:4px;padding:4px 8px;flex:1;font-size:14px;color:var(--sub)}
+.wallet input{color:var(--text);padding:0;width:100%;font-size:16px}
+.wallet form button{align-self:center}
+.wallet form .amount{flex:0 0 165px;border-left:1px solid var(--line);padding-left:16px}
+.wallet button:disabled{opacity:.55;cursor:default}
+.wallet [hidden]{display:none}
+.wallet dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;padding:12px 0}
+.wallet dd{font-size:16px;font-weight:600}
+.wallet dd:first-child,#liquid{color:var(--accent)}
+.wallet p{overflow-wrap:anywhere}
+.wallet pre{padding:14px;border:1px solid #324559;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono);background:#09121c}
+.wallet .wallet-strong{padding:0 16px;font-weight:650;background:var(--accent);color:#082122;margin:6px 0}
+.wallet-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#walletNote{color:#edbe70}
+@media(max-width:780px){
+ .wallet form{grid-template-columns:minmax(0,1fr)}
+ .wallet form .amount{border-left:0;border-top:1px solid var(--line);padding:9px 8px 0}
+ .wallet input{grid-row:auto}
+ .wallet summary{padding:14px}.wallet-inner{padding:0 14px 14px}
+ .wallet summary span+span{display:block;margin-left:18px}
+}
+</style>
+</head>
+<body>
+<header><nav>
+<svg width="35" height="38" viewBox="0 0 36 40" fill="none" stroke="#51dfd6" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M18 2 34 11V29L18 38 2 29V11Z M2 11 18 20 34 11 M18 20V38 M10 7 26 16V33"/></svg>
+<b>QBX</b><span data-cn="本地区块浏览器">Local explorer</span><button id="lang" lang="zh-CN">简体中文</button>
+</nav></header>
+<main>
+<div class="title">
+<div><h1 data-cn="私有开发网络">Private devnet</h1><p id="network">—</p></div>
+<div class="live"><span id="signal" role="status">…</span><small id="timestamp"></small></div>
+</div>
+<dl class="stats">
+<div><dt data-cn="区块高度">Block height</dt><dd id="height">—</dd></div>
+<div><dt data-cn="已连接节点">Connected peers</dt><dd id="peers">—</dd></div>
+<div><dt data-cn="待处理交易">Pending transactions</dt><dd id="pending">—</dd></div>
+<div><dt data-cn="节点内存 (MiB)">Node RAM (MiB)</dt><dd id="memory">—</dd></div>
+</dl>
+<details id="wallet" class="wallet">
+<summary><span data-cn="核心钱包">Core wallet</span><span data-cn="实时只读 · 离线签名">Live watch · Offline signing</span></summary>
+<div class="wallet-inner">
+<p data-cn="仅使用带校验码的测试地址。密钥和口令只在离线签名终端使用。">Use checked test addresses only. Keep keys and passphrases on the offline signing terminal.</p>
+<form id="watch" autocomplete="off">
+<label><span data-cn="我的公开测试地址">My public test address</span><input id="owner" required spellcheck="false" maxlength="80" autocapitalize="off"></label>
+<button type="submit" data-cn="查看余额">Watch balance</button>
+</form>
+<div id="watchPanel" hidden>
+<dl>
+<div><dt data-cn="已确认">Confirmed</dt><dd id="settled"></dd></div>
+<div><dt data-cn="待处理预留">Reserved for pending</dt><dd id="reserved"></dd></div>
+<div><dt data-cn="可用余额">Spendable</dt><dd id="liquid"></dd></div>
+<div><dt data-cn="下一序号">Next nonce</dt><dd id="sequence"></dd></div>
+</dl>
+<div class="wallet-controls">
+<button id="watchAssets" class="portfolio" data-cn="查看已确认资产">View confirmed assets</button>
+<button id="forget" data-cn="停止查看">Stop watching</button>
+</div>
+<form id="pay" autocomplete="off">
+<label><span data-cn="收款测试地址">Recipient test address</span><input id="recipient" required spellcheck="false" maxlength="80" autocapitalize="off"></label>
+<label class="amount"><span data-cn="金额（QBX）">Amount (QBX)</span><input id="value" required inputmode="decimal" maxlength="17" placeholder="0.00000000"></label>
+<button id="prepare" type="submit" data-cn="核对付款">Review payment</button>
+</form>
+<div id="approval" hidden>
+<p id="destination"></p>
+<dl>
+<div><dt data-cn="转账金额">Payment</dt><dd id="sendValue"></dd></div>
+<div><dt data-cn="手续费">Fee</dt><dd id="payFee"></dd></div>
+<div><dt data-cn="总支出">Total debit</dt><dd id="payTotal"></dd></div>
+<div><dt data-cn="本地有效期至">Local expiry</dt><dd id="expires"></dd></div>
+</dl>
+<button id="savePlan" class="wallet-strong" data-cn="保存未签名计划">Save unsigned plan</button>
+<p data-cn="文件包含公开地址和金额。仅将计划文件传到离线签名终端。用实际路径替换下方文件名和目录。在签名终端独立核对网络、收款地址、金额和手续费。">The file contains public addresses and the amount. Transfer only the plan to the offline signer. Replace paths and filenames below. Independently check the network, recipient, amount and fee on the signing terminal.</p>
+<pre id="steps"></pre>
+<p data-cn="将签名文件带回节点。将 APPROVAL 替换为签名终端显示的确认码。签名交易仍可被其他客户端提交，本地一小时期限不会使签名失效。使用下方回执查询跟踪交易。">Bring the signed file back to the node. Replace APPROVAL with the code shown by the signer. Other clients can relay a signed transaction after this tool’s one-hour limit. Use Receipt below to follow the transaction ID.</p>
+</div>
+</div>
+<p id="walletNote" role="status"></p>
+</div>
+</details>
+<form id="search">
+<select id="kind" aria-label="Lookup type">
+<option value="block" data-cn="区块">Block</option>
+<option value="receipt" data-cn="交易回执">Receipt</option>
+<option value="balance" data-cn="账户余额">Balance</option>
+<option value="portfolio" id="portfolioOption" data-cn="资产" hidden disabled>Assets</option>
+</select>
+<input id="query" maxlength="100" required autocomplete="off" spellcheck="false">
+<button data-cn="查询">Look up</button>
+</form>
+<div class="grid">
+<section>
+<div class="tabs"><button id="blocks" aria-pressed="true" data-cn="最新区块">Latest blocks</button><button id="pool" aria-pressed="false" data-cn="待处理池">Mempool</button></div>
+<div id="rows"></div>
+</section>
+<section id="results"><h2 id="heading" aria-live="polite"></h2><dl id="detail"></dl></section>
+</div>
+<footer><span data-cn="本地只读数据 · 测试单位没有货币价值">Local read-only data · Test units have no monetary value</span><button id="saveStatus" hidden data-cn="保存节点状态">Save node status</button><a href="/v1/overview" data-cn="查看 JSON">View JSON</a></footer>
+</main>
+<script type="module">
+import {createClient} from "./client.mjs";
+const api=createClient(), $=id=>document.getElementById(id);
+let cn=false, pool=false, sample, last, selected, running=false, token=0;
+const t=(en,zh)=>cn?zh:en;
+const labels={
+ portfolio:["Confirmed holdings","已确认资产"],block:["Block","区块"],receipt:["Transaction receipt","交易回执"],balance:["Balance","余额"],
+ id:["ID","标识"],height:["Height","高度"],hash:["Block hash","区块哈希"],time:["Time","时间"],prev:["Parent","上一区块"],
+ miner:["Miner","矿工"],root:["Merkle root","默克尔根"],nonce:["Nonce","序号"],bits:["Difficulty bits","难度位"],
+ ids:["Transactions","交易"],state:["Status","状态"],pending:["Pending","待处理"],unknown:["Unknown","未知"],confirmed:["Included locally","本地链已收录"],
+ agreement:["Peer agreement","节点一致性"],unanimous:["All nodes agree","所有节点一致"],majority:["Majority agrees","多数节点一致"],
+ conflict:["Conflicting data","节点数据冲突"],inconclusive:["Unknown · no agreement verified","未知 · 尚未验证一致性"],
+ confirmations:["Local confirmations","本地确认数"],from:["From","发送方"],to:["To","接收方"],amount:["Amount","金额"],fee:["Fee","费用"],type:["Action","操作"],
+ checked:["Address","地址"],spendable:["Spendable","可用余额"],next:["Next nonce","下一序号"],supply:["Supply","供应量"],work:["Chain work","累计工作量"]
+};
+const label=k=>labels[k]?.[Number(cn)]??k;
+const shorten=s=>s.slice(0,7)+"…"+s.slice(-6);
+const when=ms=>new Date(ms).toLocaleString(cn?"zh-CN":"en-GB",{hour12:false});
+function el(tag,text,cls=""){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+function choose(kind,id){
+  $("kind").value=kind;placeholder();$("query").value=id;
+  selected={kind,id,history:[null]};inspect(true);list();
+  if(innerWidth<=780)$("results").scrollIntoView({block:"start"});
+}
+function link(kind,id){
+  const b=el("button",id,"link");b.onclick=()=>choose(kind,id);return b;
+}
+function list(){
+  $("blocks").setAttribute("aria-pressed",!pool);$("pool").setAttribute("aria-pressed",pool);
+  const rows=$("rows"), focused=rows.contains(document.activeElement)?document.activeElement.dataset.key:null;
+  rows.replaceChildren();
+  if(!sample){rows.append(el("p",t("Waiting for the local node…","正在等待本地节点…"),"empty"));return}
+  for(const item of pool?sample.ids:sample.blocks){
+    const row=el("button","","row"), id=pool?item:item.height;
+    row.dataset.key=id;
+    if(pool)row.append(el("b",shorten(id)),el("span",label("pending")));
+    else row.append(el("b","#"+id),el("span",shorten(item.hash)),el("small",item.ids.length+t(" tx"," 笔交易")));
+    row.onclick=()=>choose(pool?"receipt":"block",id);
+    if((!selected&&!pool&&id===sample.head.height)||(selected?.kind===(pool?"receipt":"block")&&id===selected.id))
+      row.setAttribute("aria-current","true");
+    rows.append(row);
+    if(focused===row.dataset.key)row.focus({preventScroll:true});
+  }
+  if(!rows.children.length)rows.append(el("p",pool?t("No pending transactions.","暂无待处理交易。"):t("No blocks after genesis yet.","创世区块后暂无新区块。"),"empty"));
+}
+function observation(value) {
+  const box=el("div","","observation"),dd=el("dd","");
+  box.append(el("dt",label("agreement")),dd);
+  box.setAttribute("role","status");
+  const agreed=["unanimous","majority"].includes(value?.state);
+  const state=agreed||value?.state==="conflict"?value.state:"inconclusive";
+  box.dataset.state=state;
+  dd.textContent=value?label(state):t("Local view only","仅查看本地链");
+  if(agreed)dd.append(" · "+value.matching+"/"+value.configured);
+  dd.append(el("small",value?
+    t("One observation. A chain reorganization can change this receipt.","单次观察结果。链重组可能改变此回执。"):
+    t("Peer checks are off. This receipt can change.","未启用节点核对。此回执可能改变。")));
+  return box;
+}
+function clearObservation(){
+  const box=document.querySelector("#detail .observation");
+  if(!box)return;
+  box.dataset.state="checking";
+  box.querySelector("dd").textContent=t("Checking nodes…","正在核对节点…");
+}
+function details(title,data){
+  $("heading").textContent=title;
+  const dl=$("detail");dl.replaceChildren();
+  for(let [key,value] of Object.entries(data)){
+    if(["network","address","windowStart","agreement"].includes(key))continue;
+    const div=el("div",""),dd=el("dd","");
+    div.append(el("dt",key==="block"?label("hash"):label(key)),dd);
+    if(key==="ids"){
+      dd.append(String(value.length));
+      for(const id of value)dd.append(el("br",""),link("receipt",id));
+    }else if(["miner","from","to"].includes(key))dd.append(link("balance",value));
+    else if(key==="time")dd.textContent=value?when(value*1000):"—";
+    else if(key==="state")dd.textContent=label(value);
+    else if(["balance","spendable","amount","fee","supply"].includes(key))dd.textContent=value+t(" base units"," 基础单位");
+    else dd.textContent=value;
+    dl.append(div);
+    if(key==="state"&&value==="confirmed")dl.append(observation(data.agreement));
+  }
+}
+function quantity(units,places){
+  const digits=String(units).padStart(places+1,"0");
+  return places ? digits.slice(0,-places)+"."+digits.slice(-places) : digits;
+}
+const coins=units=>quantity(units,8)+" QBX";
+// The local HTTP bridge stays GET-only. The unsigned plan is created in this
+// tab, and all sender, fee and checkpoint checks are repeated by the CLI.
+let watchAddress="", watchVersion=0, planVersion=0, prepared=null;
+function note(en="",zh=""){$("walletNote").textContent=t(en,zh)}
+function resetPlan(){
+  planVersion++;prepared=null;$("approval").hidden=true;$("prepare").disabled=false;
+  for(const id of ["destination","sendValue","payFee","payTotal","expires","steps"])$(id).textContent="";
+}
+function hideAccount(){
+  watchVersion++;resetPlan();$("watchPanel").hidden=true;
+  for(const id of ["settled","reserved","liquid","sequence"])$(id).textContent="";
+}
+function stopWatch(){
+  hideAccount();watchAddress="";$("recipient").value="";$("value").value="";note();
+}
+function changed(){
+  resetPlan();note("Account or chain changed. Review again.","账户或区块链已变化，请重新核对。");
+}
+function checked(input){
+  return /^qbx[67][crv]?:[a-f0-9]{64}:[a-f0-9]{8}$/.test(input);
+}
+function showAccount(account){
+  $("settled").textContent=coins(account.balance);
+  $("reserved").textContent=coins(account.balance-account.spendable);
+  $("liquid").textContent=coins(account.spendable);
+  $("sequence").textContent=account.next;
+  $("watchPanel").hidden=false;
+  $("watchAssets").hidden=!account.network.startsWith("QBX-devnet-v7");
+}
+async function updateWatch(){
+  if(!watchAddress)return;
+  if(!sample){hideAccount();note("Node unavailable","节点不可用");return}
+  const version=++watchVersion;
+  try{
+    const account=await api.balance(watchAddress);
+    if(version!==watchVersion)return;
+    if(account.network!==sample.network||account.checked!==watchAddress)throw Error();
+    if($("watchPanel").hidden)note();
+    showAccount(account);
+    if(prepared){
+      if(prepared.hash!==sample.head.id||prepared.nonce!==account.next||
+        account.spendable<prepared.amount+prepared.fee||Date.now()>=1000*(prepared.created+3600))changed();
+      else showPlan();
+    }
+  }catch{
+    if(version!==watchVersion)return;
+    hideAccount();
+    note("Check the sender address, network and connection.","请核对发送地址、网络和连接。");
+  }
+}
+function watch(input){
+  stopWatch();
+  $("owner").value=input.trim().toLowerCase();
+  if(!checked($("owner").value)){
+    note("Enter the full checked Core address.","请输入完整的带校验码的核心地址。");return;
+  }
+  watchAddress=$("owner").value;
+  return updateWatch();
+}
+function showPlan(){
+  const p=prepared;
+  $("destination").textContent=t("Recipient · ","收款方 · ")+p.recipient;
+  $("sendValue").textContent=coins(p.amount);
+  $("payFee").textContent=coins(p.fee);
+  $("payTotal").textContent=coins(p.amount+p.fee);
+  $("expires").textContent=when((p.created+3600)*1000);
+  const cli="QBX_PROFILE="+sample.profile+" node qbx"+(p.network.startsWith("QBX-devnet-v7")?7:6)+".mjs ";
+  $("steps").textContent=[
+    t("# On the node","# 在节点上"),cli+"review-payment NODE_DIR payment.json",
+    t("# Offline","# 离线"),cli+"sign-payment TEST_WALLET payment.json signed.json",
+    t("# Back on the node","# 返回节点"),cli+"relay-payment NODE_DIR signed.json APPROVAL"
+  ].join("\n");
+  $("approval").hidden=false;
+}
+async function preparePlan(){
+  resetPlan();note();
+  const version=planVersion, sender=watchAddress,recipient=$("recipient").value.trim().toLowerCase();
+  if(!sample||!sender||$("watchPanel").hidden)return;
+  if(!checked(recipient)||recipient===sender){
+    note("Use a different checked address.","请使用不同的带校验码的地址。");return;
+  }
+  const input=/^(0|[1-9][0-9]{0,7})(?:\.([0-9]{1,8}))?$/.exec($("value").value.trim());
+  const amount=input?Number(input[1])*100000000+Number((input[2]||"").padEnd(8,"0")):0;
+  if(!amount||amount>2100000000000000){
+    note("Enter a positive amount with up to 8 decimals.","请输入正数金额，最多 8 位小数。");return;
+  }
+  $("prepare").disabled=true;
+  try{
+    const head=await api.tip();
+    const [account,dest]=await Promise.all([api.balance(sender),api.balance(recipient)]);
+    const after=await api.tip();
+    if(version!==planVersion)return;
+    if(!sample||[head,after,account,dest].some(d=>d.network!==sample.network)||
+       head.id!==after.id||head.id!==sample.head.id||account.checked!==sender||
+       dest.checked!==recipient||account.address===dest.address)return changed();
+    showAccount(account);
+    const fee=head.network.startsWith("QBX-devnet-v7")?100+2*JSON.stringify(["pay",dest.address,amount]).length:0;
+    if(amount+fee>account.spendable){
+      note("Insufficient spendable balance including the fee.","可用余额不足以支付金额与手续费。");return;
+    }
+    prepared={format:"QBX-local-payment-1",network:head.network,sender,recipient,
+      amount,fee,nonce:account.next,height:head.height,hash:head.id,created:Math.floor(Date.now()/1000)};
+    showPlan();
+  }catch{
+    if(version===planVersion)note("Check the recipient address, network and connection.","请核对收款地址、网络和连接。");
+  }finally{if(version===planVersion)$("prepare").disabled=false}
+}
+$("watch").onsubmit=e=>{e.preventDefault();return watch($("owner").value)};
+$("owner").oninput=stopWatch;
+$("forget").onclick=()=>{stopWatch();$("owner").value=""};
+$("watchAssets").onclick=()=>choose("portfolio",watchAddress);
+$("pay").onsubmit=e=>{e.preventDefault();return preparePlan()};
+$("recipient").oninput=$("value").oninput=()=>{resetPlan();note()};
+$("savePlan").onclick=()=>{
+  if(!prepared||!sample||sample.head.id!==prepared.hash||Date.now()>=1000*(prepared.created+3600))return changed();
+  const href=URL.createObjectURL(new Blob([JSON.stringify(prepared)+"\n"],{type:"application/json"}));
+  const link=el("a","");link.href=href;link.download="payment.json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(href),30000);
+};
+$("saveStatus").onclick=()=>{
+  if(!sample?.network.startsWith("QBX-devnet-v7")||document.hidden||Date.now()-last>12000)return refresh();
+  // Export only the fields of GET /v1/status. Never copy receipts or watched addresses.
+  const {network,node,uptime,pending,peers,profile,transport,maxTx,maxPool,head,resources}=sample;
+  const status={network,node,uptime,pending,peers,profile,transport,maxTx,maxPool,head,resources};
+  const text=JSON.stringify({format:"QBX-status-1",captured:Math.floor(last/1000),status})+"\n";
+  const href=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+  const link=el("a","");link.href=href;link.download="QBX-"+node+"-status.json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(href),30000);
+};
+function portfolio(data,history){
+  if(data.network!==sample.network)throw Error();
+  details(label("portfolio"),{checked:data.checked,height:data.height,hash:data.hash});
+  const dl=$("detail");
+  const row=title=>{
+    const box=el("div","","holding"),value=el("dd","");
+    box.append(el("dt",title),value);dl.append(box);return value;
+  };
+  const native=row(t("Test QBX","测试 QBX"));
+  native.append(el("b",coins(data.balance)),el("small",data.balance+t(" base units"," 最小单位")));
+  if(!data.entries.length)native.append(el("small",t("No other assets on this page.","本页无其他资产。")));
+  for(const entry of data.entries){
+    const nft=entry.kind==="QBX-721",vm=entry.kind==="QBX-VM1";
+    const value=row(entry.name+" · "+(nft?"QBX-721":vm?"QBX-VM1":"QBX-20"));
+    const amount=nft?entry.symbol+" #"+entry.serial:vm?coins(entry.funds):
+      quantity(entry.units,entry.decimals)+" "+entry.symbol;
+    value.append(el("b",amount));
+    if(vm)value.append(el("small",t("Contract funds · Calls ","合约资金 · 调用次数 ")+entry.calls));
+    if(!vm&&!nft)value.append(el("small",entry.units+t(" base units"," 最小单位")));
+    if(entry.delegate)value.append(el("small",t("Delegate","授权代理")),link("balance",entry.delegate));
+    if(entry.listing)value.append(el("small",t("Locked in listing","挂单锁定")+
+      (entry.price!==undefined?" · "+coins(entry.price):""),"locked"),link("receipt",entry.listing));
+    value.append(el("small",t("Creation receipt","创建回执")),link("receipt",entry.id));
+  }
+  if(history.length>1||data.next){
+    const bar=el("div","","pages"),controls=el("dd","");
+    bar.append(el("dt",t("Page ","页码 ")+history.length),controls);
+    function pageButton(text,stack){
+      const btn=el("button",text);
+      btn.onclick=()=>{
+        selected.history=stack;inspect(true);
+        $("results").scrollIntoView({block:"start"});
+      };
+      controls.append(btn);
+    }
+    if(history.length>1)pageButton(t("Previous","上一页"),history.slice(0,-1));
+    if(data.next)pageButton(t("Next","下一页"),[...history,data.next]);
+    dl.append(bar);
+  }
+}
+async function inspect(reset=false){
+  const seq=++token;
+  if(!sample)return details(t("Node unavailable","节点不可用"),{});
+  if(!selected)return details(t("Chain tip","链顶"),sample.blocks[0]??{height:0,hash:sample.head.id,supply:0});
+  const {kind,id}=selected;
+  if(reset)details(t("Loading…","加载中…"),{});
+  else clearObservation();
+  try{
+    if(kind==="block"&&!Number.isSafeInteger(id))throw Error();
+    if(kind==="portfolio"){
+      if($("portfolioOption").disabled)throw Error();
+      const {history}=selected;
+      const data=await api.portfolio(id,history.at(-1));
+      if(seq===token)portfolio(data,history);
+      return;
+    }
+    const data=await api[kind](id);
+    if(seq!==token)return;
+    details(label(kind),data);
+    if(kind==="balance"&&data.checked){
+      const open=el("button",t("Watch in Core wallet","在核心钱包中查看"),"portfolio");
+      open.onclick=()=>{
+        $("wallet").open=true;
+        $("wallet").scrollIntoView({block:"start"});
+        return watch(data.checked);
+      };
+      $("detail").append(open);
+    }
+    if(kind==="balance"&&!$("portfolioOption").disabled){
+      const more=el("button",t("View confirmed assets","查看已确认资产"),"portfolio");
+      more.onclick=()=>choose("portfolio",id);
+      $("detail").append(more);
+    }
+  }catch(e){
+    if(seq!==token)return;
+    if(kind==="portfolio"&&e.status===409){
+      selected.history=[null];
+      details(t("Chain changed. Returning to page one…","链已更新。正在返回第一页…"),{});
+      return;
+    }
+    const message=e.status===404?t("Block unavailable","区块不存在"):
+      e.status===503||e.status===429||e.name==="TimeoutError"||e.name==="TypeError"?
+      t("Node unavailable","节点不可用"):t("Check the value and network","请检查输入值和网络");
+    details(message,{});
+  }
+}
+function render(){
+  const s=sample;
+  $("saveStatus").hidden=!s?.network.startsWith("QBX-devnet-v7");
+  $("portfolioOption").hidden=$("portfolioOption").disabled=!s?.network.startsWith("QBX-devnet-v7");
+  $("signal").textContent=s?t("Connected","已连接"):t("Disconnected · retrying","连接中断，正在重试");
+  $("signal").classList.toggle("online",!!s);
+  $("timestamp").textContent=s?when(last):"";
+  $("network").textContent=s?s.network+" · "+s.node+" · "+(s.transport==="hybrid"?t("Hybrid TLS","混合 TLS"):t("Standard TLS","标准 TLS")):"—";
+  for(const k of ["peers","pending"])$(k).textContent=s?.[k]??"—";
+  $("height").textContent=s?.head.height??"—";
+  $("memory").textContent=s?(s.resources.rss/1048576).toFixed(1):"—";
+  list();return Promise.all([inspect(),updateWatch()]);
+}
+function placeholder(){
+  const kind=$("kind").value,q=$("query");
+  q.placeholder=kind==="block"?t("Block height, starting at 1","区块高度，从 1 开始"):
+    kind==="receipt"?t("64-character transaction ID","64 位交易标识"):t("Test address only","仅输入测试地址");
+  q.setAttribute("aria-label",q.placeholder);
+  q.inputMode=kind==="block"?"numeric":"text";
+  $("kind").setAttribute("aria-label",t("Lookup type","查询类型"));
+}
+$("kind").onchange=()=>{$("query").value="";placeholder();$("query").focus()};
+$("search").onsubmit=e=>{
+  e.preventDefault();
+  const kind=$("kind").value,id=$("query").value.trim();
+  choose(kind,kind==="block"?(/^[1-9]\d*$/.test(id)?Number(id):id):id);
+};
+$("blocks").onclick=()=>{pool=false;list()};
+$("pool").onclick=()=>{pool=true;list()};
+$("lang").onclick=()=>{
+  cn=!cn;document.documentElement.lang=cn?"zh-CN":"en";
+  document.title=t("QBX · Local explorer","QBX · 本地区块浏览器");
+  $("lang").lang=cn?"en":"zh-CN";$("lang").textContent=t("简体中文","English");
+  for(const item of document.querySelectorAll("[data-cn]")){
+    item.dataset.en??=item.textContent;item.textContent=t(item.dataset.en,item.dataset.cn);
+  }
+  placeholder();render();
+};
+async function refresh(){
+  if(running||document.hidden)return;
+  running=true;clearObservation();
+  try{sample=await api.overview();last=Date.now()}catch{sample=null}
+  try{if(!document.hidden)await render()}finally{running=false}
+}
+placeholder();refresh();setInterval(refresh,4000);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){++token;clearObservation();hideAccount()}
+  else refresh();
+});
+</script>
+</body>
+</html>

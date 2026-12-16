@@ -1,0 +1,1224 @@
+{
+  "scope": "offline-sensitivity",
+  "mainnetReady": false,
+  "options": [
+    {
+      "rules": {
+        "name": "v2",
+        "parentSHA256": "b20ca113199609d7146ec01bb0e0df592833453c078def61dc57c35d820adc5e",
+        "blocks": 120,
+        "maxPower": 492,
+        "targetSeconds": 10,
+        "spanClamp": [
+          "1/2",
+          "2"
+        ],
+        "activation": null,
+        "productionTarget": null
+      },
+      "sha256": "1d7c88539fdf4acd4914d8d6b807464de8594b6267dab9d4b30df04282f4a1f7",
+      "minWork": "1048576",
+      "histories": [
+        {
+          "scenario": "steady",
+          "height": 1920,
+          "seconds": "19200",
+          "work": "32212254720",
+          "issued": "160000000000",
+          "first": [
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "1200",
+          "firstGoal": {
+            "blocksBefore": 0,
+            "secondsBefore": "0"
+          },
+          "onTime": 16,
+          "trace": "83e14fe280275190ebc2e6146989770888814367f83aedea56aea6131ec241ff"
+        },
+        {
+          "scenario": "fast",
+          "height": 1920,
+          "seconds": "17700",
+          "work": "118782689280",
+          "issued": "160000000000",
+          "first": [
+            "300",
+            "600",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "1200",
+          "firstGoal": {
+            "blocksBefore": 240,
+            "secondsBefore": "900"
+          },
+          "onTime": 14,
+          "trace": "9137e295b86a43a6c41d60c122e559c870828559141161887917866f6edec000"
+        },
+        {
+          "scenario": "sixteenth",
+          "height": 1920,
+          "seconds": "50400",
+          "work": "5284823040",
+          "issued": "160000000000",
+          "first": [
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "19200",
+          "firstGoal": {
+            "blocksBefore": 480,
+            "secondsBefore": "36000"
+          },
+          "onTime": 12,
+          "trace": "7d6d863c4303d862941b4b49e4a1e567be073f233a8aa7a90ef15604b65a17f5"
+        },
+        {
+          "scenario": "thirtySecond",
+          "height": 1920,
+          "seconds": "100800",
+          "work": "5284823040",
+          "issued": "160000000000",
+          "first": [
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "2400",
+            "2400",
+            "2400"
+          ],
+          "last": "2400",
+          "peak": "38400",
+          "firstGoal": null,
+          "onTime": 0,
+          "trace": "14cfaa947f1ec3c2b0263aabe72a086edf202d4c7b5587e68a76147d3b4b39dc"
+        },
+        {
+          "scenario": "sixtyFourth",
+          "height": 1920,
+          "seconds": "201600",
+          "work": "5284823040",
+          "issued": "160000000000",
+          "first": [
+            "76800",
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "4800",
+            "4800",
+            "4800"
+          ],
+          "last": "4800",
+          "peak": "76800",
+          "firstGoal": null,
+          "onTime": 0,
+          "trace": "0b9ded8f42bec97bb13ac625507e5b09bc0b759966bcf531b04b971a7be678d9"
+        },
+        {
+          "scenario": "belowLimit",
+          "height": 1920,
+          "seconds": "403200",
+          "work": "5284823040",
+          "issued": "160000000000",
+          "first": [
+            "153600",
+            "76800",
+            "38400",
+            "19200",
+            "9600",
+            "9600",
+            "9600",
+            "9600"
+          ],
+          "last": "9600",
+          "peak": "153600",
+          "firstGoal": null,
+          "onTime": 0,
+          "trace": "8a54eb5f64a93d80f0b25f3ac36b799b1436bd85ca0b2fc4b5ff99b08ca76e0f"
+        },
+        {
+          "scenario": "recovery",
+          "height": 1920,
+          "seconds": "169170",
+          "work": "14218690560",
+          "issued": "160000000000",
+          "first": [
+            "76800",
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "4800",
+            "4800",
+            "4800"
+          ],
+          "last": "1200",
+          "peak": "76800",
+          "firstGoal": {
+            "blocksBefore": 1440,
+            "secondsBefore": "164370"
+          },
+          "onTime": 4,
+          "trace": "ef8b29091a01987ea6525af7bb9b9aeb4f0b6712a22e592d6647fb37af7905ff"
+        },
+        {
+          "scenario": "pause",
+          "height": 1920,
+          "seconds": "22200",
+          "work": "31205621760",
+          "issued": "160000000000",
+          "first": [
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "4800",
+            "600",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "4800",
+          "firstGoal": {
+            "blocksBefore": 0,
+            "secondsBefore": "0"
+          },
+          "onTime": 14,
+          "trace": "69438a611b24e510495deb67063346ad6f4d36261515708ad77b0b03bcac9dc2"
+        },
+        {
+          "scenario": "flip30",
+          "height": 1920,
+          "seconds": "19500",
+          "work": "26172455520",
+          "issued": "160000000000",
+          "first": [
+            "1500",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "1500",
+          "firstGoal": {
+            "blocksBefore": 120,
+            "secondsBefore": "1500"
+          },
+          "onTime": 15,
+          "trace": "c75d380df012efc87111146b45f4209ef0f675015a29b5da653b2e77a8402731"
+        },
+        {
+          "scenario": "flip60",
+          "height": 1920,
+          "seconds": "19500",
+          "work": "26172455520",
+          "issued": "160000000000",
+          "first": [
+            "1500",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "1500",
+          "firstGoal": {
+            "blocksBefore": 120,
+            "secondsBefore": "1500"
+          },
+          "onTime": 15,
+          "trace": "c75d380df012efc87111146b45f4209ef0f675015a29b5da653b2e77a8402731"
+        },
+        {
+          "scenario": "flip120",
+          "height": 1920,
+          "seconds": "21600",
+          "work": "24159191040",
+          "issued": "160000000000",
+          "first": [
+            "2400",
+            "300",
+            "2400",
+            "300",
+            "2400",
+            "300",
+            "2400",
+            "300"
+          ],
+          "last": "300",
+          "peak": "2400",
+          "firstGoal": null,
+          "onTime": 0,
+          "trace": "5659bd939ce80ba3304e0a2f19a7b59b5f87b2ff6eecf747a26d5c38cc6039ff"
+        }
+      ],
+      "fork": {
+        "commonHeight": 960,
+        "longer": {
+          "id": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "height": 1200,
+          "work": "251658240",
+          "next": "12786682062094304179739022253232809188346257992355721833919106906625522642205759980012773798148063113870651109873281527379754908382364816614564560896",
+          "issued": "100000000000"
+        },
+        "shorter": {
+          "id": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+          "height": 1160,
+          "work": "293601280",
+          "next": "6393341031047152089869511126616404594173128996177860916959553453312761321102879990006386899074031556935325554936640763689877454191182408307282280448",
+          "issued": "96666666666"
+        },
+        "selected": "shorter"
+      }
+    },
+    {
+      "rules": {
+        "name": "wide120",
+        "parentSHA256": "b20ca113199609d7146ec01bb0e0df592833453c078def61dc57c35d820adc5e",
+        "blocks": 120,
+        "maxPower": 494,
+        "targetSeconds": 10,
+        "spanClamp": [
+          "1/2",
+          "2"
+        ],
+        "activation": null,
+        "productionTarget": null
+      },
+      "sha256": "0c24fe6aaef7708456423dd7a7cc94f2f976693bd528078eb3475e057cea0f63",
+      "minWork": "262144",
+      "histories": [
+        {
+          "scenario": "steady",
+          "height": 1920,
+          "seconds": "19200",
+          "work": "32212254720",
+          "issued": "160000000000",
+          "first": [
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "1200",
+          "firstGoal": {
+            "blocksBefore": 0,
+            "secondsBefore": "0"
+          },
+          "onTime": 16,
+          "trace": "83e14fe280275190ebc2e6146989770888814367f83aedea56aea6131ec241ff"
+        },
+        {
+          "scenario": "fast",
+          "height": 1920,
+          "seconds": "17700",
+          "work": "118782689280",
+          "issued": "160000000000",
+          "first": [
+            "300",
+            "600",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "1200",
+          "firstGoal": {
+            "blocksBefore": 240,
+            "secondsBefore": "900"
+          },
+          "onTime": 14,
+          "trace": "9137e295b86a43a6c41d60c122e559c870828559141161887917866f6edec000"
+        },
+        {
+          "scenario": "sixteenth",
+          "height": 1920,
+          "seconds": "50400",
+          "work": "5284823040",
+          "issued": "160000000000",
+          "first": [
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "19200",
+          "firstGoal": {
+            "blocksBefore": 480,
+            "secondsBefore": "36000"
+          },
+          "onTime": 12,
+          "trace": "7d6d863c4303d862941b4b49e4a1e567be073f233a8aa7a90ef15604b65a17f5"
+        },
+        {
+          "scenario": "thirtySecond",
+          "height": 1920,
+          "seconds": "87600",
+          "work": "4592762880",
+          "issued": "160000000000",
+          "first": [
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "38400",
+          "firstGoal": {
+            "blocksBefore": 600,
+            "secondsBefore": "74400"
+          },
+          "onTime": 11,
+          "trace": "ae31eebea2e312ce972f9de65d4b9c10ef8427a1e5eda7046850e2fd0e40a802"
+        },
+        {
+          "scenario": "sixtyFourth",
+          "height": 1920,
+          "seconds": "163200",
+          "work": "4278190080",
+          "issued": "160000000000",
+          "first": [
+            "76800",
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "76800",
+          "firstGoal": {
+            "blocksBefore": 720,
+            "secondsBefore": "151200"
+          },
+          "onTime": 10,
+          "trace": "8b05282a29fb97a2c59327b598a73bdb38fad6006563eba7bb46ece64ebcc98d"
+        },
+        {
+          "scenario": "belowLimit",
+          "height": 1920,
+          "seconds": "326400",
+          "work": "4278190080",
+          "issued": "160000000000",
+          "first": [
+            "153600",
+            "76800",
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "2400"
+          ],
+          "last": "2400",
+          "peak": "153600",
+          "firstGoal": null,
+          "onTime": 0,
+          "trace": "0beb6be70eb80c4670f937bcddc70dd2b024cc0f34a013ca36d18aff4f964eb6"
+        },
+        {
+          "scenario": "recovery",
+          "height": 1920,
+          "seconds": "157410",
+          "work": "10034872320",
+          "issued": "160000000000",
+          "first": [
+            "76800",
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "76800",
+          "firstGoal": {
+            "blocksBefore": 720,
+            "secondsBefore": "151200"
+          },
+          "onTime": 4,
+          "trace": "372caf4ba99efa774b26e3a3f9d5875449adbef9b263a31f5ccc509668ab249c"
+        },
+        {
+          "scenario": "pause",
+          "height": 1920,
+          "seconds": "22200",
+          "work": "31205621760",
+          "issued": "160000000000",
+          "first": [
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "4800",
+            "600",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "4800",
+          "firstGoal": {
+            "blocksBefore": 0,
+            "secondsBefore": "0"
+          },
+          "onTime": 14,
+          "trace": "69438a611b24e510495deb67063346ad6f4d36261515708ad77b0b03bcac9dc2"
+        },
+        {
+          "scenario": "flip30",
+          "height": 1920,
+          "seconds": "19500",
+          "work": "26172455520",
+          "issued": "160000000000",
+          "first": [
+            "1500",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "1500",
+          "firstGoal": {
+            "blocksBefore": 120,
+            "secondsBefore": "1500"
+          },
+          "onTime": 15,
+          "trace": "c75d380df012efc87111146b45f4209ef0f675015a29b5da653b2e77a8402731"
+        },
+        {
+          "scenario": "flip60",
+          "height": 1920,
+          "seconds": "19500",
+          "work": "26172455520",
+          "issued": "160000000000",
+          "first": [
+            "1500",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "1500",
+          "firstGoal": {
+            "blocksBefore": 120,
+            "secondsBefore": "1500"
+          },
+          "onTime": 15,
+          "trace": "c75d380df012efc87111146b45f4209ef0f675015a29b5da653b2e77a8402731"
+        },
+        {
+          "scenario": "flip120",
+          "height": 1920,
+          "seconds": "21600",
+          "work": "24159191040",
+          "issued": "160000000000",
+          "first": [
+            "2400",
+            "300",
+            "2400",
+            "300",
+            "2400",
+            "300",
+            "2400",
+            "300"
+          ],
+          "last": "300",
+          "peak": "2400",
+          "firstGoal": null,
+          "onTime": 0,
+          "trace": "5659bd939ce80ba3304e0a2f19a7b59b5f87b2ff6eecf747a26d5c38cc6039ff"
+        }
+      ],
+      "fork": {
+        "commonHeight": 960,
+        "longer": {
+          "id": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "height": 1200,
+          "work": "62914560",
+          "next": "51146728248377216718956089012931236753385031969422887335676427626502090568823039920051095192592252455482604439493126109519019633529459266458258243584",
+          "issued": "100000000000"
+        },
+        "shorter": {
+          "id": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+          "height": 1160,
+          "work": "73400320",
+          "next": "25573364124188608359478044506465618376692515984711443667838213813251045284411519960025547596296126227741302219746563054759509816764729633229129121792",
+          "issued": "96666666666"
+        },
+        "selected": "shorter"
+      }
+    },
+    {
+      "rules": {
+        "name": "wide60",
+        "parentSHA256": "b20ca113199609d7146ec01bb0e0df592833453c078def61dc57c35d820adc5e",
+        "blocks": 60,
+        "maxPower": 494,
+        "targetSeconds": 10,
+        "spanClamp": [
+          "1/2",
+          "2"
+        ],
+        "activation": null,
+        "productionTarget": null
+      },
+      "sha256": "27c5cb7385d9e6a3210c1b0bc33a487746600d577719c8f3a3257e6a7f39a5cd",
+      "minWork": "262144",
+      "histories": [
+        {
+          "scenario": "steady",
+          "height": 1920,
+          "seconds": "19200",
+          "work": "32212254720",
+          "issued": "160000000000",
+          "first": [
+            "600",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600"
+          ],
+          "last": "600",
+          "peak": "600",
+          "firstGoal": {
+            "blocksBefore": 0,
+            "secondsBefore": "0"
+          },
+          "onTime": 32,
+          "trace": "9c12e726d6d974dce1e7c3591a6a22d12d009ea7d862c5453fe5766ab2eacf59"
+        },
+        {
+          "scenario": "fast",
+          "height": 1920,
+          "seconds": "18450",
+          "work": "123815854080",
+          "issued": "160000000000",
+          "first": [
+            "150",
+            "300",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600"
+          ],
+          "last": "600",
+          "peak": "600",
+          "firstGoal": {
+            "blocksBefore": 120,
+            "secondsBefore": "450"
+          },
+          "onTime": 30,
+          "trace": "3214097f623303164913be43aee43b4dafa953d17adc6012861151e27e085c05"
+        },
+        {
+          "scenario": "sixteenth",
+          "height": 1920,
+          "seconds": "34800",
+          "work": "3649044480",
+          "issued": "160000000000",
+          "first": [
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "600",
+            "600",
+            "600",
+            "600"
+          ],
+          "last": "600",
+          "peak": "9600",
+          "firstGoal": {
+            "blocksBefore": 240,
+            "secondsBefore": "18000"
+          },
+          "onTime": 28,
+          "trace": "2e5ee40c62c47df4cdf495fbee76e846e88d19259b19388fa8141495be549d05"
+        },
+        {
+          "scenario": "thirtySecond",
+          "height": 1920,
+          "seconds": "53400",
+          "work": "2799697920",
+          "issued": "160000000000",
+          "first": [
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "600",
+            "600",
+            "600"
+          ],
+          "last": "600",
+          "peak": "19200",
+          "firstGoal": {
+            "blocksBefore": 300,
+            "secondsBefore": "37200"
+          },
+          "onTime": 27,
+          "trace": "a747806d08dba1f57ce452dcfadbdb867579fbeb59bfb7df60c52ae1c78e0d82"
+        },
+        {
+          "scenario": "sixtyFourth",
+          "height": 1920,
+          "seconds": "91200",
+          "work": "2390753280",
+          "issued": "160000000000",
+          "first": [
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "600",
+            "600"
+          ],
+          "last": "600",
+          "peak": "38400",
+          "firstGoal": {
+            "blocksBefore": 360,
+            "secondsBefore": "75600"
+          },
+          "onTime": 26,
+          "trace": "41fee087d69b60e2a6223995a083383a95587c0300836dfa7f441a75472984e3"
+        },
+        {
+          "scenario": "belowLimit",
+          "height": 1920,
+          "seconds": "182400",
+          "work": "2390753280",
+          "issued": "160000000000",
+          "first": [
+            "76800",
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "1200"
+          ],
+          "last": "1200",
+          "peak": "76800",
+          "firstGoal": null,
+          "onTime": 0,
+          "trace": "19b398cb6d9aed54ec7e6965be6f33a2e7e771fc175b1f42f9ab69d41dba05cf"
+        },
+        {
+          "scenario": "recovery",
+          "height": 1920,
+          "seconds": "88305",
+          "work": "13196328960",
+          "issued": "160000000000",
+          "first": [
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "600",
+            "600"
+          ],
+          "last": "600",
+          "peak": "38400",
+          "firstGoal": {
+            "blocksBefore": 360,
+            "secondsBefore": "75600"
+          },
+          "onTime": 20,
+          "trace": "31f27bcfb823995b3b3a2ec4850c888ab77509b6fee4099d7743e3c3266f9134"
+        },
+        {
+          "scenario": "pause",
+          "height": 1920,
+          "seconds": "22500",
+          "work": "31708938240",
+          "issued": "160000000000",
+          "first": [
+            "600",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600"
+          ],
+          "last": "600",
+          "peak": "4200",
+          "firstGoal": {
+            "blocksBefore": 0,
+            "secondsBefore": "0"
+          },
+          "onTime": 30,
+          "trace": "8ee963beef0b071ce5fec27ad78bcc5d176bc14cd948b24164bd962db3aa0c00"
+        },
+        {
+          "scenario": "flip30",
+          "height": 1920,
+          "seconds": "19350",
+          "work": "25971128880",
+          "issued": "160000000000",
+          "first": [
+            "750",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600",
+            "600"
+          ],
+          "last": "600",
+          "peak": "750",
+          "firstGoal": {
+            "blocksBefore": 60,
+            "secondsBefore": "750"
+          },
+          "onTime": 31,
+          "trace": "284a6149a055823fa6f79e04c7023ce6f29b96845968767e5fff9b8f904337b6"
+        },
+        {
+          "scenario": "flip60",
+          "height": 1920,
+          "seconds": "21600",
+          "work": "24159191040",
+          "issued": "160000000000",
+          "first": [
+            "1200",
+            "150",
+            "1200",
+            "150",
+            "1200",
+            "150",
+            "1200",
+            "150"
+          ],
+          "last": "150",
+          "peak": "1200",
+          "firstGoal": null,
+          "onTime": 0,
+          "trace": "81b3b925de2f6222e4c7ba748b3804ac806d448342213d727bf9ec9b0106752a"
+        },
+        {
+          "scenario": "flip120",
+          "height": 1920,
+          "seconds": "30600",
+          "work": "34728837120",
+          "issued": "160000000000",
+          "first": [
+            "1200",
+            "600",
+            "150",
+            "300",
+            "2400",
+            "1200",
+            "150",
+            "300"
+          ],
+          "last": "300",
+          "peak": "2400",
+          "firstGoal": {
+            "blocksBefore": 60,
+            "secondsBefore": "1200"
+          },
+          "onTime": 1,
+          "trace": "670db267add57496980ada807e345226181eed1063f3ea35046f99ead5797d31"
+        }
+      ],
+      "fork": {
+        "commonHeight": 960,
+        "longer": {
+          "id": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "height": 1200,
+          "work": "62914560",
+          "next": "51146728248377216718956089012931236753385031969422887335676427626502090568823039920051095192592252455482604439493126109519019633529459266458258243584",
+          "issued": "100000000000"
+        },
+        "shorter": {
+          "id": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+          "height": 1160,
+          "work": "152043520",
+          "next": "6393341031047152089869511126616404594173128996177860916959553453312761321102879990006386899074031556935325554936640763689877454191182408307282280448",
+          "issued": "96666666666"
+        },
+        "selected": "shorter"
+      }
+    },
+    {
+      "rules": {
+        "name": "wide30",
+        "parentSHA256": "b20ca113199609d7146ec01bb0e0df592833453c078def61dc57c35d820adc5e",
+        "blocks": 30,
+        "maxPower": 494,
+        "targetSeconds": 10,
+        "spanClamp": [
+          "1/2",
+          "2"
+        ],
+        "activation": null,
+        "productionTarget": null
+      },
+      "sha256": "45afb6565cccde546d6f85ceb1836b0dc8b2a35c9c3b1687e63995290257a112",
+      "minWork": "262144",
+      "histories": [
+        {
+          "scenario": "steady",
+          "height": 1920,
+          "seconds": "19200",
+          "work": "32212254720",
+          "issued": "160000000000",
+          "first": [
+            "300",
+            "300",
+            "300",
+            "300",
+            "300",
+            "300",
+            "300",
+            "300"
+          ],
+          "last": "300",
+          "peak": "300",
+          "firstGoal": {
+            "blocksBefore": 0,
+            "secondsBefore": "0"
+          },
+          "onTime": 64,
+          "trace": "f998ab83647f1045bc8928a395f0f33430993cf1de70f4ba84e78858534e3a4d"
+        },
+        {
+          "scenario": "fast",
+          "height": 1920,
+          "seconds": "18825",
+          "work": "126332436480",
+          "issued": "160000000000",
+          "first": [
+            "75",
+            "150",
+            "300",
+            "300",
+            "300",
+            "300",
+            "300",
+            "300"
+          ],
+          "last": "300",
+          "peak": "300",
+          "firstGoal": {
+            "blocksBefore": 60,
+            "secondsBefore": "225"
+          },
+          "onTime": 62,
+          "trace": "ab5f6bd73370d924d2623fc8b33b32ce555048a707927b3e694e27f7d583bb77"
+        },
+        {
+          "scenario": "sixteenth",
+          "height": 1920,
+          "seconds": "27000",
+          "work": "2831155200",
+          "issued": "160000000000",
+          "first": [
+            "4800",
+            "2400",
+            "1200",
+            "600",
+            "300",
+            "300",
+            "300",
+            "300"
+          ],
+          "last": "300",
+          "peak": "4800",
+          "firstGoal": {
+            "blocksBefore": 120,
+            "secondsBefore": "9000"
+          },
+          "onTime": 60,
+          "trace": "74ea2db666afba95f3da1bba5e6915db6196d2908c709a53d656540d27cc04fb"
+        },
+        {
+          "scenario": "thirtySecond",
+          "height": 1920,
+          "seconds": "36300",
+          "work": "1903165440",
+          "issued": "160000000000",
+          "first": [
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "600",
+            "300",
+            "300",
+            "300"
+          ],
+          "last": "300",
+          "peak": "9600",
+          "firstGoal": {
+            "blocksBefore": 150,
+            "secondsBefore": "18600"
+          },
+          "onTime": 59,
+          "trace": "d310d39c516ab320c9cd83dfeb25a99a259d4bd437fc45eeab1616c60ba93b09"
+        },
+        {
+          "scenario": "sixtyFourth",
+          "height": 1920,
+          "seconds": "55200",
+          "work": "1447034880",
+          "issued": "160000000000",
+          "first": [
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "600",
+            "300",
+            "300"
+          ],
+          "last": "300",
+          "peak": "19200",
+          "firstGoal": {
+            "blocksBefore": 180,
+            "secondsBefore": "37800"
+          },
+          "onTime": 58,
+          "trace": "76b2429c4fad22733d215dc199a11b62edac7528001dd559bf22171d44e4d19f"
+        },
+        {
+          "scenario": "belowLimit",
+          "height": 1920,
+          "seconds": "110400",
+          "work": "1447034880",
+          "issued": "160000000000",
+          "first": [
+            "38400",
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "600",
+            "600"
+          ],
+          "last": "600",
+          "peak": "38400",
+          "firstGoal": null,
+          "onTime": 0,
+          "trace": "eeb1d31075daad1b05a58c6d06bf3354b977b85783d95e6dbaa634fe981f8402"
+        },
+        {
+          "scenario": "recovery",
+          "height": 1920,
+          "seconds": "53753",
+          "work": "14777057280",
+          "issued": "160000000000",
+          "first": [
+            "19200",
+            "9600",
+            "4800",
+            "2400",
+            "1200",
+            "600",
+            "300",
+            "300"
+          ],
+          "last": "300",
+          "peak": "19200",
+          "firstGoal": {
+            "blocksBefore": 180,
+            "secondsBefore": "37800"
+          },
+          "onTime": 52,
+          "trace": "e9f85777b9d438048ef1b1098edb2a8cf028670526494ff3257b45468c1fb275"
+        },
+        {
+          "scenario": "pause",
+          "height": 1920,
+          "seconds": "22650",
+          "work": "31960596480",
+          "issued": "160000000000",
+          "first": [
+            "300",
+            "300",
+            "300",
+            "300",
+            "300",
+            "300",
+            "300",
+            "300"
+          ],
+          "last": "300",
+          "peak": "3900",
+          "firstGoal": {
+            "blocksBefore": 0,
+            "secondsBefore": "0"
+          },
+          "onTime": 62,
+          "trace": "b15ac60bb411ea1ba040f0b389d2bd60c63387bfef6001ece3d5abe71bf2e859"
+        },
+        {
+          "scenario": "flip30",
+          "height": 1920,
+          "seconds": "21600",
+          "work": "24159191040",
+          "issued": "160000000000",
+          "first": [
+            "600",
+            "75",
+            "600",
+            "75",
+            "600",
+            "75",
+            "600",
+            "75"
+          ],
+          "last": "75",
+          "peak": "600",
+          "firstGoal": null,
+          "onTime": 0,
+          "trace": "1929660c920a575785af72afe8ee1a0f98fd7c7b781dc0718826eedfe2eafa9c"
+        },
+        {
+          "scenario": "flip60",
+          "height": 1920,
+          "seconds": "31500",
+          "work": "35483811840",
+          "issued": "160000000000",
+          "first": [
+            "600",
+            "300",
+            "75",
+            "150",
+            "1200",
+            "600",
+            "75",
+            "150"
+          ],
+          "last": "150",
+          "peak": "1200",
+          "firstGoal": {
+            "blocksBefore": 30,
+            "secondsBefore": "600"
+          },
+          "onTime": 1,
+          "trace": "c5ed38addc838c9df1e28fbefb14a56ba5bd1393b95fa5bf7cf84529fb3e5aca"
+        },
+        {
+          "scenario": "flip120",
+          "height": 1920,
+          "seconds": "24900",
+          "work": "37497077760",
+          "issued": "160000000000",
+          "first": [
+            "600",
+            "300",
+            "300",
+            "300",
+            "75",
+            "150",
+            "300",
+            "300"
+          ],
+          "last": "300",
+          "peak": "1200",
+          "firstGoal": {
+            "blocksBefore": 30,
+            "secondsBefore": "600"
+          },
+          "onTime": 33,
+          "trace": "dbaf530fbe803b82dec04ad23542d42f65d479357edd8c092e35c49bd5af0870"
+        }
+      ],
+      "fork": {
+        "commonHeight": 960,
+        "longer": {
+          "id": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "height": 1200,
+          "work": "62914560",
+          "next": "51146728248377216718956089012931236753385031969422887335676427626502090568823039920051095192592252455482604439493126109519019633529459266458258243584",
+          "issued": "100000000000"
+        },
+        "shorter": {
+          "id": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+          "height": 1160,
+          "work": "830996480",
+          "next": "799167628880894011233688890827050574271641124522232614619944181664095165137859998750798362384253944616915694367080095461234681773897801038410285056",
+          "issued": "96666666666"
+        },
+        "selected": "shorter"
+      }
+    }
+  ]
+}

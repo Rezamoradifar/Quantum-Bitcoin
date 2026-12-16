@@ -1,0 +1,85 @@
+﻿QBX   /   PRIVATE NETWORK TRIALS   /   私有网络测试
+15 December 2026   ·   2026 年 12 月 15 日
+
+Scope
+One Linux host. Temporary identities, loopback TLS and disposable chains.
+The two Core versions ran separately. Web 0.5 has a different ledger.
+No public network or real funds. Measurements describe individual runs.
+
+Maximum roster
+16 processes, 120 peer connections, 8 simultaneous senders and 64 payments
+per version. Each run stopped four peers together. While they were offline
+the remaining peers confirmed a block. All 16 agreed after restart.
+Checked 32 signed reports per run, including records from before the outage.
+Core 0.6 caught up in 451 ms and restored all links in 2,050 ms.
+Core 0.7 caught up in 487 ms and restored all links in 1,970 ms.
+Both runs used ML-DSA-87 node identities and X25519MLKEM768 with TLS 1.3.
+
+Relay interruption
+Five processes per run, four senders and a 1.6-second relay pause followed
+by interruption. All 256 entries converged. The relay restarted again
+halfway through confirmation. The queue emptied without a recorded peer error.
+The figures below show time to reconcile the full queue after restart.
+                                       Standard      Capacity + hybrid TLS
+Core 0.6   ·   256 payments             2,430 ms      2,078 ms
+Core 0.7   ·   256 contract calls         894 ms      1,008 ms
+The two configurations differ in both transport and block size. Do not
+attribute the timing difference to either change. The 64-entry profile used
+four blocks in place of eight. Both target 600 seconds per block. Even the
+larger profile permits only about 0.107 transfers per second at that interval.
+
+History and signatures
+Core 0.6 checked heights 1,024 and 1,032 with 256 transfers and 32 reads.
+Core 0.7 resumed a changing branch over 102 pages. Python replay agreed.
+An initial 16-peer trial detected duplicate connections during discovery.
+Assigning one initiator to each discovered pair resolved those errors in
+the two runs above. Both packages passed offline signature checks with
+disposable keys. The distributed ZIPs have unsigned checksums.
+
+Limits
+One million in-process GET calls with synthetic SQLite data returned 83,335
+full snapshots and 916,665 unchanged responses. There were no errors.
+This workload excludes live HTTP traffic, real visitors and hosted storage.
+Independent audit, multi-host and multi-operator trials, production signing,
+physical mobile devices and a reviewed launch specification remain open.
+
+简体中文
+
+测试范围
+单台 Linux 主机，临时身份、本机回环 TLS、一次性测试链。两个核心版本分别运行。
+网页版 0.5 使用独立账本。未连接公共网络，未使用真实资金。各项时间为单次测量结果。
+
+节点规模
+每个版本使用 16 个进程、120 条连接和 8 个并发发送方，完成 64 笔转账。
+同时停止 4 个节点，剩余节点在此期间确认一个区块。重启后全部 16 个节点的链头一致。
+每轮核验 32 份签名报告，包含中断之前的记录。
+核心 0.6 在 451 毫秒内追上链头，2,050 毫秒内恢复全部连接。
+核心 0.7 在 487 毫秒内追上链头，1,970 毫秒内恢复全部连接。
+两轮均使用 ML-DSA-87 节点证书和 TLS 1.3 的 X25519MLKEM768 密钥交换。
+
+中继中断
+每轮使用 5 个进程和 4 个发送方。中继暂停 1.6 秒后中断，重启后 256 项队列一致。
+确认一半时再次重启中继。最终队列清空，节点未记录通信错误。
+核心 0.6 处理 256 笔转账，标准模式和混合通信容量模式恢复队列分别耗时 2,430 和 2,078 毫秒。
+核心 0.7 处理 256 次合约调用，分别耗时 894 和 1,008 毫秒。
+两种配置同时改变通信和区块容量，无法将时间差归因于单项变化。
+容量模式将所需区块从 8 个减少到 4 个。两者目标出块间隔均为 600 秒。
+按该间隔计算，64 笔的模式理论上限约为每秒 0.107 笔。
+
+历史和签名
+核心 0.6 在高度 1,024 和 1,032 核对检查点，期间完成 256 笔转账和 32 次读取。
+核心 0.7 在分支变化后重新连接，共同步 102 页。Python 重放结果一致。
+初次测试发现部分节点同时发起连接。为每对发现的节点指定唯一发起方后，两轮均未再出现该错误。
+两个软件包均使用临时密钥通过离线签名验证。随附的 ZIP 校验值没有正式签名。
+
+限制
+在进程内对模拟 SQLite 数据执行一百万次 GET 调用，返回 83,335 次完整快照、916,665 次未修改响应，无错误。
+该测试不涵盖实际 HTTP 流量、真实访客和托管存储。
+独立审计、多主机及多运营方测试、正式签名、真机验证和上线规范审核仍待完成。
+
+SHA-256   /   文件校验值
+cababd48a10173799acc4aaa2ae923ef45c9f919b38d75aadd5f34b9c0e9296d  QBX-Core-0.6.0.zip
+2dd16210ebb4482d7962f5971cf44ebfb76bc9f393da3bba3ac7ce844e020115  QBX-Core-0.7.0.zip
+695e2fbdfb1789df40b56fee0fa5eb933ead0f60edbd377a0a35ad9915b4b715  QBX-Miner-0.5.0.zip
+dbf2091298d64eb92841b962327de086d3368541ac935804ce5fb7c1afc05049  QBX-Node-0.5.0.zip
+5a60457a22685db6a7f427701c81adb85637647dd3789379dfcade6fb0798968  QBX-Server.zip

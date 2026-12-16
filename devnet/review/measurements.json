@@ -1,0 +1,230 @@
+{
+  "scope": "private test only",
+  "date": "2026-12-15",
+  "publicNetwork": false,
+  "mainnet": false,
+  "externalReview": "pending",
+  "sourceBase": "e38b281b59b39aee404dc2083b5f08b846b09dae",
+  "runtime": {
+    "node": "24.24.0",
+    "opensslCLI": "3.5.10"
+  },
+  "sha256": {
+    "public/QBX-Core-0.6.0.zip": "10a398b254b04a57c56ad3083359e418555d9f27b47ee58f3578a55615ac3782",
+    "public/QBX-Core-0.7.0.zip": "fd3151588729545b5dc0fe5c4461105c68f5febd6a2fe67871af01a0788cdaec",
+    "public/QBX-Miner-0.5.0.zip": "eab7831b270aa3a7d306e33a159db31b9cd1009ba26f1ae3ce14c92b3d4780ed",
+    "public/QBX-Node-0.5.0.zip": "2a19d2466741425575ca75122e8cd20e87d4e9ac1a7e4b287b2f203685391fbc",
+    "public/QBX-Server.zip": "380b224df5dbc678c1471f8af3b755e6555e46607c03c0332921ceb5e0201803",
+    "package-lock.json": "9b7784d1a31e1672cd02851f9d63ae114df4a6370db97ee8980e38c8bdac0fca",
+    "test/ML-DSA-87-sigVer.json": "4dc645a5c35f0d006eab4f3c6a6aca32d2314db573a3be5e5d1a7c7ecc22b56d",
+    "test/signature-vectors.test.mjs": "0cda22954f5aa597699ea08ba36ff461e40e2a1d433709bb894df3d9efe6b071",
+    "test/action-interop.test.mjs": "1fd167d8c45c1fd2ce4d337ded8ba0a73049d755bfffd50959b5df0b22e54165",
+    "lab/readiness.mjs": "7212f9e04efc4fde49d25d7d91a2a26c64a6825733048950bf49980c45d56dd9",
+    "core/store.mjs": "3d0a1dec8fb1b91ebd043ac584e703e4c49bfdbe1bd642ecb6afe9531b4f6105",
+    "test/dashboard-load.mjs": "bb88d9d524c9c3c7a7e3054890b2b2bcf0e0e6e35f3725ed23f71f510f5b2c17"
+  },
+  "localGET": [
+    {
+      "profile": "in-process SQLite GET",
+      "reuse": false,
+      "advance": false,
+      "count": 4096,
+      "width": 64,
+      "full": 342,
+      "unchanged": 3754,
+      "height": 10001,
+      "queries": 5464,
+      "scans": 342,
+      "ms": 1189,
+      "readsPerSecond": 3445,
+      "p95ms": 21.2,
+      "p99ms": 28.12,
+      "peakKiB": 112380,
+      "errors": 0
+    },
+    {
+      "profile": "in-process SQLite GET",
+      "reuse": true,
+      "advance": false,
+      "count": 4096,
+      "width": 64,
+      "full": 342,
+      "unchanged": 3754,
+      "height": 10001,
+      "queries": 4120,
+      "scans": 6,
+      "ms": 224,
+      "readsPerSecond": 18314,
+      "p95ms": 4.48,
+      "p99ms": 22.35,
+      "peakKiB": 121212,
+      "errors": 0
+    },
+    {
+      "profile": "in-process SQLite GET",
+      "reuse": true,
+      "advance": true,
+      "count": 1000000,
+      "width": 64,
+      "full": 83335,
+      "unchanged": 916665,
+      "height": 10002,
+      "queries": 1001188,
+      "scans": 297,
+      "ms": 57920,
+      "readsPerSecond": 17265,
+      "p95ms": 6.94,
+      "p99ms": 15.29,
+      "peakKiB": 279776,
+      "errors": 0
+    }
+  ],
+  "payments": {
+    "packaged": true,
+    "nodes": 5,
+    "transactions": 256,
+    "oldSpaceMiB": 64,
+    "delayMs": 1600,
+    "recoveryMs": 2006,
+    "errors": 0,
+    "resources": [
+      {
+        "rss": 131665920,
+        "peakKiB": 133912,
+        "ledgerBytes": 11714048
+      },
+      {
+        "rss": 93859840,
+        "peakKiB": 152520,
+        "ledgerBytes": 11714048
+      },
+      {
+        "rss": 80789504,
+        "peakKiB": 81944,
+        "ledgerBytes": 11714048
+      },
+      {
+        "rss": 128049152,
+        "peakKiB": 132408,
+        "ledgerBytes": 11718120
+      },
+      {
+        "rss": 163753984,
+        "peakKiB": 159916,
+        "ledgerBytes": 11718120
+      }
+    ]
+  },
+  "actions": {
+    "packaged": true,
+    "nodes": 5,
+    "calls": 256,
+    "counter": 640,
+    "fees": 231078,
+    "independent": true,
+    "transactions": 257,
+    "oldSpaceMiB": 64,
+    "delayMs": 1600,
+    "recoveryMs": 1764,
+    "errors": 0,
+    "resources": [
+      {
+        "rss": 112955392,
+        "peakKiB": 115796,
+        "ledgerBytes": 11771488
+      },
+      {
+        "rss": 115863552,
+        "peakKiB": 117596,
+        "ledgerBytes": 11771488
+      },
+      {
+        "rss": 83947520,
+        "peakKiB": 83632,
+        "ledgerBytes": 11771488
+      },
+      {
+        "rss": 119349248,
+        "peakKiB": 121016,
+        "ledgerBytes": 11750936
+      },
+      {
+        "rss": 113651712,
+        "peakKiB": 122484,
+        "ledgerBytes": 11750936
+      }
+    ]
+  },
+  "history": {
+    "packaged": true,
+    "height": 1032,
+    "checkpoints": [
+      1024,
+      1032
+    ],
+    "exportPages": 20,
+    "exportMs": 505,
+    "transfers": 256,
+    "samples": [
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1031,
+      1032
+    ],
+    "reads": 32,
+    "localP95ms": 18.52,
+    "maxSampleMs": 307,
+    "initialBytes": [
+      6008552,
+      6008552,
+      6008552
+    ],
+    "finalBytes": [
+      13598208,
+      13598208,
+      13598208
+    ],
+    "peakKiB": [
+      166160,
+      138088,
+      125176
+    ],
+    "errors": 0
+  },
+  "replay": {
+    "fixture": "QBX-devnet-v6",
+    "peers": 2,
+    "fixtureMs": 10285,
+    "blocks": 65,
+    "transfers": 2048,
+    "accounts": 65,
+    "work": 1048576,
+    "followMs": 5117,
+    "pages": 33,
+    "resources": [
+      {
+        "node": "node1",
+        "rss": 110026752,
+        "peakKiB": 107448,
+        "ledgerBytes": 30740480
+      },
+      {
+        "node": "node2",
+        "rss": 91824128,
+        "peakKiB": 94220,
+        "ledgerBytes": 33024624
+      }
+    ],
+    "followerErrors": 0,
+    "exportBytes": 29883374,
+    "pythonMs": 16556,
+    "independentReplay": true,
+    "reopenMs": 2273,
+    "recovered": true,
+    "tip": "0000f8c817f89ec24afc816949d47f13cef9876f52d1d6bc4e16e9b72859574c24f0639140007e0d6e38bd69eab7d2ee1612986cb9b9f4491120e8d7248abc13"
+  }
+}

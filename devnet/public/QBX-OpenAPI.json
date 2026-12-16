@@ -1,0 +1,1464 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "QBX Core local read API · 本机只读接口",
+    "version": "1.0.0",
+    "description": "Core 0.6 and 0.7 private test networks. Use the printed loopback port. GET only, no request body. Only portfolio accepts a query. Do not send secrets. · 核心版 0.6 与 0.7 私有测试网。使用输出的本机端口。仅支持无正文 GET，只有资产分页接受查询参数。请勿发送密钥。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:{port}",
+      "variables": {
+        "port": {
+          "default": "48100",
+          "description": "Set the HTTP listener port · 设置本机 HTTP 监听端口"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/v1/status": {
+      "get": {
+        "operationId": "status",
+        "summary": "Read node and resource status · 查看节点和资源状态",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Read node and resource status · 查看节点和资源状态",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Input"
+          },
+          "403": {
+            "$ref": "#/components/responses/LocalOnly"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "405": {
+            "$ref": "#/components/responses/Method"
+          },
+          "429": {
+            "$ref": "#/components/responses/Busy"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/tip": {
+      "get": {
+        "operationId": "tip",
+        "summary": "Read the current tip, including genesis · 查看链顶，含创世状态",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Read the current tip, including genesis · 查看链顶，含创世状态",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tip"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Input"
+          },
+          "403": {
+            "$ref": "#/components/responses/LocalOnly"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "405": {
+            "$ref": "#/components/responses/Method"
+          },
+          "429": {
+            "$ref": "#/components/responses/Busy"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/overview": {
+      "get": {
+        "operationId": "overview",
+        "summary": "Read one sample of the node, recent headers and pending IDs · 查看同一次采样中的节点、近期区块头与待处理交易标识",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Read one sample of the node, recent headers and pending IDs · 查看同一次采样中的节点、近期区块头与待处理交易标识",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Input"
+          },
+          "403": {
+            "$ref": "#/components/responses/LocalOnly"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "405": {
+            "$ref": "#/components/responses/Method"
+          },
+          "429": {
+            "$ref": "#/components/responses/Busy"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/blocks/{height}": {
+      "get": {
+        "operationId": "block",
+        "summary": "Read a block header with ordered transaction IDs · 查看区块头和有序交易标识",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Height"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read a block header with ordered transaction IDs · 查看区块头和有序交易标识",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Block"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Input"
+          },
+          "403": {
+            "$ref": "#/components/responses/LocalOnly"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "405": {
+            "$ref": "#/components/responses/Method"
+          },
+          "429": {
+            "$ref": "#/components/responses/Busy"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/receipts/{id}": {
+      "get": {
+        "operationId": "receipt",
+        "summary": "Read local transaction state. Unknown IDs also return 200. · 查询本地交易状态。未知标识也返回 200。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read local transaction state. Unknown IDs also return 200. · 查询本地交易状态。未知标识也返回 200。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Input"
+          },
+          "403": {
+            "$ref": "#/components/responses/LocalOnly"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "405": {
+            "$ref": "#/components/responses/Method"
+          },
+          "429": {
+            "$ref": "#/components/responses/Busy"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/balances/{address}": {
+      "get": {
+        "operationId": "balance",
+        "summary": "Read balance and next usable nonce · 查询余额与下一可用序号",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Address"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read balance and next usable nonce · 查询余额与下一可用序号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Balance"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Input"
+          },
+          "403": {
+            "$ref": "#/components/responses/LocalOnly"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "405": {
+            "$ref": "#/components/responses/Method"
+          },
+          "429": {
+            "$ref": "#/components/responses/Busy"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/portfolio/{address}": {
+      "get": {
+        "operationId": "portfolio",
+        "summary": "Core 0.7 only. Read one page of confirmed holdings. Core 0.6 returns 404. · 仅核心版 0.7 可读已确认资产分页。0.6 返回 404。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Address"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Core 0.7 only. Read one page of confirmed holdings. Core 0.6 returns 404. · 仅核心版 0.7 可读已确认资产分页。0.6 返回 404。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portfolio"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Input"
+          },
+          "403": {
+            "$ref": "#/components/responses/LocalOnly"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "405": {
+            "$ref": "#/components/responses/Method"
+          },
+          "409": {
+            "$ref": "#/components/responses/Stale"
+          },
+          "429": {
+            "$ref": "#/components/responses/Busy"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Height": {
+        "name": "height",
+        "in": "path",
+        "description": "Positive decimal, no leading zeros · 正十进制整数，不带前导零",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Positive"
+        }
+      },
+      "ID": {
+        "name": "id",
+        "in": "path",
+        "description": "Lowercase transaction ID · 小写交易标识",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/ID"
+        }
+      },
+      "Address": {
+        "name": "address",
+        "in": "path",
+        "description": "Use literal colons and a valid checksum for this network, or a raw address · 使用英文冒号和本网络有效校验码，或使用原始地址",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{64}|[Qq][Bb][Xx][67][cCrRvV]?:[0-9A-Fa-f]{64}:[0-9A-Fa-f]{8})$"
+        }
+      },
+      "Cursor": {
+        "name": "cursor",
+        "in": "query",
+        "description": "Pass the previous next value unchanged. Omit for page one. · 原样传递上页的 next 值。第一页省略此参数。",
+        "required": false,
+        "schema": {
+          "$ref": "#/components/schemas/Cursor"
+        }
+      }
+    },
+    "responses": {
+      "Input": {
+        "description": "Invalid parameters or a request body · 参数无效或请求带有正文",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "enum": [
+                    "unexpected_body",
+                    "invalid_height",
+                    "invalid_id",
+                    "invalid_address",
+                    "invalid_request",
+                    "invalid_cursor"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "LocalOnly": {
+        "description": "Local requests only · 仅允许本机请求",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "enum": [
+                    "local_only"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "Missing": {
+        "description": "Unknown route or unavailable block height · 接口或区块高度不存在",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "enum": [
+                    "not_found",
+                    "unknown_height"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "Method": {
+        "description": "Only GET is supported · 仅支持 GET",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "enum": [
+                    "get_only"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "headers": {
+          "Allow": {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GET"
+              ]
+            }
+          }
+        }
+      },
+      "Stale": {
+        "description": "Tip changed. Discard all pages and restart. · 链顶已变化，请丢弃所有分页并重新读取。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "enum": [
+                    "stale_cursor"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "Busy": {
+        "description": "All four read slots are busy · 四个读取槽位均被占用",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "enum": [
+                    "busy"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Node read failed · 节点读取失败",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "enum": [
+                    "node_unavailable"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "UInt": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "Positive": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "Atoms": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2100000000000000,
+        "description": "100,000,000 atoms per test QBX · 每个测试 QBX 含 100,000,000 个最小单位"
+      },
+      "ID": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "BlockHash": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{128}$"
+      },
+      "CheckedAddress": {
+        "type": "string",
+        "pattern": "^qbx[67][crv]?:[0-9a-f]{64}:[0-9a-f]{8}$"
+      },
+      "Network": {
+        "type": "string",
+        "enum": [
+          "QBX-devnet-v6",
+          "QBX-devnet-v6-capacity",
+          "QBX-devnet-v6-rapid",
+          "QBX-devnet-v6-velocity",
+          "QBX-devnet-v7",
+          "QBX-devnet-v7-capacity",
+          "QBX-devnet-v7-rapid",
+          "QBX-devnet-v7-velocity"
+        ]
+      },
+      "Network7": {
+        "type": "string",
+        "enum": [
+          "QBX-devnet-v7",
+          "QBX-devnet-v7-capacity",
+          "QBX-devnet-v7-rapid",
+          "QBX-devnet-v7-velocity"
+        ]
+      },
+      "Cursor": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,480}$"
+      },
+      "Head": {
+        "type": "object",
+        "required": [
+          "id",
+          "height",
+          "time",
+          "bits",
+          "next",
+          "work",
+          "supply"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/BlockHash"
+          },
+          "height": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "time": {
+            "$ref": "#/components/schemas/UInt",
+            "description": "Unix seconds, zero at genesis · Unix 秒，创世状态为零"
+          },
+          "bits": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 16
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 16,
+            "description": "Difficulty bits for the next block · 下一区块难度位数"
+          },
+          "work": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "supply": {
+            "$ref": "#/components/schemas/Atoms"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Tip": {
+        "type": "object",
+        "required": [
+          "network",
+          "id",
+          "height",
+          "time",
+          "bits",
+          "next",
+          "work",
+          "supply"
+        ],
+        "properties": {
+          "network": {
+            "$ref": "#/components/schemas/Network"
+          },
+          "id": {
+            "$ref": "#/components/schemas/BlockHash"
+          },
+          "height": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "time": {
+            "$ref": "#/components/schemas/UInt",
+            "description": "Unix seconds, zero at genesis · Unix 秒，创世状态为零"
+          },
+          "bits": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 16
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 16,
+            "description": "Difficulty bits for the next block · 下一区块难度位数"
+          },
+          "work": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "supply": {
+            "$ref": "#/components/schemas/Atoms"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Resources": {
+        "type": "object",
+        "required": [
+          "rss",
+          "peakKiB",
+          "ledgerBytes"
+        ],
+        "properties": {
+          "rss": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "peakKiB": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "ledgerBytes": {
+            "$ref": "#/components/schemas/UInt"
+          }
+        },
+        "additionalProperties": false,
+        "description": "RSS and ledger in bytes, peak in KiB · 常驻内存和账本以字节计，峰值以 KiB 计"
+      },
+      "Status": {
+        "type": "object",
+        "required": [
+          "network",
+          "node",
+          "uptime",
+          "pending",
+          "peers",
+          "profile",
+          "transport",
+          "maxTx",
+          "maxPool",
+          "head",
+          "resources"
+        ],
+        "properties": {
+          "network": {
+            "$ref": "#/components/schemas/Network"
+          },
+          "node": {
+            "type": "string",
+            "pattern": "^node[1-9][0-9]?$"
+          },
+          "uptime": {
+            "$ref": "#/components/schemas/UInt",
+            "description": "Seconds · 秒"
+          },
+          "pending": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 256
+          },
+          "peers": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "capacity",
+              "rapid",
+              "velocity"
+            ]
+          },
+          "transport": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "hybrid"
+            ]
+          },
+          "maxTx": {
+            "type": "integer",
+            "enum": [
+              32,
+              64
+            ]
+          },
+          "maxPool": {
+            "type": "integer",
+            "const": 256
+          },
+          "head": {
+            "$ref": "#/components/schemas/Head"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/Resources"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Header": {
+        "type": "object",
+        "required": [
+          "hash",
+          "prev",
+          "height",
+          "time",
+          "bits",
+          "miner",
+          "root",
+          "nonce",
+          "ids"
+        ],
+        "properties": {
+          "hash": {
+            "$ref": "#/components/schemas/BlockHash"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/BlockHash"
+          },
+          "height": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "time": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "bits": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 16
+          },
+          "miner": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "root": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "nonce": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ID"
+            },
+            "minItems": 0,
+            "maxItems": 64,
+            "description": "Ordered transaction IDs · 有序交易标识"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Block": {
+        "type": "object",
+        "required": [
+          "network",
+          "hash",
+          "prev",
+          "height",
+          "time",
+          "bits",
+          "miner",
+          "root",
+          "nonce",
+          "ids"
+        ],
+        "properties": {
+          "network": {
+            "$ref": "#/components/schemas/Network"
+          },
+          "hash": {
+            "$ref": "#/components/schemas/BlockHash"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/BlockHash"
+          },
+          "height": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "time": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "bits": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 16
+          },
+          "miner": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "root": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "nonce": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ID"
+            },
+            "minItems": 0,
+            "maxItems": 64,
+            "description": "Ordered transaction IDs · 有序交易标识"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Overview": {
+        "type": "object",
+        "required": [
+          "network",
+          "node",
+          "uptime",
+          "pending",
+          "peers",
+          "profile",
+          "transport",
+          "maxTx",
+          "maxPool",
+          "head",
+          "resources",
+          "ids",
+          "blocks"
+        ],
+        "properties": {
+          "network": {
+            "$ref": "#/components/schemas/Network"
+          },
+          "node": {
+            "type": "string",
+            "pattern": "^node[1-9][0-9]?$"
+          },
+          "uptime": {
+            "$ref": "#/components/schemas/UInt",
+            "description": "Seconds · 秒"
+          },
+          "pending": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 256
+          },
+          "peers": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "capacity",
+              "rapid",
+              "velocity"
+            ]
+          },
+          "transport": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "hybrid"
+            ]
+          },
+          "maxTx": {
+            "type": "integer",
+            "enum": [
+              32,
+              64
+            ]
+          },
+          "maxPool": {
+            "type": "integer",
+            "const": 256
+          },
+          "head": {
+            "$ref": "#/components/schemas/Head"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/Resources"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ID"
+            },
+            "minItems": 0,
+            "maxItems": 256,
+            "description": "Pending IDs · 待处理交易标识"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Header"
+            },
+            "minItems": 0,
+            "maxItems": 16,
+            "description": "Latest first · 最新区块在前"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Balance": {
+        "type": "object",
+        "required": [
+          "network",
+          "address",
+          "checked",
+          "balance",
+          "nonce",
+          "spendable",
+          "next"
+        ],
+        "properties": {
+          "network": {
+            "$ref": "#/components/schemas/Network"
+          },
+          "address": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "checked": {
+            "$ref": "#/components/schemas/CheckedAddress"
+          },
+          "balance": {
+            "$ref": "#/components/schemas/Atoms"
+          },
+          "nonce": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "spendable": {
+            "$ref": "#/components/schemas/Atoms"
+          },
+          "next": {
+            "$ref": "#/components/schemas/UInt",
+            "description": "Next nonce after pending debits · 计入待处理支出后的下一交易序号"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Agreement": {
+        "type": "object",
+        "required": [
+          "state",
+          "matching",
+          "configured",
+          "threshold",
+          "depth"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "unanimous",
+              "majority",
+              "conflict",
+              "inconclusive"
+            ]
+          },
+          "matching": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16
+          },
+          "configured": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 16
+          },
+          "threshold": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 9
+          },
+          "depth": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Positive"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Optional observation from the configured roster · 可选的多节点观察结果"
+      },
+      "Receipt": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Unconfirmed"
+          },
+          {
+            "$ref": "#/components/schemas/Payment"
+          },
+          {
+            "$ref": "#/components/schemas/Action"
+          }
+        ]
+      },
+      "Unconfirmed": {
+        "type": "object",
+        "required": [
+          "network",
+          "id",
+          "state"
+        ],
+        "properties": {
+          "network": {
+            "$ref": "#/components/schemas/Network"
+          },
+          "id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "pending"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Payment": {
+        "type": "object",
+        "required": [
+          "network",
+          "id",
+          "state",
+          "height",
+          "confirmations",
+          "block",
+          "from",
+          "nonce",
+          "fee",
+          "type",
+          "to",
+          "amount"
+        ],
+        "properties": {
+          "network": {
+            "$ref": "#/components/schemas/Network"
+          },
+          "id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "confirmed"
+            ]
+          },
+          "height": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "confirmations": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "block": {
+            "$ref": "#/components/schemas/BlockHash"
+          },
+          "from": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "nonce": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "fee": {
+            "$ref": "#/components/schemas/Atoms"
+          },
+          "agreement": {
+            "$ref": "#/components/schemas/Agreement"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "pay"
+            ]
+          },
+          "to": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Positive"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Action": {
+        "type": "object",
+        "required": [
+          "network",
+          "id",
+          "state",
+          "height",
+          "confirmations",
+          "block",
+          "from",
+          "nonce",
+          "fee",
+          "type"
+        ],
+        "properties": {
+          "network": {
+            "$ref": "#/components/schemas/Network7"
+          },
+          "id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "confirmed"
+            ]
+          },
+          "height": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "confirmations": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "block": {
+            "$ref": "#/components/schemas/BlockHash"
+          },
+          "from": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "nonce": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "fee": {
+            "$ref": "#/components/schemas/Atoms"
+          },
+          "agreement": {
+            "$ref": "#/components/schemas/Agreement"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "token",
+              "transfer",
+              "burn",
+              "approve",
+              "spend",
+              "collection",
+              "mint",
+              "move",
+              "delegate",
+              "sell",
+              "list",
+              "buy",
+              "cancel",
+              "deploy",
+              "call",
+              "fund"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Portfolio": {
+        "type": "object",
+        "required": [
+          "network",
+          "address",
+          "checked",
+          "balance",
+          "nonce",
+          "height",
+          "hash",
+          "entries",
+          "next"
+        ],
+        "properties": {
+          "network": {
+            "$ref": "#/components/schemas/Network7"
+          },
+          "address": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "checked": {
+            "$ref": "#/components/schemas/CheckedAddress"
+          },
+          "balance": {
+            "$ref": "#/components/schemas/Atoms"
+          },
+          "nonce": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "height": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "hash": {
+            "$ref": "#/components/schemas/BlockHash"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Token"
+                },
+                {
+                  "$ref": "#/components/schemas/Offer"
+                },
+                {
+                  "$ref": "#/components/schemas/NFT"
+                },
+                {
+                  "$ref": "#/components/schemas/Contract"
+                }
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 24
+          },
+          "next": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Cursor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Token": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name",
+          "symbol",
+          "decimals",
+          "units"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "QBX-20"
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,31}$"
+          },
+          "symbol": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]{1,9}$"
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "units": {
+            "$ref": "#/components/schemas/Positive"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Offer": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name",
+          "symbol",
+          "decimals",
+          "units",
+          "listing",
+          "price"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "QBX-20-offer"
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,31}$"
+          },
+          "symbol": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]{1,9}$"
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "units": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "listing": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Positive"
+          }
+        },
+        "additionalProperties": false
+      },
+      "NFT": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name",
+          "symbol",
+          "serial",
+          "digest",
+          "listing",
+          "delegate"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "QBX-721"
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,31}$"
+          },
+          "symbol": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]{1,9}$"
+          },
+          "serial": {
+            "$ref": "#/components/schemas/Positive"
+          },
+          "digest": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "listing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ID"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delegate": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ID"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Contract": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name",
+          "calls",
+          "slots",
+          "funds"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "QBX-VM1"
+            ]
+          },
+          "id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,31}$"
+          },
+          "calls": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UInt"
+            },
+            "minItems": 8,
+            "maxItems": 8
+          },
+          "funds": {
+            "$ref": "#/components/schemas/Atoms"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

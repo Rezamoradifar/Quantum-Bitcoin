@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>QBX • Local node offline</title>
+  <style>
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    a{display:block;text-decoration:none;text-align:center}
+    .primary{display:block;width:100%;margin-top:1rem;background:#ff702e;color:#110b07;border:0}
+    :disabled{opacity:.6;cursor:progress}
+    input[type=file]{font-size:.875rem;overflow:hidden}
+    input::file-selector-button{border:0;border-radius:4px;padding:.5rem;background:#363636;color:#f6f5f2}
+    #check,#sender,#txid,#testReport{display:block;font:0.9375rem/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:.8rem;border:1px solid #444;border-radius:6px}
+    #verified,#done{color:#8edfc5}#risk,#signStatus{color:#ffb99b}
+    #review{margin-top:1rem}#signStatus:empty,#testResult:empty{margin:0}
+    #testResult[data-state=pass]{color:#8edfc5}#testResult[data-state=fail]{color:#ffb99b}
+    #lockNote{padding-left:.8rem;border-left:2px solid #ff915d}
+    body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;background:#090909;color:#f6f5f2;font:1rem/1.6 system-ui,sans-serif}
+    main{width:min(100%,30rem);min-width:0;padding:clamp(1rem,5vw,1.75rem);overflow-wrap:anywhere}
+    header,.buttons{display:flex;align-items:center;gap:.6rem;font-weight:700;flex-wrap:wrap}
+    svg{width:2.1rem;height:2.1rem} h1{font-size:clamp(1.7rem,7vw,2.25rem);line-height:1.2;letter-spacing:-.03em;margin:2.2rem 0 1rem}
+    p{color:#c6c6bf;margin:.8rem 0}
+    button,a{font:inherit;font-weight:650;cursor:pointer;min-height:46px;border-radius:7px;color:inherit;background:transparent;border:1px solid #555;padding:.65rem .8rem}
+    #language{margin-left:auto}
+    #retry,#save{display:block;width:100%;margin-top:1rem;background:#ff702e;color:#110b07;border:0;text-decoration:none;text-align:center}
+    details{margin-top:1.4rem;border-top:1px solid #414141}
+    summary{color:#ff915d;font-weight:650;padding:.9rem 0;cursor:pointer}
+    input,textarea{width:100%;display:block;font:inherit;background:#141414;color:inherit;border:1px solid #444;border-radius:6px;padding:.65rem;margin:.5rem 0 1rem}
+    textarea{resize:vertical;font-family:monospace}
+    #preview{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:#f6f5f2}
+    #status{color:#ffb99b}
+    :focus-visible{outline:2px solid white;outline-offset:4px}
+  </style>
+  <script type="module" src="/offline.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <svg aria-hidden="true" viewBox="0 0 64 64" fill="#ff702e"><path d="M20 3H42L58 19V41L52 47L45 40L48 37V23L38 13H24L13 24V38L24 49H34L44 59H20L3 42V20Z M25 29H38L63 54H50Z"/></svg>
+      <span id="brand">QBX Testnet</span>
+      <button id="language" type="button" lang="zh-CN">简体中文</button>
+    </header>
+    <h1>Local node offline</h1>
+    <p id="explain">Balances are hidden. Nothing here queues or sends a transfer.</p>
+    <p id="action">Restart the same QBX 0.5 node on this port, then reconnect.</p>
+    <button id="retry" type="button">Reconnect</button>
+    <details id="draftPanel">
+      <summary id="draftTitle">Prepare a transfer draft</summary>
+      <p id="help"></p>
+      <label id="draftLabel" for="draftFile"></label>
+      <input id="draftFile" type="file" accept=".json,application/json">
+      <label id="toLabel" for="to"></label>
+      <textarea id="to" rows="3" maxlength="140" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="qbx5:…"></textarea>
+      <label id="amountLabel" for="amount"></label>
+      <input id="amount" maxlength="18" inputmode="decimal" autocomplete="off" placeholder="0.00000000">
+      <div class="buttons"><button id="prepare" type="button">Prepare draft</button><button id="clear" type="button">Clear</button></div>
+      <p role="status" id="status"></p>
+      <div id="prepared" hidden>
+        <code id="preview"></code>
+        <p id="next"></p>
+        <a id="save" download="QBX-draft.json">Download draft</a>
+      </div>
+    </details>
+    <details id="signPanel">
+      <summary id="signTitle">Sign offline</summary>
+      <p id="notice"></p>
+      <p id="lockNote"></p>
+      <label id="fileLabel" for="backup"></label>
+      <input id="backup" type="file" accept=".json,application/json">
+      <label id="passLabel" for="pass"></label>
+      <input id="pass" type="password" maxlength="256" autocapitalize="off" autocomplete="off" spellcheck="false">
+      <div class="buttons">
+        <button id="recover" type="button"></button>
+        <button id="forget" type="button"></button>
+      </div>
+      <section id="unlocked" hidden>
+        <p id="verified"></p>
+        <code id="sender"></code>
+        <p id="enter"></p>
+        <label id="nonceLabel" for="nonce"></label>
+        <input id="nonce" type="text" inputmode="numeric" maxlength="16" autocomplete="off">
+        <button id="inspect" type="button"></button>
+        <section id="review" hidden>
+          <code id="check"></code>
+          <p id="risk"></p>
+          <div id="approval">
+            <label id="confirmLabel" for="confirm"></label>
+            <input id="confirm" type="password" maxlength="256" autocapitalize="off" autocomplete="off" spellcheck="false">
+            <button type="button" class="primary" id="sign"></button>
+          </div>
+          <div id="result" hidden>
+            <p id="done"></p>
+            <code id="txid"></code>
+            <a id="signed" class="primary" download="QBX-signed-v5.json"></a>
+          </div>
+        </section>
+      </section>
+      <p id="signStatus" role="status"></p>
+    </details>
+    <details id="testPanel">
+      <summary id="testTitle">Recovery check</summary>
+      <p id="testHelp"></p>
+      <button id="testRun" type="button">Run recovery check</button>
+      <p id="testResult" role="status" aria-live="polite"></p>
+      <details id="testReportPanel" hidden>
+        <summary id="testReportLabel">Local check report</summary>
+        <p id="testReportNote"></p>
+        <code id="testReport"></code>
+      </details>
+    </details>
+  </main>
+</body>
+</html>

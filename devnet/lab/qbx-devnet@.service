@@ -1,0 +1,26 @@
+[Unit]
+Description=QBX private devnet peer %i
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=180
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=qbx
+Group=qbx
+WorkingDirectory=/opt/qbx-core
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node /opt/qbx-core/qbx6.mjs serve /var/lib/qbx/%i
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/qbx/%i
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,134 @@
+.qbx-domains {
+  width: min(1190px, 93%);
+  margin: 28px auto;
+  color: #f5f7ff;
+}
+main.qd-page {
+  padding: 1px 0 16px;
+}
+.qd-page .qbx-domains {
+  max-width: 1000px;
+}
+.qd-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.qd-title :is(h1, h2) {
+  color: inherit;
+  font: 600 1.375rem/1.3 var(--system);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.qd-title h1 {
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+}
+.qd-title span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f5ca88;
+  font-size: 0.875rem;
+}
+.qbx-domains p {
+  color: #bfcae0;
+  font: 400 1rem/1.55 var(--system);
+  margin: 8px 0 17px;
+  max-width: none;
+}
+.qbx-domains .qd-note {
+  font-size: 0.875rem;
+  margin: 14px 0 0;
+}
+.qd-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #11131f;
+  border: 1px solid #252b44;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.qd-list li + li {
+  border-top: 1px solid #262b43;
+}
+.qd-list a {
+  display: grid;
+  grid-template-columns: 38px minmax(145px, 0.75fr) minmax(235px, 1.1fr) 1fr;
+  gap: 14px;
+  padding: 13px 20px;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+.qd-list a:hover,
+.qd-list a:focus-visible {
+  background: #1b2138;
+}
+.qd-list a:focus-visible {
+  outline: 2px solid #4ddff6;
+  outline-offset: -2px;
+}
+.qd-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #1a293e;
+  color: #51d5f8;
+  border-radius: 7px;
+}
+.qd-list li:nth-child(3) .qd-icon,
+.qd-list li:nth-child(4) .qd-icon {
+  background: #292343;
+  color: #bbabff;
+}
+.qd-list strong {
+  font: 600 1rem/1.35 var(--system);
+}
+.qd-list bdi {
+  color: #58daf6;
+  font:
+    500 0.9375rem/1.4 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.qd-info {
+  color: #b4bfd8;
+  font: 400 0.9375rem/1.45 var(--system);
+  text-align: end;
+}
+@media (max-width: 835px) {
+  .topline nav.open {
+    max-height: calc(100dvh - 121px);
+    overflow-y: auto;
+  }
+  .qd-list a {
+    grid-template-columns: 36px 1fr;
+    gap: 3px 12px;
+    padding: 12px 14px;
+  }
+  .qd-list .qd-icon {
+    grid-row: 1/3;
+  }
+  .qd-list bdi {
+    font-size: 0.875rem;
+  }
+  .qd-list .qd-info {
+    display: none;
+  }
+  .qbx-domains {
+    margin-block: 20px;
+  }
+}
+@media (min-width: 836px) and (max-width: 950px) {
+  .topline nav a {
+    min-width: 36px;
+    padding: 0 6px;
+  }
+  .topline .head,
+  .topline .controls {
+    gap: 8px;
+  }
+}

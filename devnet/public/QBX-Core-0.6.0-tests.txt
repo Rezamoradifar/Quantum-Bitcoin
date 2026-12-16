@@ -1,0 +1,300 @@
+﻿QBX Core 0.6.0   /   Private devnet test report   /   私有开发网络测试报告
+14 December 2026   ·   Tehran   /   2026 年 12 月 14 日
+
+Test scope  /  测试范围
+Linux on one machine. Real processes over loopback TCP with mutual TLS 1.3.
+Node.js 24.24.0, SQLite 3.54.1, Python 3.12.16, OpenSSL CLI 3.5.10.
+单台 Linux 计算机上运行独立进程，使用本机 TCP 和双向 TLS 1.3。
+Run the complete checks from the extracted folder with node check.mjs --full
+在解压目录执行 node check.mjs --full 可重复完整测试。
+
+Standard checks   /   常规检查
+29 passed, 0 failed, 0 skipped   /   29 项通过，0 项失败，0 项跳过
+
+01  Genesis, units, reward and supply   /   创世参数、单位、奖励与供应量
+02  Signed payment fields   /   转账签名字段
+03  Encrypted wallet and file preservation   /   加密钱包与文件保护
+04  Reserved balances and atomic rollback   /   余额预留与事务回滚
+05  Merkle order, proof, time and size   /   默克尔排序、证明、时间与大小
+06  256 pending transfers in eight blocks   /   256 笔待处理转账分八个区块确认
+07  Deterministic equal-work ties   /   累计工作量相同时的确定性选择
+08  A shorter chain with more work wins   /   累计工作量更大的较短分支胜出
+09  Requeue after reorganization   /   重组后重新排队及冲突处理
+10  Stored state, restart and consistency   /   存储状态、重启及一致性
+11  Offline private endpoint mapping   /   离线私网地址配置
+12  Fixed block serialization vector   /   固定区块序列化样例
+13  Resume a side-branch download   /   分支续传
+14  Three-process peer discovery   /   三进程节点发现
+15  Multi-hop forwarding, partition and recovery   /   多跳转发、网络分区与恢复
+16  Large pages, late join and Python replay   /   大分页、后加入节点与 Python 重放
+17  Interactive wallet creation and payment   /   交互式钱包创建及转账
+18  Restore a verified backup into a fresh node   /   备份验证与新节点恢复
+19  Five peers, simultaneous proposals and restarts   /   五节点并发提议与重启
+
+20  Batch pending announcements and flush on a new block   /   合并待处理交易通知并在新区块到达时立即更新
+21  Four senders, 48 payments, paused and offline relay   /   四个发送方、48 笔转账、暂停与离线中继恢复
+22  Node snapshot, offline relay and 256-block recovery  /  节点快照、中继离线与 256 个区块恢复
+23  Out-of-order payment recovery after a nonce gap  /  补齐序号缺口后恢复乱序转账
+24  Bounded retries and reconnect after a missing response  /  有限重试及响应超时后重新连接
+25  Interrupted 1,024-block sync via a relay  /  经中继同步 1,024 个区块并在中断后续传
+26  Address checksum and network separation  /  地址校验码与网络隔离
+27  Explorer follows an equal-height branch change and retains 16 headers  /  浏览器跟踪同高度分支切换并仅保留 16 个区块头
+28  Four senders, two partitions, two returns to the pending queue and two confirmations  /  四个发送方、两次网络分区、两次回到待确认队列并重新确认
+29  Independent checkpoints after two relay outages, three branches and 32 transfers  /  两个中继节点离线后三条分支和 32 笔转账的独立检查点验证
+
+At block 256 the source paused its response. The relay and follower were
+forcibly stopped and restarted. Each accepted the remaining 768 blocks
+and reproduced the source audit, 128 signed transfers and four sender nonces.
+In this run the final sync took 6.170 s from relay restart. The two restarted
+processes used a 64 MiB V8 old-space limit each. The follower's process peak
+was 61,108 KiB at convergence. Its SQLite files measured 8,113,896 bytes.
+The V8 old-space setting does not cap total process memory.
+
+源节点在第 256 个区块后暂停响应。强制停止并重启中继与跟随节点后，
+各自接收剩余的 768 个区块。账本核验结果、128 笔签名转账及四个发送方的序号均一致。
+从重启中继到同步完成用时 6.170 秒。两个重启的进程各设置 64 MiB 的 V8 老生代上限。
+同步后跟随节点的进程峰值常驻内存为 61,108 KiB，SQLite 文件共 8,113,896 字节。
+V8 老生代上限不限制进程总内存。
+
+Extended checks   /   扩展检查
+23 passed, 0 failed, 0 skipped   /   23 项通过，0 项失败，0 项跳过
+
+01  Three forced restarts while the competing branch grew from 144 to
+    150 blocks. The selected 112-block ledger stayed unchanged at each
+    interruption. The node resumed at blocks 32, 64 and 96. It fetched
+    75 distinct pages, with no repeat pages. Both signed payments became
+    visible after the switch. Python replay agreed on all balances.
+
+02  When the upstream replaced its branch, the old hint was bypassed.
+    The follower adopted the new 38-block history and cleared the hint.
+
+03  One peer announced the later payment once. Another peer supplied
+    the earlier payment. Both entered the pool in sender sequence.
+
+04  Three messages decoded in order across every split position, byte
+    by byte and together. The UTF-8 text survived each split.
+
+05  A peer closed the connection after two bytes of a length prefix,
+    then after 700,500 bytes of a 934,001-byte frame. Neither partial
+    message changed the ledger. One complete retry confirmed two blocks
+    and 64 ML-DSA-87 payments. The recipient gained 640 base units.
+
+06  Eight branch switches detached 143 to 150 blocks each. Every switch
+    started with 256 pending payments. When nonce 0 returned, nonce 256
+    no longer fit. The test resubmitted it after nonce 0 was confirmed.
+    The queue matched after restart. Each switching block took between
+    61.67 and 134.73 ms to accept. The largest SQLite sample after a
+    block was 9,439,496 bytes, including WAL and shared memory. The
+    64 MiB threshold applies only to these test samples.
+
+07  A new relay received one list of 64 pending payments from four
+    senders before the first history page. The source delayed each of
+    40 pages by 25 ms. After reaching block 80 the relay requested both
+    batches of 32 and forwarded all payments to the third node.
+    The pending IDs and audits matched without a reconnect.
+
+08  Two senders made 1,024 signed payments in 32 blocks. Switching to
+    a branch with two conflicting transfers took 641 ms for the
+    deciding block. The same 256 pending IDs survived restart. Invalid
+    nonces left the audit unchanged. The block switching back took
+    883 ms to accept. Both sender nonces reached 512 and the queue
+    emptied. These timings exclude the earlier side-branch downloads.
+
+09  Validating the same 320 signed payments across 24 competing blocks
+    required 12 parent reconstructions in pairs and 24 individually.
+    A bad nonce in the second block preserved the active ledger and
+    left no partially stored first block. The winning audits agreed.
+
+10  One source withheld a history page. A second source delivered
+    28 blocks with 384 payments from four senders over 14 delayed pages.
+    The follower switched before the timeout. One reconnect restored
+    a pending payment and the follower forwarded it to the other peer.
+
+11  Two readers paused on the 128-block branch. A relay rejoined and
+    delivered a competing 160-block branch. Neither reader left a file.
+    A fresh export matched checkpoints at 16 and 162 with 64 payments
+    from four senders while the live chain advanced to 163.
+
+12  A forced stop before backup publication left no final file. Restore
+    interruptions before and after installation preserved the selected
+    branch and the order of 64 pending payments after recovery. Three
+    peers agreed at height 131 with 96 payments from four senders.
+
+13  A relay verified its height 129 backup while accepting another
+    block. On a higher-work branch, 16 queued transfers were already
+    confirmed, 16 had conflicting nonces and 32 remained valid. Four
+    peers and independent replay agreed on 640 transfers at height 135.
+
+14  Simulated free space one block below the required amount before
+    staging and before publication. Backup and restore both stopped
+    cleanly and succeeded on retry at the exact limit.
+15  Stopped a relay during verification at height 256. Its last completed
+    backup and private staging directory survived. Three peers recovered
+    608 transfers from four senders at height 259. Independent replay
+    matched and three further backups completed.
+
+16  Two peers backed up during a paused download. One recovered from
+    simulated low space. The restored relay resumed at block 64 after
+    the source replaced blocks 65 onward. Three peers agreed at 150.
+    Independent replay verified 32 payments from four senders.
+17  Verified the 128-parent search limit and active-chain fallback order.
+18  The source replaced the end of the branch twice between page
+    requests. The relay offered verified anchors and continued from
+    blocks 64 and 88 without resetting the connection. The selected
+    112-block branch remained unchanged during the partial download.
+
+19  On a negotiated link, a one-hash request returned two blocks.
+    One matching miss triggered a full lookup. Unrelated or repeated
+    misses were rejected. Reconnects and older peers kept full locators.
+
+20  A second locator kept older fallbacks and found a match within
+    three heights across all 126 possible fork positions in the test.
+    It skipped small gaps, a displaced upper hash and a full fallback list.
+
+21  The source changed forks during lookup. The relay received four,
+    five and two duplicate blocks for shared heights 182, 45 and 0.
+    Independent replay confirmed all four payments in each trial.
+
+22  Two changes to the upstream fork repeated seven and five blocks
+    in opposite directions. A forced stop while waiting for the last
+    lookup preserved the relay at 208. After restart it reached 232.
+    Independent replay verified four payments in each trial.
+    The final lookup used 58 or 57 hashes (7,624 or 7,493 bytes)
+    instead of 64 (8,410 bytes). Request and reply byte counts include
+    frame prefixes and exclude TLS overhead. Page counts stayed the same.
+
+23  Two peers in one process exchanged identical blocks over local TLS
+    for each of three lookup strategies. At fork heights 70 and 196,
+    adding one hash from the transaction index avoided receiving all
+    32 signed payments again and saved one page in each case.
+    Independent replay verified the balances and four sender nonces.
+
+01  竞争分支由 144 个区块增长至 150 个区块，跟随节点被强制重启三次。
+    每次中断时，原有的 112 个区块及账本状态均未改变。分别从第 32、64、96
+    个区块续传，共接收 75 页，无重复。切换分支后，两笔签名转账才显示为
+    已确认。Python 重放核对了所有余额。
+
+02  上游切换分支后，跟随节点回退到常规定位列表，采用新的 38 个区块并清除旧记录。
+
+03  一个节点仅公告一次后序转账。另一节点提供前序转账。两笔转账按发送方序号入队。
+
+04  在所有字节边界拆分、逐字节传输或一次合并传输三条消息，
+    解码顺序及 UTF-8 文本均正确。
+
+05  第一次只收到长度前缀的两个字节就断开，第二次在共 934,001 字节的消息中
+    收到 700,500 字节后断开。两次中断均未改动账本。重新接收一个完整分页后，
+    两个区块中的 64 笔 ML-DSA-87 签名转账得到确认，收款方增加 640 个基础单位。
+
+06  八次分支切换分别撤销 143 至 150 个区块。每次切换前均有 256 笔待处理转账。
+    序号 0 重新入队时，队列无法容纳序号 256。序号 0 确认后，测试重新提交序号 256。
+    重启后队列完全一致。接收触发切换的单个区块耗时 61.67 至 134.73 毫秒。
+    在区块处理后采样，SQLite 文件最大合计 9,439,496 字节，含预写日志和共享内存。
+    64 MiB 阈值仅用于这些测试样本。
+
+07  新中继节点在收到首个历史分页前仅收到一次完整的待处理转账列表，
+    包含四个发送方的 64 笔转账。源节点将 40 个分页各延迟 25 毫秒。
+    同步至第 80 个区块后，中继分两批各请求 32 笔转账并全部转发至第三个节点。
+    各节点待处理转账标识符和账本检查结果一致，无需重新连接。
+
+08  两个发送方在 32 个区块中共发出 1,024 笔签名转账。切换至含两笔冲突转账的
+    分支时，处理触发切换的区块耗时 641 毫秒。重启后 256 笔待处理转账的
+    标识符保持一致。拒绝无效序号后账本检查结果不变。处理触发切回原分支的
+    区块耗时 883 毫秒。两个发送方的序号均达到 512，队列清空。
+    以上耗时不包括之前下载分支的时间。
+
+09  同样的 24 个竞争区块中含有 320 笔签名转账。成对验证只需重建 12 次
+    父区块状态，逐块验证需 24 次。第二个区块的序号有误时，原账本保持不变，
+    第一个区块也不会被部分写入。两个节点最终的账本验证结果一致。
+
+10  第一台节点没有回复历史分页请求。第二台节点延迟发送 14 页，共有
+    28 个区块和 4 个发送方的 384 笔转账。跟随节点在超时前切换分支，
+    重连一次后找回一笔待处理转账并将其转发给另一个节点。
+
+11  两个读取进程在 128 个区块的分支上暂停。中继节点重新连接并传来
+    160 个区块的竞争分支。两次导出均未留下文件。实时链增长至 163 时，
+    重新导出的历史通过了高度 16 和 162 的检查点核验，包含四个发送方的 64 笔转账。
+
+12  备份生成正式文件前强制停止，未留下正式文件。分别在账本安装前后
+    中断恢复，重试或重启后主分支和 64 笔待处理交易顺序保持一致。
+    三个节点在高度 131 达成一致，共确认四个发送方的 96 笔转账。
+
+13  中继节点在核验高度 129 的备份时接收了新区块。恢复后切换至累计
+    工作量更高的分支，原队列中 16 笔已确认，16 笔序号冲突，32 笔仍有效。
+    四个节点与独立重放程序在高度 135 对 640 笔转账的核验结果一致。
+
+14  在创建暂存目录前和生成正式文件前，分别模拟可用空间比要求少一个块。
+    备份与恢复均安全停止，在可用空间恰好达到要求时重试成功。
+15  在高度 256 核验备份期间强制停止中继节点，保留了上次完整备份和私有暂存目录。
+    三个节点在高度 259 一致确认了四个发送方的 608 笔交易，独立重放结果相符，
+    随后三次备份均成功。
+
+16  暂停下载时两个节点同时备份，一个节点在模拟空间不足后重试成功。
+    对端替换第 65 个区块及后续区块后，恢复的中继节点从高度 64 续传。
+    三个节点在高度 150 达成一致，独立重放核验了四个发送方的 32 笔交易。
+17  验证了向前查找最多 128 个父链接的限制和主链回退顺序。
+18  对端在分页请求间两次替换分支末尾。中继节点提供已核验的定位哈希，
+    保持连接并分别从高度 64 和 88 继续下载。在下载尚未完成时，
+    原有的 112 个区块仍是主链。
+
+19  双方协商后，单哈希请求返回了两个区块。收到匹配的未命中回复时，
+    节点使用完整列表重试一次，拒绝无关或重复的未命中回复。
+    重连和与旧版节点通信时仍使用完整定位列表。
+
+20  第二次定位保留了较早的回退哈希。在测试的全部 126 个分叉位置中，
+    匹配位置与分叉点最多相差三个高度。间隔过小、上界哈希已离开主链
+    或回退列表已满时，节点跳过此步骤。
+
+21  源节点在定位期间切换分支。共同高度分别为 182、45 和 0 时，中继节点
+    分别收到 4、5 和 2 个重复区块。独立重放核实了每次试验的全部四笔转账。
+
+22  对端连续两次切换分支，两种方向分别重复接收 7 个和 5 个区块。
+    等待最后一次定位响应时强制停止中继节点，原主链保留在高度 208。
+    重启后同步至高度 232。独立重放核实了每次试验的全部四笔转账。
+    最后一次定位由 64 个哈希（8,410 字节）减少至 58 或 57 个哈希
+    （7,624 或 7,493 字节）。请求与响应字节数包含帧长度前缀，不含 TLS 开销。
+    传输页数保持不变。
+
+23  同一进程内的两个节点通过本机 TLS 连接，使用相同的区块测试三种定位策略。
+    在分叉高度 70 和 196，按交易索引补充一个哈希，均避免了重复接收
+    32 笔签名转账，并各减少一页传输。独立重放核实了余额和四个发送方的序号。
+
+Follower snapshots during the first check   /   第一项检查的跟随节点采样
+Branch height   Process peak (KiB)   SQLite including WAL and SHM (bytes)
+分支高度         进程峰值（KiB）        SQLite 含预写日志和共享内存（字节）
+32              57,660               2,903,048
+64              57,572               4,484,576
+96              58,292               4,484,576
+150             57,492               4,632,320
+
+Separate local load run   /   单独执行的本地负载测试
+Two nodes, 65 blocks, 2,048 ML-DSA-87 payments, 65 accounts.
+The joining node received 33 pages and logged zero protocol errors.
+The exported JSONL file measured 29,883,377 bytes. The joining process took
+6.411 s to start and catch up in this run. Python reproduced the final hash,
+cumulative work, issuance and all recipient balances in 17.858 s. Restart
+after forced termination took 1.936 s and reproduced the same audit result.
+
+两个节点，65 个区块，2,048 笔 ML-DSA-87 签名转账，65 个账户。
+后加入节点接收 33 页，记录的协议错误为零。导出文件为 29,883,377 字节。
+本次启动及追赶耗时 6.411 秒。Python 在 17.858 秒内重新核对最终哈希、
+累计工作量、发行量和所有收款余额。强制终止后重启耗时 1.936 秒，账本检查结果一致。
+
+At convergence the follower reported 115,216 KiB peak resident memory so far
+and 33,028,744 bytes of SQLite files including WAL and shared memory.
+These measurements do not size a production host.
+同步完成时，后加入节点报告进程常驻内存峰值为 115,216 KiB。
+SQLite 文件共 33,028,744 字节，含预写日志和共享内存文件。该数据仅适用于此次测试。
+
+Run-specific tip   /   本次测试的最终区块哈希
+000025220fd61145d043a8e770530a96020ddb248d805776d72f3d95b4631a23ec15e8147b673f5be8d56ec45248e5c02652464d5f0535647d9ba121bbde5a64
+
+Fresh test keys, timestamps and proof nonces change the tip and timings on
+each run. The two verifiers may share underlying OpenSSL code. These results
+cover authorized peers on one host. Wide-area performance, extended uptime,
+independent security assessment and production consensus remain unverified.
+The v0.5 website retains its own ledger. No real assets were involved.
+
+每次测试都会生成新的测试密钥、时间戳和工作量证明，区块哈希及耗时会变化。
+两个验证程序可能使用相同的 OpenSSL 底层代码。结果仅适用于单机授权节点。
+广域网络性能、长期稳定性、独立安全评估和生产共识仍有待验证。
+0.5 版网站保留独立账本。测试不涉及任何真实资产。

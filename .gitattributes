@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.zip binary
+*.png binary
+*.woff binary
+*.woff2 binary
+*.webp binary
+devnet/app/type/DM-Mono-OFL.txt -text

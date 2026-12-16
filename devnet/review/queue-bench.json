@@ -1,0 +1,815 @@
+{
+  "scope": "Standard profile, in-memory SQLite, six fresh processes per build and workload. Admission excludes signing. Adoption includes inventory reads. Process peak RSS includes setup, through admission or adoption. Final audit outside timed sections.",
+  "node": "v24.24.0",
+  "os": "linux",
+  "arch": "x64",
+  "benchmark": "test/queue-bench.mjs",
+  "benchmarkSha256": "deae4244e51f177d3f24e924ad874d2c225434251c7a6a679fbb8b66e81c1227",
+  "commits": {
+    "v41": "3ddf7ab6143a6082576cbdf1dfbdb92230c0431f",
+    "v42": "eeda5c7eb9040aff9a0c74f9897695e9cfb4f06b"
+  },
+  "sources": {
+    "v41": {
+      "ledger.mjs": "85e3c48be849e0d78c483590d4184320a2f23ccd8a8982021721be5ba8170cc2",
+      "protocol.mjs": "e6fba00d752c6cbd294bf1085ec1027ffc7a3b7cbf255a1ef66f24fb461cef8a",
+      "vm.mjs": "4d32d1ab7079de32fb847e229ada44a0e937f9ccadf8ac72e26995a7af95e6b2"
+    },
+    "v42": {
+      "ledger.mjs": "a33e61e0916c329e3920d82e9cdf75313f57154df1d5d6a7f06fe14c754ff348",
+      "protocol.mjs": "7534ca83fdb4cb87843493554b349678108731e32abc4d32b4d26ab7de71c5ea",
+      "vm.mjs": "4d32d1ab7079de32fb847e229ada44a0e937f9ccadf8ac72e26995a7af95e6b2"
+    },
+    "current": {
+      "ledger.mjs": "c41964a26f2401f67348f6b373141586bf38dd7a893df5232769374c8842cab2",
+      "protocol.mjs": "20958efd648ff4a1752c800c5e75a3e612cf727368c0b940a524a14ccab18dc7",
+      "vm.mjs": "4d32d1ab7079de32fb847e229ada44a0e937f9ccadf8ac72e26995a7af95e6b2"
+    }
+  },
+  "order": [
+    [
+      "v41",
+      "v42",
+      "current"
+    ],
+    [
+      "current",
+      "v42",
+      "v41"
+    ],
+    [
+      "v42",
+      "current",
+      "v41"
+    ],
+    [
+      "v41",
+      "current",
+      "v42"
+    ],
+    [
+      "current",
+      "v41",
+      "v42"
+    ],
+    [
+      "v42",
+      "v41",
+      "current"
+    ]
+  ],
+  "runs": [
+    {
+      "chain": "QBX-devnet-v6",
+      "senders": 8,
+      "payments": 256,
+      "perBlock": 8,
+      "blocks": 32,
+      "matchingOutcomes": 18,
+      "inputSha256": "8f238acdf0add199c7d20417936c8cc6e2d2e8d6db3c26a1b744703b088fb55c",
+      "outputSha256": "6c28608e82b9428814466ca8095da42f9ee469450a47358d984f3bccfdb70a4a",
+      "medians": {
+        "v41": {
+          "admissionMs": 110.87,
+          "adoptionMs": 243.88,
+          "admissionCpuMs": 113.97,
+          "adoptionCpuMs": 256.215,
+          "admissionPeakKiB": 73650,
+          "peakKiB": 97888
+        },
+        "v42": {
+          "admissionMs": 120.63,
+          "adoptionMs": 132.305,
+          "admissionCpuMs": 125.555,
+          "adoptionCpuMs": 140.205,
+          "admissionPeakKiB": 73426,
+          "peakKiB": 81384
+        },
+        "current": {
+          "admissionMs": 94.11,
+          "adoptionMs": 128.375,
+          "admissionCpuMs": 97.135,
+          "adoptionCpuMs": 133.275,
+          "admissionPeakKiB": 66694,
+          "peakKiB": 76242
+        }
+      },
+      "samples": {
+        "v41": [
+          {
+            "admissionMs": 141.74,
+            "adoptionMs": 249.93,
+            "admissionCpuMs": 145.77,
+            "adoptionCpuMs": 265.26,
+            "admissionPeakKiB": 73564,
+            "peakKiB": 98012
+          },
+          {
+            "admissionMs": 98.66,
+            "adoptionMs": 251.08,
+            "admissionCpuMs": 102.69,
+            "adoptionCpuMs": 263.28,
+            "admissionPeakKiB": 73592,
+            "peakKiB": 98168
+          },
+          {
+            "admissionMs": 100.34,
+            "adoptionMs": 237.83,
+            "admissionCpuMs": 104.33,
+            "adoptionCpuMs": 249.15,
+            "admissionPeakKiB": 73852,
+            "peakKiB": 97916
+          },
+          {
+            "admissionMs": 109.73,
+            "adoptionMs": 210.68,
+            "admissionCpuMs": 113.72,
+            "adoptionCpuMs": 219.73,
+            "admissionPeakKiB": 73796,
+            "peakKiB": 97860
+          },
+          {
+            "admissionMs": 154.86,
+            "adoptionMs": 289.01,
+            "admissionCpuMs": 159.23,
+            "adoptionCpuMs": 302.93,
+            "admissionPeakKiB": 73480,
+            "peakKiB": 97288
+          },
+          {
+            "admissionMs": 112.01,
+            "adoptionMs": 207.71,
+            "admissionCpuMs": 114.22,
+            "adoptionCpuMs": 218.39,
+            "admissionPeakKiB": 73708,
+            "peakKiB": 97772
+          }
+        ],
+        "v42": [
+          {
+            "admissionMs": 149.03,
+            "adoptionMs": 132.03,
+            "admissionCpuMs": 153.43,
+            "adoptionCpuMs": 140.43,
+            "admissionPeakKiB": 73448,
+            "peakKiB": 81384
+          },
+          {
+            "admissionMs": 136.77,
+            "adoptionMs": 124.91,
+            "admissionCpuMs": 140.99,
+            "adoptionCpuMs": 132.68,
+            "admissionPeakKiB": 73468,
+            "peakKiB": 81916
+          },
+          {
+            "admissionMs": 99.91,
+            "adoptionMs": 129.96,
+            "admissionCpuMs": 104.77,
+            "adoptionCpuMs": 139.64,
+            "admissionPeakKiB": 73288,
+            "peakKiB": 81352
+          },
+          {
+            "admissionMs": 102.02,
+            "adoptionMs": 162.26,
+            "admissionCpuMs": 106.68,
+            "adoptionCpuMs": 166.39,
+            "admissionPeakKiB": 73404,
+            "peakKiB": 81852
+          },
+          {
+            "admissionMs": 187.28,
+            "adoptionMs": 184.85,
+            "admissionCpuMs": 185.51,
+            "adoptionCpuMs": 194.33,
+            "admissionPeakKiB": 73448,
+            "peakKiB": 81384
+          },
+          {
+            "admissionMs": 104.49,
+            "adoptionMs": 132.58,
+            "admissionCpuMs": 110.12,
+            "adoptionCpuMs": 139.98,
+            "admissionPeakKiB": 73056,
+            "peakKiB": 81120
+          }
+        ],
+        "current": [
+          {
+            "admissionMs": 95.51,
+            "adoptionMs": 119.96,
+            "admissionCpuMs": 98.61,
+            "adoptionCpuMs": 127.89,
+            "admissionPeakKiB": 66500,
+            "peakKiB": 76612
+          },
+          {
+            "admissionMs": 149.44,
+            "adoptionMs": 131.06,
+            "admissionCpuMs": 147.76,
+            "adoptionCpuMs": 136.14,
+            "admissionPeakKiB": 66740,
+            "peakKiB": 76340
+          },
+          {
+            "admissionMs": 92.71,
+            "adoptionMs": 132.09,
+            "admissionCpuMs": 95.66,
+            "adoptionCpuMs": 141.86,
+            "admissionPeakKiB": 66648,
+            "peakKiB": 76248
+          },
+          {
+            "admissionMs": 91.37,
+            "adoptionMs": 125.69,
+            "admissionCpuMs": 93.75,
+            "adoptionCpuMs": 130.41,
+            "admissionPeakKiB": 66628,
+            "peakKiB": 76228
+          },
+          {
+            "admissionMs": 168.41,
+            "adoptionMs": 145.93,
+            "admissionCpuMs": 163.95,
+            "adoptionCpuMs": 156.96,
+            "admissionPeakKiB": 66764,
+            "peakKiB": 76236
+          },
+          {
+            "admissionMs": 87.21,
+            "adoptionMs": 121.38,
+            "admissionCpuMs": 89.11,
+            "adoptionCpuMs": 130.05,
+            "admissionPeakKiB": 66756,
+            "peakKiB": 76228
+          }
+        ]
+      }
+    },
+    {
+      "chain": "QBX-devnet-v6",
+      "senders": 8,
+      "payments": 256,
+      "perBlock": 32,
+      "blocks": 8,
+      "matchingOutcomes": 18,
+      "inputSha256": "bb87c0f766e22dfe5d7d051b204a277e6ca370687bf1d2fb4d8564d312ddcce8",
+      "outputSha256": "a7759c3625f4b2530fb170fcfc26466104b6a7e6fa47f846fdca41e9bf428154",
+      "medians": {
+        "v41": {
+          "admissionMs": 104.02,
+          "adoptionMs": 155.705,
+          "admissionCpuMs": 108.415,
+          "adoptionCpuMs": 161.765,
+          "admissionPeakKiB": 73504,
+          "peakKiB": 82110
+        },
+        "v42": {
+          "admissionMs": 101.915,
+          "adoptionMs": 128.23,
+          "admissionCpuMs": 105.97,
+          "adoptionCpuMs": 143.44,
+          "admissionPeakKiB": 73330,
+          "peakKiB": 86708
+        },
+        "current": {
+          "admissionMs": 98.82,
+          "adoptionMs": 116.885,
+          "admissionCpuMs": 99.625,
+          "adoptionCpuMs": 122.175,
+          "admissionPeakKiB": 66812,
+          "peakKiB": 82938
+        }
+      },
+      "samples": {
+        "v41": [
+          {
+            "admissionMs": 103.37,
+            "adoptionMs": 158.42,
+            "admissionCpuMs": 108.8,
+            "adoptionCpuMs": 163.43,
+            "admissionPeakKiB": 73452,
+            "peakKiB": 81972
+          },
+          {
+            "admissionMs": 119.24,
+            "adoptionMs": 152.99,
+            "admissionCpuMs": 124.4,
+            "adoptionCpuMs": 160.1,
+            "admissionPeakKiB": 73556,
+            "peakKiB": 82112
+          },
+          {
+            "admissionMs": 104.29,
+            "adoptionMs": 193.25,
+            "admissionCpuMs": 105.8,
+            "adoptionCpuMs": 203.27,
+            "admissionPeakKiB": 73848,
+            "peakKiB": 82344
+          },
+          {
+            "admissionMs": 108.31,
+            "adoptionMs": 148.37,
+            "admissionCpuMs": 111.46,
+            "adoptionCpuMs": 154.4,
+            "admissionPeakKiB": 73592,
+            "peakKiB": 82492
+          },
+          {
+            "admissionMs": 98.63,
+            "adoptionMs": 203.19,
+            "admissionCpuMs": 103.92,
+            "adoptionCpuMs": 215.15,
+            "admissionPeakKiB": 73404,
+            "peakKiB": 82108
+          },
+          {
+            "admissionMs": 103.75,
+            "adoptionMs": 131.96,
+            "admissionCpuMs": 108.03,
+            "adoptionCpuMs": 138.36,
+            "admissionPeakKiB": 73196,
+            "peakKiB": 82008
+          }
+        ],
+        "v42": [
+          {
+            "admissionMs": 108.62,
+            "adoptionMs": 132.01,
+            "admissionCpuMs": 113.59,
+            "adoptionCpuMs": 148.8,
+            "admissionPeakKiB": 73308,
+            "peakKiB": 86900
+          },
+          {
+            "admissionMs": 107.85,
+            "adoptionMs": 136.71,
+            "admissionCpuMs": 112.41,
+            "adoptionCpuMs": 158.14,
+            "admissionPeakKiB": 73188,
+            "peakKiB": 86924
+          },
+          {
+            "admissionMs": 98.99,
+            "adoptionMs": 124.45,
+            "admissionCpuMs": 101.45,
+            "adoptionCpuMs": 135.54,
+            "admissionPeakKiB": 73352,
+            "peakKiB": 86272
+          },
+          {
+            "admissionMs": 97.98,
+            "adoptionMs": 119.35,
+            "admissionCpuMs": 103.14,
+            "adoptionCpuMs": 138.24,
+            "admissionPeakKiB": 73440,
+            "peakKiB": 86916
+          },
+          {
+            "admissionMs": 102.94,
+            "adoptionMs": 132.52,
+            "admissionCpuMs": 107.24,
+            "adoptionCpuMs": 148.64,
+            "admissionPeakKiB": 73436,
+            "peakKiB": 86516
+          },
+          {
+            "admissionMs": 100.89,
+            "adoptionMs": 120.29,
+            "admissionCpuMs": 104.7,
+            "adoptionCpuMs": 133.45,
+            "admissionPeakKiB": 73108,
+            "peakKiB": 86484
+          }
+        ],
+        "current": [
+          {
+            "admissionMs": 99.41,
+            "adoptionMs": 117.77,
+            "admissionCpuMs": 102.23,
+            "adoptionCpuMs": 123.15,
+            "admissionPeakKiB": 66856,
+            "peakKiB": 82984
+          },
+          {
+            "admissionMs": 91.47,
+            "adoptionMs": 115.49,
+            "admissionCpuMs": 94.43,
+            "adoptionCpuMs": 119.9,
+            "admissionPeakKiB": 66952,
+            "peakKiB": 82952
+          },
+          {
+            "admissionMs": 100.13,
+            "adoptionMs": 136.86,
+            "admissionCpuMs": 102.45,
+            "adoptionCpuMs": 141.24,
+            "admissionPeakKiB": 66444,
+            "peakKiB": 82700
+          },
+          {
+            "admissionMs": 98.23,
+            "adoptionMs": 116.2,
+            "admissionCpuMs": 98.5,
+            "adoptionCpuMs": 121.62,
+            "admissionPeakKiB": 66760,
+            "peakKiB": 83016
+          },
+          {
+            "admissionMs": 88.42,
+            "adoptionMs": 115.34,
+            "admissionCpuMs": 90.92,
+            "adoptionCpuMs": 121.31,
+            "admissionPeakKiB": 66768,
+            "peakKiB": 82896
+          },
+          {
+            "admissionMs": 101.96,
+            "adoptionMs": 117.57,
+            "admissionCpuMs": 100.75,
+            "adoptionCpuMs": 122.73,
+            "admissionPeakKiB": 74244,
+            "peakKiB": 82924
+          }
+        ]
+      }
+    },
+    {
+      "chain": "QBX-devnet-v7",
+      "senders": 8,
+      "payments": 256,
+      "perBlock": 8,
+      "blocks": 32,
+      "matchingOutcomes": 18,
+      "inputSha256": "2ca1ca141cb093465cfe3a5a2ba74c2608bc46865cf25ae852e5f24d29b181d4",
+      "outputSha256": "3830f7bcd834bb1630e4c7221a64806404868830587b3aae3492c7fa94d44cac",
+      "medians": {
+        "v41": {
+          "admissionMs": 134.555,
+          "adoptionMs": 431.18,
+          "admissionCpuMs": 138.125,
+          "adoptionCpuMs": 462.24,
+          "admissionPeakKiB": 77194,
+          "peakKiB": 127264
+        },
+        "v42": {
+          "admissionMs": 107.125,
+          "adoptionMs": 143.35,
+          "admissionCpuMs": 113.165,
+          "adoptionCpuMs": 159.165,
+          "admissionPeakKiB": 72920,
+          "peakKiB": 85496
+        },
+        "current": {
+          "admissionMs": 98.985,
+          "adoptionMs": 138.46,
+          "admissionCpuMs": 100.86,
+          "adoptionCpuMs": 152.345,
+          "admissionPeakKiB": 66596,
+          "peakKiB": 80230
+        }
+      },
+      "samples": {
+        "v41": [
+          {
+            "admissionMs": 116.38,
+            "adoptionMs": 406.8,
+            "admissionCpuMs": 118.49,
+            "adoptionCpuMs": 436.55,
+            "admissionPeakKiB": 77028,
+            "peakKiB": 127260
+          },
+          {
+            "admissionMs": 146.92,
+            "adoptionMs": 610.07,
+            "admissionCpuMs": 150.77,
+            "adoptionCpuMs": 624.15,
+            "admissionPeakKiB": 76972,
+            "peakKiB": 127268
+          },
+          {
+            "admissionMs": 122.19,
+            "adoptionMs": 442.57,
+            "admissionCpuMs": 125.48,
+            "adoptionCpuMs": 479.14,
+            "admissionPeakKiB": 77272,
+            "peakKiB": 127512
+          },
+          {
+            "admissionMs": 227.3,
+            "adoptionMs": 403.95,
+            "admissionCpuMs": 229.19,
+            "adoptionCpuMs": 436.57,
+            "admissionPeakKiB": 77140,
+            "peakKiB": 126868
+          },
+          {
+            "admissionMs": 192.63,
+            "adoptionMs": 445.92,
+            "admissionCpuMs": 201.86,
+            "adoptionCpuMs": 476.53,
+            "admissionPeakKiB": 77268,
+            "peakKiB": 144792
+          },
+          {
+            "admissionMs": 116.84,
+            "adoptionMs": 419.79,
+            "admissionCpuMs": 122.23,
+            "adoptionCpuMs": 447.95,
+            "admissionPeakKiB": 77248,
+            "peakKiB": 125888
+          }
+        ],
+        "v42": [
+          {
+            "admissionMs": 123.67,
+            "adoptionMs": 140.11,
+            "admissionCpuMs": 123.39,
+            "adoptionCpuMs": 155.6,
+            "admissionPeakKiB": 72892,
+            "peakKiB": 85692
+          },
+          {
+            "admissionMs": 118.63,
+            "adoptionMs": 179.65,
+            "admissionCpuMs": 124.32,
+            "adoptionCpuMs": 197.52,
+            "admissionPeakKiB": 72452,
+            "peakKiB": 84868
+          },
+          {
+            "admissionMs": 100.29,
+            "adoptionMs": 146.31,
+            "admissionCpuMs": 105.45,
+            "adoptionCpuMs": 162.35,
+            "admissionPeakKiB": 72560,
+            "peakKiB": 85744
+          },
+          {
+            "admissionMs": 106.02,
+            "adoptionMs": 158.4,
+            "admissionCpuMs": 112.37,
+            "adoptionCpuMs": 179.6,
+            "admissionPeakKiB": 72952,
+            "peakKiB": 85752
+          },
+          {
+            "admissionMs": 102.84,
+            "adoptionMs": 140.39,
+            "admissionCpuMs": 108.46,
+            "adoptionCpuMs": 154.25,
+            "admissionPeakKiB": 72948,
+            "peakKiB": 84724
+          },
+          {
+            "admissionMs": 108.23,
+            "adoptionMs": 139.68,
+            "admissionCpuMs": 113.96,
+            "adoptionCpuMs": 155.98,
+            "admissionPeakKiB": 73140,
+            "peakKiB": 85300
+          }
+        ],
+        "current": [
+          {
+            "admissionMs": 110.43,
+            "adoptionMs": 184.55,
+            "admissionCpuMs": 113.16,
+            "adoptionCpuMs": 207.42,
+            "admissionPeakKiB": 66556,
+            "peakKiB": 79740
+          },
+          {
+            "admissionMs": 98.38,
+            "adoptionMs": 135.95,
+            "admissionCpuMs": 98.84,
+            "adoptionCpuMs": 151.23,
+            "admissionPeakKiB": 66920,
+            "peakKiB": 80616
+          },
+          {
+            "admissionMs": 104.52,
+            "adoptionMs": 156.6,
+            "admissionCpuMs": 107.94,
+            "adoptionCpuMs": 172.79,
+            "admissionPeakKiB": 66688,
+            "peakKiB": 80256
+          },
+          {
+            "admissionMs": 94.07,
+            "adoptionMs": 134.2,
+            "admissionCpuMs": 97.88,
+            "adoptionCpuMs": 149.21,
+            "admissionPeakKiB": 66636,
+            "peakKiB": 80204
+          },
+          {
+            "admissionMs": 99.59,
+            "adoptionMs": 140.97,
+            "admissionCpuMs": 102.88,
+            "adoptionCpuMs": 153.46,
+            "admissionPeakKiB": 66196,
+            "peakKiB": 80148
+          },
+          {
+            "admissionMs": 93.8,
+            "adoptionMs": 135.22,
+            "admissionCpuMs": 94.14,
+            "adoptionCpuMs": 149.13,
+            "admissionPeakKiB": 66456,
+            "peakKiB": 80280
+          }
+        ]
+      }
+    },
+    {
+      "chain": "QBX-devnet-v7",
+      "senders": 8,
+      "payments": 256,
+      "perBlock": 32,
+      "blocks": 8,
+      "matchingOutcomes": 18,
+      "inputSha256": "abb2b2a97c922190bc749369039ad71b9277204917ff8b73a8e54bbdbb6a9c8f",
+      "outputSha256": "83afa7dd28eef15f9ddb4d5fa01f006899a4e2d49230ae7f24fcddb85807bfa9",
+      "medians": {
+        "v41": {
+          "admissionMs": 115.72,
+          "adoptionMs": 193.675,
+          "admissionCpuMs": 121.455,
+          "adoptionCpuMs": 214.09,
+          "admissionPeakKiB": 77132,
+          "peakKiB": 102160
+        },
+        "v42": {
+          "admissionMs": 100.99,
+          "adoptionMs": 126.225,
+          "admissionCpuMs": 106.25,
+          "adoptionCpuMs": 144.58,
+          "admissionPeakKiB": 72658,
+          "peakKiB": 85006
+        },
+        "current": {
+          "admissionMs": 96.48,
+          "adoptionMs": 124.08,
+          "admissionCpuMs": 100.35,
+          "adoptionCpuMs": 130.4,
+          "admissionPeakKiB": 66620,
+          "peakKiB": 81184
+        }
+      },
+      "samples": {
+        "v41": [
+          {
+            "admissionMs": 117.94,
+            "adoptionMs": 185.33,
+            "admissionCpuMs": 124.06,
+            "adoptionCpuMs": 207.61,
+            "admissionPeakKiB": 77116,
+            "peakKiB": 101608
+          },
+          {
+            "admissionMs": 109.67,
+            "adoptionMs": 190.64,
+            "admissionCpuMs": 114.42,
+            "adoptionCpuMs": 211.84,
+            "admissionPeakKiB": 77064,
+            "peakKiB": 101468
+          },
+          {
+            "admissionMs": 119.65,
+            "adoptionMs": 197.63,
+            "admissionCpuMs": 125.54,
+            "adoptionCpuMs": 219.63,
+            "admissionPeakKiB": 77148,
+            "peakKiB": 101200
+          },
+          {
+            "admissionMs": 113.5,
+            "adoptionMs": 196.71,
+            "admissionCpuMs": 118.85,
+            "adoptionCpuMs": 216.34,
+            "admissionPeakKiB": 76840,
+            "peakKiB": 102712
+          },
+          {
+            "admissionMs": 111.2,
+            "adoptionMs": 180.91,
+            "admissionCpuMs": 116.35,
+            "adoptionCpuMs": 199.79,
+            "admissionPeakKiB": 77148,
+            "peakKiB": 102860
+          },
+          {
+            "admissionMs": 133.12,
+            "adoptionMs": 241.29,
+            "admissionCpuMs": 140.68,
+            "adoptionCpuMs": 265.92,
+            "admissionPeakKiB": 77224,
+            "peakKiB": 103368
+          }
+        ],
+        "v42": [
+          {
+            "admissionMs": 105.35,
+            "adoptionMs": 126.09,
+            "admissionCpuMs": 107.37,
+            "adoptionCpuMs": 144.03,
+            "admissionPeakKiB": 72860,
+            "peakKiB": 85284
+          },
+          {
+            "admissionMs": 101.49,
+            "adoptionMs": 126.85,
+            "admissionCpuMs": 106.37,
+            "adoptionCpuMs": 143.25,
+            "admissionPeakKiB": 72700,
+            "peakKiB": 84628
+          },
+          {
+            "admissionMs": 100.87,
+            "adoptionMs": 125.55,
+            "admissionCpuMs": 106.13,
+            "adoptionCpuMs": 143.81,
+            "admissionPeakKiB": 72616,
+            "peakKiB": 86928
+          },
+          {
+            "admissionMs": 101.11,
+            "adoptionMs": 244.79,
+            "admissionCpuMs": 103.49,
+            "adoptionCpuMs": 274.18,
+            "admissionPeakKiB": 72604,
+            "peakKiB": 84732
+          },
+          {
+            "admissionMs": 100.72,
+            "adoptionMs": 126.36,
+            "admissionCpuMs": 106.81,
+            "adoptionCpuMs": 145.13,
+            "admissionPeakKiB": 72560,
+            "peakKiB": 84864
+          },
+          {
+            "admissionMs": 98.24,
+            "adoptionMs": 125.21,
+            "admissionCpuMs": 103.84,
+            "adoptionCpuMs": 146.5,
+            "admissionPeakKiB": 72868,
+            "peakKiB": 85148
+          }
+        ],
+        "current": [
+          {
+            "admissionMs": 218.23,
+            "adoptionMs": 126.55,
+            "admissionCpuMs": 228.68,
+            "adoptionCpuMs": 132.18,
+            "admissionPeakKiB": 66696,
+            "peakKiB": 81032
+          },
+          {
+            "admissionMs": 96.06,
+            "adoptionMs": 121.61,
+            "admissionCpuMs": 99.8,
+            "adoptionCpuMs": 127.68,
+            "admissionPeakKiB": 66360,
+            "peakKiB": 81168
+          },
+          {
+            "admissionMs": 99.75,
+            "adoptionMs": 127.45,
+            "admissionCpuMs": 101.09,
+            "adoptionCpuMs": 135.35,
+            "admissionPeakKiB": 66772,
+            "peakKiB": 81356
+          },
+          {
+            "admissionMs": 96.9,
+            "adoptionMs": 129.24,
+            "admissionCpuMs": 100.9,
+            "adoptionCpuMs": 138.02,
+            "admissionPeakKiB": 66248,
+            "peakKiB": 81200
+          },
+          {
+            "admissionMs": 89.61,
+            "adoptionMs": 117.81,
+            "admissionCpuMs": 90.22,
+            "adoptionCpuMs": 124.12,
+            "admissionPeakKiB": 66544,
+            "peakKiB": 81316
+          },
+          {
+            "admissionMs": 94.09,
+            "adoptionMs": 121.59,
+            "admissionCpuMs": 95.39,
+            "adoptionCpuMs": 128.62,
+            "admissionPeakKiB": 71416,
+            "peakKiB": 81036
+          }
+        ]
+      }
+    }
+  ]
+}

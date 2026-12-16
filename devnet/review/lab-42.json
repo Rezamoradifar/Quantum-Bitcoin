@@ -1,0 +1,546 @@
+{
+  "release": 42,
+  "scope": "Local Linux, temporary data. Static record only. Trial hours require a continuous run and verified checkpoints.",
+  "mainnetReady": false,
+  "webJavascript": 97,
+  "webPython": 6,
+  "extractedCore06": 90,
+  "extractedCore07": 100,
+  "oldTrialStatus": [
+    {
+      "network": "QBX-devnet-v6",
+      "mode": "24h",
+      "updated": "2026-12-15T22:20:57.658Z",
+      "elapsedMs": 991694,
+      "round": 0,
+      "probes": 33,
+      "sha256": "950026ba8c896768beae86a86e20278c45cc6c58a01dbdc5f970ae96b8b144ab",
+      "verifiedHours": [],
+      "replayed": [],
+      "state": "interrupted"
+    },
+    {
+      "network": "QBX-devnet-v7",
+      "mode": "72h",
+      "updated": "2026-12-15T22:20:58.835Z",
+      "elapsedMs": 991745,
+      "round": 0,
+      "probes": 33,
+      "sha256": "850e38f06e3d56e1d33a57a4088a36e3d3ef203a50f2de68c429cb4b86986757",
+      "verifiedHours": [],
+      "replayed": [],
+      "state": "interrupted"
+    }
+  ],
+  "newTrialAtCapture": [
+    {
+      "network": "QBX-devnet-v6",
+      "mode": "24h",
+      "updated": "2026-12-15T22:46:44.199Z",
+      "elapsedMs": 90300,
+      "round": 0,
+      "probes": 3,
+      "sha256": "15441b1af0e25eaf11b85f788675d6e5bfe8a66fdbb7cdf7cbe33f4aed738852",
+      "verifiedHours": [],
+      "replayed": [],
+      "state": "recent-heartbeat",
+      "ageMs": 22622
+    },
+    {
+      "network": "QBX-devnet-v7",
+      "mode": "72h",
+      "updated": "2026-12-15T22:46:44.712Z",
+      "elapsedMs": 90362,
+      "round": 0,
+      "probes": 3,
+      "sha256": "74ca2fd64b87debaf8f6f90d83651e6be5b16043a993e39465dd40cd0aea2036",
+      "verifiedHours": [],
+      "replayed": [],
+      "state": "recent-heartbeat",
+      "ageMs": 22134
+    }
+  ],
+  "accelerated": [
+    {
+      "network": "QBX-devnet-v6",
+      "mode": "cycles",
+      "updated": "2026-12-15T22:33:20.923Z",
+      "elapsedMs": 74984,
+      "round": 72,
+      "probes": 72,
+      "sha256": "15441b1af0e25eaf11b85f788675d6e5bfe8a66fdbb7cdf7cbe33f4aed738852",
+      "verifiedHours": [],
+      "replayed": [
+        "cycles-24",
+        "cycles-72"
+      ],
+      "state": "cycles-passed",
+      "tip": "000e1cdc65163400263f0ac85e51e719f0fe7fbeea0415f9040d7aa1605057351f361b536d089c9e0128192add14b4a99e99f8588e2a3c8429a76c1c9c73fe37",
+      "started": "2026-12-15T22:32:05.935Z",
+      "restarts": 72,
+      "confirmed": 216,
+      "height": 75,
+      "maxProbeGapMs": 1389,
+      "peakKiB": 69092
+    },
+    {
+      "network": "QBX-devnet-v7",
+      "mode": "cycles",
+      "updated": "2026-12-15T22:33:20.933Z",
+      "elapsedMs": 74988,
+      "round": 72,
+      "probes": 72,
+      "sha256": "74ca2fd64b87debaf8f6f90d83651e6be5b16043a993e39465dd40cd0aea2036",
+      "verifiedHours": [],
+      "replayed": [
+        "cycles-24",
+        "cycles-72"
+      ],
+      "state": "cycles-passed",
+      "tip": "0009cfabda6026cbcf7edf396433e1933b4b3c5009c075731a07346f0e613d7bfb4545a23ff4e2e0defdfe741d50ae2ed0af07574cd0e4484d6e2d6b5bd06b24",
+      "started": "2026-12-15T22:32:05.939Z",
+      "restarts": 72,
+      "confirmed": 216,
+      "height": 75,
+      "maxProbeGapMs": 1373,
+      "peakKiB": 80480
+    }
+  ],
+  "network": [
+    {
+      "network": "QBX-devnet-v6-velocity",
+      "transport": "hybrid",
+      "nodes": 16,
+      "scope": "loopback-present",
+      "links": 120,
+      "simultaneousRestarts": 4,
+      "senders": 8,
+      "payments": 64,
+      "pending": 0,
+      "signedReports": 32,
+      "rejoinMs": 448,
+      "meshMs": 2025,
+      "peakKiB": 97424
+    },
+    {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v6-velocity",
+      "blockCount": 4,
+      "perBlock": 64,
+      "nodes": 5,
+      "transactions": 256,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 1719,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 85065728,
+          "peakKiB": 87468,
+          "ledgerBytes": 10392768
+        },
+        {
+          "rss": 86044672,
+          "peakKiB": 87760,
+          "ledgerBytes": 10335088
+        },
+        {
+          "rss": 82460672,
+          "peakKiB": 84088,
+          "ledgerBytes": 10380216
+        },
+        {
+          "rss": 87363584,
+          "peakKiB": 89848,
+          "ledgerBytes": 10331016
+        },
+        {
+          "rss": 92327936,
+          "peakKiB": 93684,
+          "ledgerBytes": 10331016
+        }
+      ]
+    },
+    {
+      "network": "QBX-devnet-v7-velocity",
+      "transport": "hybrid",
+      "nodes": 16,
+      "scope": "loopback-present",
+      "links": 120,
+      "simultaneousRestarts": 4,
+      "senders": 8,
+      "payments": 64,
+      "pending": 0,
+      "signedReports": 32,
+      "rejoinMs": 323,
+      "meshMs": 726,
+      "peakKiB": 99720
+    },
+    {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v7-velocity",
+      "blockCount": 4,
+      "perBlock": 64,
+      "nodes": 5,
+      "calls": 256,
+      "counter": 640,
+      "fees": 231078,
+      "independent": true,
+      "transactions": 257,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 2003,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 89583616,
+          "peakKiB": 87484,
+          "ledgerBytes": 10442064
+        },
+        {
+          "rss": 97468416,
+          "peakKiB": 98696,
+          "ledgerBytes": 10388504
+        },
+        {
+          "rss": 82759680,
+          "peakKiB": 84260,
+          "ledgerBytes": 10421272
+        },
+        {
+          "rss": 93216768,
+          "peakKiB": 93468,
+          "ledgerBytes": 9655120
+        },
+        {
+          "rss": 88416256,
+          "peakKiB": 90172,
+          "ledgerBytes": 9651000
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "packaged": true,
+      "height": 1032,
+      "checkpoints": [
+        1024,
+        1032
+      ],
+      "exportPages": 20,
+      "exportMs": 274,
+      "transfers": 256,
+      "samples": [
+        1024,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032
+      ],
+      "reads": 32,
+      "localP95ms": 14.48,
+      "maxSampleMs": 229,
+      "initialBytes": [
+        6086400,
+        6086400,
+        6086400
+      ],
+      "finalBytes": [
+        11888504,
+        11880072,
+        11896720
+      ],
+      "peakKiB": [
+        115576,
+        81752,
+        93656
+      ],
+      "errors": 0
+    },
+    {
+      "packaged": true,
+      "reconnect": false,
+      "bases": [
+        64,
+        88
+      ],
+      "pages": 102,
+      "probes": 101,
+      "misses": 2,
+      "requestBytes": 27073,
+      "duplicateBytes": 0,
+      "peakKiB": 113956
+    },
+    {
+      "packaged": true,
+      "reconnect": true,
+      "bases": [
+        64,
+        88
+      ],
+      "pages": 102,
+      "probes": 101,
+      "misses": 0,
+      "requestBytes": 27073,
+      "duplicateBytes": 0,
+      "peakKiB": 114596,
+      "alternateMs": 7644,
+      "resumePeakKiB": 64196,
+      "downloaded": 868,
+      "independent": true
+    }
+  ],
+  "operatorRollout": [
+    {
+      "chain": "QBX-devnet-v6",
+      "packaged": true,
+      "oldZip": "c6b7f3bec3341826832cec460b0b82338100b58a6ca20d73bff1dec3846fbc8a",
+      "newZip": "15441b1af0e25eaf11b85f788675d6e5bfe8a66fdbb7cdf7cbe33f4aed738852",
+      "liveRefused": true,
+      "badPinRefused": true,
+      "nodes": 3,
+      "rolledBack": [
+        "node2",
+        "node1"
+      ],
+      "updated": [
+        "node1",
+        "node2",
+        "node3"
+      ],
+      "restartedAfterCrash": [
+        "node3"
+      ],
+      "unchanged": true,
+      "identitiesPreserved": true,
+      "pendingBefore": 1,
+      "pendingAfter": 0,
+      "transactions": 2
+    },
+    {
+      "chain": "QBX-devnet-v7-velocity",
+      "packaged": true,
+      "oldZip": "8b1dac5c0a4a77cf78eff875edf3dfbcf48d7f6fa0abc992a38daf3793248111",
+      "newZip": "74ca2fd64b87debaf8f6f90d83651e6be5b16043a993e39465dd40cd0aea2036",
+      "liveRefused": true,
+      "badPinRefused": true,
+      "nodes": 3,
+      "rolledBack": [
+        "node2",
+        "node1"
+      ],
+      "updated": [
+        "node1",
+        "node2",
+        "node3"
+      ],
+      "restartedAfterCrash": [
+        "node3"
+      ],
+      "unchanged": true,
+      "identitiesPreserved": true,
+      "pendingBefore": 1,
+      "pendingAfter": 0,
+      "transactions": 2
+    }
+  ],
+  "api": [
+    {
+      "version": 6,
+      "profile": "standard",
+      "curl": 6,
+      "sdk": 6,
+      "reader": true
+    },
+    {
+      "version": 7,
+      "profile": "standard",
+      "curl": 7,
+      "sdk": 7,
+      "reader": true
+    },
+    {
+      "version": 6,
+      "profile": "rapid",
+      "curl": 6,
+      "sdk": 6,
+      "reader": true
+    },
+    {
+      "version": 7,
+      "profile": "rapid",
+      "curl": 7,
+      "sdk": 7,
+      "reader": true
+    },
+    {
+      "version": 6,
+      "profile": "velocity",
+      "curl": 6,
+      "sdk": 6,
+      "reader": true
+    },
+    {
+      "version": 7,
+      "profile": "velocity",
+      "curl": 7,
+      "sdk": 7,
+      "reader": true
+    },
+    {
+      "version": 6,
+      "profile": "capacity",
+      "curl": 6,
+      "sdk": 6,
+      "reader": true
+    },
+    {
+      "version": 7,
+      "profile": "capacity",
+      "curl": 7,
+      "sdk": 7,
+      "reader": true
+    }
+  ],
+  "mobile": {
+    "sha256": "06463322704984020ba3f9869022d25c6768fa63a1a4987c0d8ede4e127d03b2",
+    "restarts": 3,
+    "locales": [
+      "en",
+      "zh-CN"
+    ],
+    "actualHttp": true,
+    "simulatedWorkerEnvironment": true,
+    "temporaryRecoveryChecks": 2,
+    "draftsReopened": 2,
+    "cached": [
+      "/draft.js",
+      "/offline.html",
+      "/offline.js",
+      "/signer.js"
+    ],
+    "tipUnchangedBeforeSubmit": true,
+    "recovered": true,
+    "offlineSignatures": 1,
+    "explicitPayments": 1,
+    "paidAtoms": 125000000,
+    "replayRefused": true
+  },
+  "reads": [
+    {
+      "profile": "Web 0.5 HTTP loopback + in-memory SQLite",
+      "count": 4096,
+      "width": 8,
+      "before": {
+        "height": 10001,
+        "full": 176,
+        "unchanged": 1872,
+        "refreshed": 0
+      },
+      "after": {
+        "height": 10002,
+        "full": 176,
+        "unchanged": 1872,
+        "refreshed": 8
+      },
+      "queries": 4108,
+      "scans": 3,
+      "bytes": 9296752,
+      "ms": 677,
+      "readsPerSecond": 6048,
+      "p50ms": 0.8,
+      "p95ms": 3.67,
+      "p99ms": 6.85,
+      "cpuMs": 926,
+      "peakKiB": 123268,
+      "errors": 0
+    },
+    {
+      "profile": "in-process SQLite GET",
+      "reuse": false,
+      "advance": false,
+      "count": 4096,
+      "width": 64,
+      "full": 342,
+      "unchanged": 3754,
+      "height": 10001,
+      "queries": 5464,
+      "scans": 342,
+      "ms": 570,
+      "readsPerSecond": 7181,
+      "p95ms": 12.79,
+      "p99ms": 16.32,
+      "peakKiB": 117024,
+      "errors": 0
+    },
+    {
+      "profile": "in-process SQLite GET",
+      "reuse": true,
+      "advance": false,
+      "count": 4096,
+      "width": 64,
+      "full": 342,
+      "unchanged": 3754,
+      "height": 10001,
+      "queries": 4120,
+      "scans": 6,
+      "ms": 96,
+      "readsPerSecond": 42539,
+      "p95ms": 2.15,
+      "p99ms": 6.42,
+      "peakKiB": 120736,
+      "errors": 0
+    },
+    {
+      "profile": "in-process SQLite GET",
+      "reuse": true,
+      "advance": true,
+      "count": 1000000,
+      "width": 64,
+      "full": 83335,
+      "unchanged": 916665,
+      "height": 10002,
+      "queries": 1000372,
+      "scans": 93,
+      "ms": 19575,
+      "readsPerSecond": 51087,
+      "p95ms": 1.82,
+      "p99ms": 3.25,
+      "peakKiB": 285716,
+      "errors": 0
+    }
+  ],
+  "proposal": {
+    "windows": 78840,
+    "forks": 2,
+    "rulesActivated": false
+  },
+  "browser": {
+    "viewportWidths": [
+      360,
+      390
+    ],
+    "locales": [
+      "en",
+      "zh-CN"
+    ],
+    "testWalletRecoveryPassed": true,
+    "localDashboard": "Exported a fixture populated with a disposable live node overview. Compared two local node reports at #1.",
+    "vm1": {
+      "checks": 24,
+      "mismatch": {
+        "call": 2,
+        "slot": 0,
+        "expected": 36,
+        "observed": 35
+      }
+    },
+    "physicalDevice": false
+  }
+}

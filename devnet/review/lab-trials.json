@@ -1,0 +1,378 @@
+{
+  "release": 41,
+  "scope": "Isolated Linux loopback with disposable data. Captures below are static.",
+  "mainnetReady": false,
+  "webJavascript": 81,
+  "python": 6,
+  "extractedCore06": 88,
+  "extractedCore07": 93,
+  "short": [
+    {
+      "mode": "smoke",
+      "network": "QBX-devnet-v6",
+      "stage": "smoke-passed",
+      "requestedMs": 24000,
+      "round": 4,
+      "probes": 21,
+      "elapsedMs": 24843,
+      "peakKiB": 52400,
+      "maxProbeGapMs": 1825,
+      "restarts": 4,
+      "passedHours": [],
+      "sha256": "950026ba8c896768beae86a86e20278c45cc6c58a01dbdc5f970ae96b8b144ab",
+      "started": "2026-12-15T22:03:21.966Z",
+      "updated": "2026-12-15T22:03:46.810Z",
+      "rejoinMs": 348,
+      "height": 7,
+      "confirmed": 12,
+      "event": "complete"
+    },
+    {
+      "mode": "smoke",
+      "network": "QBX-devnet-v7",
+      "stage": "smoke-passed",
+      "requestedMs": 24000,
+      "round": 4,
+      "probes": 19,
+      "elapsedMs": 25153,
+      "peakKiB": 53140,
+      "maxProbeGapMs": 2055,
+      "restarts": 4,
+      "passedHours": [],
+      "sha256": "850e38f06e3d56e1d33a57a4088a36e3d3ef203a50f2de68c429cb4b86986757",
+      "started": "2026-12-15T22:03:48.098Z",
+      "updated": "2026-12-15T22:04:13.252Z",
+      "rejoinMs": 481,
+      "height": 7,
+      "confirmed": 12,
+      "event": "complete"
+    }
+  ],
+  "incompleteAtCapture": [
+    {
+      "mode": "24h",
+      "network": "QBX-devnet-v6",
+      "stage": "running",
+      "requestedMs": 86400000,
+      "round": 0,
+      "probes": 15,
+      "elapsedMs": 450861,
+      "peakKiB": 47420,
+      "maxProbeGapMs": 30164,
+      "restarts": 0,
+      "passedHours": [],
+      "sha256": "950026ba8c896768beae86a86e20278c45cc6c58a01dbdc5f970ae96b8b144ab",
+      "started": "2026-12-15T22:04:25.929Z",
+      "updated": "2026-12-15T22:11:56.821Z",
+      "event": "heartbeat"
+    },
+    {
+      "mode": "72h",
+      "network": "QBX-devnet-v7",
+      "stage": "running",
+      "requestedMs": 259200000,
+      "round": 0,
+      "probes": 15,
+      "elapsedMs": 450892,
+      "peakKiB": 51624,
+      "maxProbeGapMs": 30169,
+      "restarts": 0,
+      "passedHours": [],
+      "sha256": "850e38f06e3d56e1d33a57a4088a36e3d3ef203a50f2de68c429cb4b86986757",
+      "started": "2026-12-15T22:04:27.060Z",
+      "updated": "2026-12-15T22:11:57.986Z",
+      "event": "heartbeat"
+    }
+  ],
+  "network": [
+    {
+      "network": "QBX-devnet-v6-velocity",
+      "transport": "hybrid",
+      "nodes": 16,
+      "scope": "loopback-present",
+      "links": 120,
+      "simultaneousRestarts": 4,
+      "senders": 8,
+      "payments": 64,
+      "pending": 0,
+      "signedReports": 32,
+      "rejoinMs": 208,
+      "meshMs": 863,
+      "peakKiB": 101716
+    },
+    {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v6-velocity",
+      "blockCount": 4,
+      "perBlock": 64,
+      "nodes": 5,
+      "transactions": 256,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 450,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 106278912,
+          "peakKiB": 111056,
+          "ledgerBytes": 10376336
+        },
+        {
+          "rss": 114442240,
+          "peakKiB": 119964,
+          "ledgerBytes": 10376336
+        },
+        {
+          "rss": 82792448,
+          "peakKiB": 84400,
+          "ledgerBytes": 10442064
+        },
+        {
+          "rss": 107130880,
+          "peakKiB": 113500,
+          "ledgerBytes": 10434016
+        },
+        {
+          "rss": 105824256,
+          "peakKiB": 110656,
+          "ledgerBytes": 10368096
+        }
+      ]
+    },
+    {
+      "network": "QBX-devnet-v7-velocity",
+      "transport": "hybrid",
+      "nodes": 16,
+      "scope": "loopback-present",
+      "links": 120,
+      "simultaneousRestarts": 4,
+      "senders": 8,
+      "payments": 64,
+      "pending": 0,
+      "signedReports": 32,
+      "rejoinMs": 280,
+      "meshMs": 804,
+      "peakKiB": 93588
+    },
+    {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v7-velocity",
+      "blockCount": 4,
+      "perBlock": 64,
+      "nodes": 5,
+      "calls": 256,
+      "counter": 640,
+      "fees": 231078,
+      "independent": true,
+      "transactions": 257,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 1946,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 108429312,
+          "peakKiB": 111704,
+          "ledgerBytes": 10413200
+        },
+        {
+          "rss": 107315200,
+          "peakKiB": 108600,
+          "ledgerBytes": 10421440
+        },
+        {
+          "rss": 83697664,
+          "peakKiB": 85288,
+          "ledgerBytes": 10454208
+        },
+        {
+          "rss": 112406528,
+          "peakKiB": 111936,
+          "ledgerBytes": 9630376
+        },
+        {
+          "rss": 103186432,
+          "peakKiB": 105096,
+          "ledgerBytes": 9622136
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "packaged": true,
+      "height": 1032,
+      "checkpoints": [
+        1024,
+        1032
+      ],
+      "exportPages": 20,
+      "exportMs": 293,
+      "transfers": 256,
+      "samples": [
+        1024,
+        1026,
+        1026,
+        1027,
+        1028,
+        1029,
+        1031,
+        1031
+      ],
+      "reads": 32,
+      "localP95ms": 9.95,
+      "maxSampleMs": 116,
+      "initialBytes": [
+        6041248,
+        6041248,
+        6041248
+      ],
+      "finalBytes": [
+        12481736,
+        12498024,
+        12432296
+      ],
+      "peakKiB": [
+        124012,
+        87516,
+        91072
+      ],
+      "errors": 0
+    },
+    {
+      "packaged": true,
+      "reconnect": false,
+      "bases": [
+        64,
+        88
+      ],
+      "pages": 102,
+      "probes": 101,
+      "misses": 2,
+      "requestBytes": 27073,
+      "duplicateBytes": 0,
+      "peakKiB": 113632
+    },
+    {
+      "packaged": true,
+      "reconnect": true,
+      "bases": [
+        64,
+        88
+      ],
+      "pages": 102,
+      "probes": 101,
+      "misses": 0,
+      "requestBytes": 27073,
+      "duplicateBytes": 0,
+      "peakKiB": 121948,
+      "alternateMs": 6133,
+      "resumePeakKiB": 64352,
+      "downloaded": 868,
+      "independent": true
+    }
+  ],
+  "rolling": [
+    {
+      "chain": "QBX-devnet-v6",
+      "packaged": true,
+      "oldZip": "c6b7f3bec3341826832cec460b0b82338100b58a6ca20d73bff1dec3846fbc8a",
+      "newZip": "950026ba8c896768beae86a86e20278c45cc6c58a01dbdc5f970ae96b8b144ab",
+      "liveRefused": true,
+      "badPinRefused": true,
+      "nodes": 3,
+      "rolledBack": [
+        "node2",
+        "node1"
+      ],
+      "updated": [
+        "node1",
+        "node2",
+        "node3"
+      ],
+      "restartedAfterCrash": [
+        "node3"
+      ],
+      "unchanged": true,
+      "identitiesPreserved": true,
+      "pendingBefore": 1,
+      "pendingAfter": 0,
+      "transactions": 2
+    },
+    {
+      "chain": "QBX-devnet-v7-velocity",
+      "packaged": true,
+      "oldZip": "8b1dac5c0a4a77cf78eff875edf3dfbcf48d7f6fa0abc992a38daf3793248111",
+      "newZip": "850e38f06e3d56e1d33a57a4088a36e3d3ef203a50f2de68c429cb4b86986757",
+      "liveRefused": true,
+      "badPinRefused": true,
+      "nodes": 3,
+      "rolledBack": [
+        "node2",
+        "node1"
+      ],
+      "updated": [
+        "node1",
+        "node2",
+        "node3"
+      ],
+      "restartedAfterCrash": [
+        "node3"
+      ],
+      "unchanged": true,
+      "identitiesPreserved": true,
+      "pendingBefore": 1,
+      "pendingAfter": 0,
+      "transactions": 2
+    }
+  ],
+  "mobile": {
+    "sha256": "4b5fa5c52832eefdd6d3967e6bb117f7e60cb98de9bc15daae36b92befbd3213",
+    "restarts": 3,
+    "locales": [
+      "en",
+      "zh-CN"
+    ],
+    "actualHttp": true,
+    "simulatedWorkerEnvironment": true,
+    "draftsReopened": 2,
+    "cached": [
+      "/draft.js",
+      "/offline.html",
+      "/offline.js",
+      "/signer.js"
+    ],
+    "tipUnchangedBeforeSubmit": true,
+    "recovered": true,
+    "offlineSignatures": 1,
+    "explicitPayments": 1,
+    "paidAtoms": 125000000,
+    "replayRefused": true
+  },
+  "browser": {
+    "viewportWidths": [
+      360,
+      390
+    ],
+    "locales": [
+      "en",
+      "zh-CN"
+    ],
+    "vm1": {
+      "slots": [
+        35,
+        126,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "totalCallFees": 1802
+    },
+    "physicalDevice": false
+  }
+}

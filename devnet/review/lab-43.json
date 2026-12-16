@@ -1,0 +1,3388 @@
+{
+  "release": 43,
+  "dateTehran": "2026-12-16",
+  "scope": "Disposable data on one Linux host. Loopback and in-process results only. Timed trials from 42 are historical.",
+  "mainnetReady": false,
+  "archives": {
+    "QBX-Core-0.6.0.zip": "6ca947185d53986d31ed7d8d367550be4355b809426a01a97ee3ac6f80e007db",
+    "QBX-Core-0.7.0.zip": "8d1e600dd600139fe2dda704bf05bd5cda339dd8ae382fc5f19723a5bced623a",
+    "QBX-Miner-0.5.0.zip": "8e1a0d34074ac99742316d04831fcad00bfaeaa1504bb958ffe11e4e25adc9f4",
+    "QBX-Node-0.5.0.zip": "9a61a5a31d56b18aca01f3b7a47085a2153f7637576018eef21882a3bb16ce0a",
+    "QBX-Server.zip": "cf5969dca59a102a470b3b7168f0679d3402d1b0cd53489c7345c7404ae2e162"
+  },
+  "suites": {
+    "webJS": 105,
+    "webPython": 6,
+    "kit6": 92,
+    "kit7": 102,
+    "reviewJS": 21,
+    "launcherPython": 12,
+    "wireEditsRejected": 4,
+    "sourceNodeTests": 154,
+    "sourceCheckFull": 106
+  },
+  "mobile": {
+    "sha256": "9a61a5a31d56b18aca01f3b7a47085a2153f7637576018eef21882a3bb16ce0a",
+    "restarts": 3,
+    "locales": [
+      "en",
+      "zh-CN"
+    ],
+    "actualHttp": true,
+    "simulatedWorkerEnvironment": true,
+    "temporaryRecoveryChecks": 2,
+    "draftsReopened": 2,
+    "cached": [
+      "/draft.js",
+      "/offline.html",
+      "/offline.js",
+      "/signer.js"
+    ],
+    "tipUnchangedBeforeSubmit": true,
+    "recovered": true,
+    "offlineSignatures": 1,
+    "explicitPayments": 1,
+    "paidAtoms": 125000000,
+    "replayRefused": true,
+    "browser": [
+      {
+        "lang": "en",
+        "framePx": 360
+      },
+      {
+        "lang": "zh-CN",
+        "framePx": 390
+      }
+    ],
+    "physicalDeviceTested": false,
+    "installedPwaTested": false
+  },
+  "api": {
+    "curl": 52,
+    "sdk": 52
+  },
+  "runs": {
+    "approval-wavesrc": {
+      "command": "node test/approval-wave.mjs --mirror",
+      "profile": null,
+      "seconds": 8.09,
+      "exit": 0
+    },
+    "approval-wavezip": {
+      "command": "node test/approval-wave.mjs --package --mirror",
+      "profile": null,
+      "seconds": 8.48,
+      "exit": 0
+    },
+    "contract-history": {
+      "command": "node test/contract-history.mjs --package",
+      "profile": "standard",
+      "seconds": 28.2,
+      "exit": 0
+    },
+    "dashboard-load": {
+      "command": "node test/dashboard-load.mjs --million",
+      "profile": null,
+      "seconds": 23.82,
+      "exit": 0
+    },
+    "dev-requests-live6capacity": {
+      "command": "node test/dev-requests-live.mjs",
+      "profile": "capacity",
+      "seconds": 1.67,
+      "exit": 0
+    },
+    "dev-requests-live6rapid": {
+      "command": "node test/dev-requests-live.mjs",
+      "profile": "rapid",
+      "seconds": 1.53,
+      "exit": 0
+    },
+    "dev-requests-live6standard": {
+      "command": "node test/dev-requests-live.mjs",
+      "profile": "standard",
+      "seconds": 1.21,
+      "exit": 0
+    },
+    "dev-requests-live6velocity": {
+      "command": "node test/dev-requests-live.mjs",
+      "profile": "velocity",
+      "seconds": 1.41,
+      "exit": 0
+    },
+    "dev-requests-live7capacity": {
+      "command": "node test/dev-requests-live.mjs --contracts",
+      "profile": "capacity",
+      "seconds": 1.26,
+      "exit": 0
+    },
+    "dev-requests-live7rapid": {
+      "command": "node test/dev-requests-live.mjs --contracts",
+      "profile": "rapid",
+      "seconds": 1.4,
+      "exit": 0
+    },
+    "dev-requests-live7standard": {
+      "command": "node test/dev-requests-live.mjs --contracts",
+      "profile": "standard",
+      "seconds": 1.09,
+      "exit": 0
+    },
+    "dev-requests-live7velocity": {
+      "command": "node test/dev-requests-live.mjs --contracts",
+      "profile": "velocity",
+      "seconds": 1.52,
+      "exit": 0
+    },
+    "endurance6": {
+      "command": "node test/endurance.mjs --extended",
+      "profile": null,
+      "seconds": 300.4,
+      "exit": 0
+    },
+    "endurance7": {
+      "command": "node test/endurance.mjs --contracts --extended",
+      "profile": null,
+      "seconds": 306.72,
+      "exit": 0
+    },
+    "fleet6capacity": {
+      "command": "node test/fleet-maximum.mjs",
+      "profile": null,
+      "seconds": 11.09,
+      "exit": 0
+    },
+    "fleet6rapid": {
+      "command": "node test/fleet-maximum.mjs --rapid",
+      "profile": null,
+      "seconds": 16.79,
+      "exit": 0
+    },
+    "fleet6velocity": {
+      "command": "node test/fleet-maximum.mjs --velocity",
+      "profile": null,
+      "seconds": 18.1,
+      "exit": 0
+    },
+    "fleet7capacity": {
+      "command": "node test/fleet-maximum.mjs --contracts",
+      "profile": null,
+      "seconds": 13.06,
+      "exit": 0
+    },
+    "fleet7rapid": {
+      "command": "node test/fleet-maximum.mjs --rapid --contracts",
+      "profile": null,
+      "seconds": 17.54,
+      "exit": 0
+    },
+    "fleet7velocity": {
+      "command": "node test/fleet-maximum.mjs --velocity --contracts",
+      "profile": null,
+      "seconds": 18.76,
+      "exit": 0
+    },
+    "flow6": {
+      "command": "node test/upgrade-flow.mjs --package",
+      "profile": null,
+      "seconds": 2.72,
+      "exit": 0
+    },
+    "flow7": {
+      "command": "node test/upgrade-flow.mjs --package --contracts",
+      "profile": null,
+      "seconds": 2.98,
+      "exit": 0
+    },
+    "fork-pages": {
+      "command": "node test/fork-pages.mjs",
+      "profile": null,
+      "seconds": 10.11,
+      "exit": 0
+    },
+    "inspect-load": {
+      "command": "node test/inspect-load.mjs --package",
+      "profile": "standard",
+      "seconds": 18.1,
+      "exit": 0
+    },
+    "kit-signatures": {
+      "command": "node test/kit-signatures.mjs",
+      "profile": null,
+      "seconds": 2.37,
+      "exit": 0
+    },
+    "locator-coverage": {
+      "command": "node test/locator-coverage.mjs",
+      "profile": null,
+      "seconds": 0.12,
+      "exit": 0
+    },
+    "loopback-load": {
+      "command": "node test/loopback-load.mjs",
+      "profile": null,
+      "seconds": 1.16,
+      "exit": 0
+    },
+    "observer-network6capacity": {
+      "command": "node test/observer-network.mjs --package",
+      "profile": "capacity",
+      "seconds": 3.29,
+      "exit": 0
+    },
+    "observer-network6rapid": {
+      "command": "node test/observer-network.mjs --package",
+      "profile": "rapid",
+      "seconds": 3.36,
+      "exit": 0
+    },
+    "observer-network6standard": {
+      "command": "node test/observer-network.mjs --package",
+      "profile": "standard",
+      "seconds": 2.79,
+      "exit": 0
+    },
+    "observer-network6velocity": {
+      "command": "node test/observer-network.mjs --package",
+      "profile": "velocity",
+      "seconds": 3.34,
+      "exit": 0
+    },
+    "observer-network7capacity": {
+      "command": "node test/observer-network.mjs --package --contracts",
+      "profile": "capacity",
+      "seconds": 3.83,
+      "exit": 0
+    },
+    "observer-network7rapid": {
+      "command": "node test/observer-network.mjs --package --contracts",
+      "profile": "rapid",
+      "seconds": 3.17,
+      "exit": 0
+    },
+    "observer-network7standard": {
+      "command": "node test/observer-network.mjs --package --contracts",
+      "profile": "standard",
+      "seconds": 2.52,
+      "exit": 0
+    },
+    "observer-network7velocity": {
+      "command": "node test/observer-network.mjs --package --contracts",
+      "profile": "velocity",
+      "seconds": 2.93,
+      "exit": 0
+    },
+    "overflowsrc": {
+      "command": "node test/overflow.mjs",
+      "profile": null,
+      "seconds": 5.88,
+      "exit": 0
+    },
+    "overflowzip": {
+      "command": "node test/overflow.mjs --package",
+      "profile": null,
+      "seconds": 5.96,
+      "exit": 0
+    },
+    "partition6capacity": {
+      "command": "node test/partition.mjs --package --full-pool",
+      "profile": "capacity",
+      "seconds": 10.27,
+      "exit": 0
+    },
+    "partition6rapid": {
+      "command": "node test/partition.mjs --package --full-pool",
+      "profile": "rapid",
+      "seconds": 13.81,
+      "exit": 0
+    },
+    "partition6standard": {
+      "command": "node test/partition.mjs --package --full-pool",
+      "profile": "standard",
+      "seconds": 11.45,
+      "exit": 0
+    },
+    "partition6velocity": {
+      "command": "node test/partition.mjs --package --full-pool",
+      "profile": "velocity",
+      "seconds": 13.61,
+      "exit": 0
+    },
+    "partition7capacity": {
+      "command": "node test/partition.mjs --package --full-pool --contracts",
+      "profile": "capacity",
+      "seconds": 12.98,
+      "exit": 0
+    },
+    "partition7rapid": {
+      "command": "node test/partition.mjs --package --full-pool --contracts",
+      "profile": "rapid",
+      "seconds": 16.27,
+      "exit": 0
+    },
+    "partition7standard": {
+      "command": "node test/partition.mjs --package --full-pool --contracts",
+      "profile": "standard",
+      "seconds": 12.4,
+      "exit": 0
+    },
+    "partition7velocity": {
+      "command": "node test/partition.mjs --package --full-pool --contracts",
+      "profile": "velocity",
+      "seconds": 17.31,
+      "exit": 0
+    },
+    "perf-read-paths6": {
+      "command": "node test/perf-read-paths.mjs",
+      "profile": null,
+      "seconds": 6.87,
+      "exit": 0
+    },
+    "perf-read-paths7": {
+      "command": "node test/perf-read-paths.mjs --contracts",
+      "profile": null,
+      "seconds": 7.41,
+      "exit": 0
+    },
+    "perf-transfers6": {
+      "command": "node test/perf-transfers.mjs",
+      "profile": null,
+      "seconds": 5.65,
+      "exit": 0
+    },
+    "perf-transfers7": {
+      "command": "node test/perf-transfers.mjs --contracts",
+      "profile": null,
+      "seconds": 5.06,
+      "exit": 0
+    },
+    "portfolio-upgrade": {
+      "command": "node test/portfolio-upgrade.mjs --package",
+      "profile": null,
+      "seconds": 2.08,
+      "exit": 0
+    },
+    "rejoin6src": {
+      "command": "node test/rejoin-43.mjs",
+      "profile": null,
+      "seconds": 13.74,
+      "exit": 0
+    },
+    "rejoin6zip": {
+      "command": "node test/rejoin-43.mjs --package",
+      "profile": null,
+      "seconds": 14.19,
+      "exit": 0
+    },
+    "rejoin7src": {
+      "command": "node test/rejoin-43.mjs --contracts",
+      "profile": null,
+      "seconds": 10.62,
+      "exit": 0
+    },
+    "rejoin7zip": {
+      "command": "node test/rejoin-43.mjs --package --contracts",
+      "profile": null,
+      "seconds": 13.03,
+      "exit": 0
+    },
+    "relay-profilesrc": {
+      "command": "node test/relay-profile.mjs --drop-once --slow",
+      "profile": null,
+      "seconds": 13.86,
+      "exit": 0
+    },
+    "relay-profilezip": {
+      "command": "node test/relay-profile.mjs --package --drop-once --slow",
+      "profile": null,
+      "seconds": 13.72,
+      "exit": 0
+    },
+    "replay-memory": {
+      "command": "node --expose-gc test/replay-memory.mjs",
+      "profile": null,
+      "seconds": 11.45,
+      "exit": 0
+    },
+    "roll42-6": {
+      "command": "node test/rollout.mjs --package --from42",
+      "profile": null,
+      "seconds": 15.92,
+      "exit": 0
+    },
+    "roll42-7": {
+      "command": "node test/rollout.mjs --package --from42 --contracts",
+      "profile": null,
+      "seconds": 12.36,
+      "exit": 0
+    },
+    "roll6": {
+      "command": "node test/rollout.mjs --package",
+      "profile": null,
+      "seconds": 16.53,
+      "exit": 0
+    },
+    "roll7": {
+      "command": "node test/rollout.mjs --package --contracts",
+      "profile": null,
+      "seconds": 13.61,
+      "exit": 0
+    },
+    "roster6": {
+      "command": "node test/offline-roster.mjs --package",
+      "profile": null,
+      "seconds": 0.55,
+      "exit": 0
+    },
+    "roster7": {
+      "command": "node test/offline-roster.mjs --package --contracts",
+      "profile": null,
+      "seconds": 0.49,
+      "exit": 0
+    },
+    "tx-paths-full6": {
+      "command": "node test/tx-paths.mjs --full",
+      "profile": null,
+      "seconds": 4.26,
+      "exit": 0
+    },
+    "tx-paths-full7": {
+      "command": "node test/tx-paths.mjs --contracts --full",
+      "profile": null,
+      "seconds": 4.87,
+      "exit": 0
+    },
+    "tx-paths6": {
+      "command": "node test/tx-paths.mjs",
+      "profile": null,
+      "seconds": 4.35,
+      "exit": 0
+    },
+    "tx-paths7": {
+      "command": "node test/tx-paths.mjs --contracts",
+      "profile": null,
+      "seconds": 5.86,
+      "exit": 0
+    },
+    "upgrade": {
+      "command": "node test/upgrade.mjs eeda5c7eb9040aff9a0c74f9897695e9cfb4f06b",
+      "profile": null,
+      "seconds": 3.03,
+      "exit": 0
+    }
+  },
+  "observations": {
+    "approval-wavesrc": {
+      "packaged": false,
+      "count": 128,
+      "times": [
+        207,
+        178,
+        185,
+        216,
+        182,
+        170,
+        163,
+        296
+      ],
+      "relayPeakKiB": 91828,
+      "requests": 256,
+      "bySource": [
+        192,
+        64
+      ],
+      "retries": 128,
+      "transactions": 257,
+      "independent": true
+    },
+    "approval-wavezip": {
+      "packaged": true,
+      "count": 128,
+      "times": [
+        182,
+        193,
+        166,
+        192,
+        299,
+        172,
+        266,
+        272
+      ],
+      "relayPeakKiB": 94180,
+      "requests": 256,
+      "bySource": [
+        192,
+        64
+      ],
+      "retries": 128,
+      "transactions": 257,
+      "independent": true
+    },
+    "contract-history": {
+      "packaged": true,
+      "reconnect": true,
+      "bases": [
+        64,
+        88
+      ],
+      "pages": 102,
+      "probes": 101,
+      "misses": 0,
+      "requestBytes": 27073,
+      "duplicateBytes": 0,
+      "peakKiB": 108784,
+      "alternateMs": 7395,
+      "resumePeakKiB": 60380,
+      "downloaded": 868,
+      "independent": true
+    },
+    "dashboard-load": {
+      "profile": "in-process SQLite GET",
+      "reuse": true,
+      "advance": true,
+      "count": 1000000,
+      "width": 64,
+      "full": 83335,
+      "unchanged": 916665,
+      "height": 10002,
+      "queries": 1000452,
+      "scans": 113,
+      "ms": 22586,
+      "readsPerSecond": 44275,
+      "p95ms": 2.13,
+      "p99ms": 4.26,
+      "peakKiB": 290912,
+      "errors": 0
+    },
+    "fleet6capacity": {
+      "network": "QBX-devnet-v6-capacity",
+      "transport": "hybrid",
+      "nodes": 16,
+      "scope": "loopback-present",
+      "links": 120,
+      "simultaneousRestarts": 4,
+      "senders": 8,
+      "payments": 64,
+      "pending": 0,
+      "signedReports": 32,
+      "rejoinMs": 364,
+      "meshMs": 1016,
+      "peakKiB": 101256
+    },
+    "fleet6rapid": {
+      "network": "QBX-devnet-v6-rapid",
+      "transport": "hybrid",
+      "nodes": 16,
+      "scope": "loopback-present",
+      "links": 120,
+      "simultaneousRestarts": 4,
+      "senders": 8,
+      "payments": 64,
+      "pending": 0,
+      "signedReports": 32,
+      "rejoinMs": 501,
+      "meshMs": 906,
+      "peakKiB": 86556
+    },
+    "fleet6velocity": {
+      "network": "QBX-devnet-v6-velocity",
+      "transport": "hybrid",
+      "nodes": 16,
+      "scope": "loopback-present",
+      "links": 120,
+      "simultaneousRestarts": 4,
+      "senders": 8,
+      "payments": 64,
+      "pending": 0,
+      "signedReports": 32,
+      "rejoinMs": 388,
+      "meshMs": 807,
+      "peakKiB": 97624
+    },
+    "fleet7capacity": {
+      "network": "QBX-devnet-v7-capacity",
+      "transport": "hybrid",
+      "nodes": 16,
+      "scope": "loopback-present",
+      "links": 120,
+      "simultaneousRestarts": 4,
+      "senders": 8,
+      "payments": 64,
+      "pending": 0,
+      "signedReports": 32,
+      "rejoinMs": 402,
+      "meshMs": 1947,
+      "peakKiB": 92560
+    },
+    "fleet7rapid": {
+      "network": "QBX-devnet-v7-rapid",
+      "transport": "hybrid",
+      "nodes": 16,
+      "scope": "loopback-present",
+      "links": 120,
+      "simultaneousRestarts": 4,
+      "senders": 8,
+      "payments": 64,
+      "pending": 0,
+      "signedReports": 32,
+      "rejoinMs": 460,
+      "meshMs": 884,
+      "peakKiB": 88880
+    },
+    "fleet7velocity": {
+      "network": "QBX-devnet-v7-velocity",
+      "transport": "hybrid",
+      "nodes": 16,
+      "scope": "loopback-present",
+      "links": 120,
+      "simultaneousRestarts": 4,
+      "senders": 8,
+      "payments": 64,
+      "pending": 0,
+      "signedReports": 32,
+      "rejoinMs": 576,
+      "meshMs": 2137,
+      "peakKiB": 90596
+    },
+    "flow6": {
+      "chain": "QBX-devnet-v6",
+      "packaged": true,
+      "oldZip": "d449317478a3e40b05a6cb32657c6ec1c579ea6af7e4c61f3af2c908428e39eb",
+      "newZip": "6ca947185d53986d31ed7d8d367550be4355b809426a01a97ee3ac6f80e007db",
+      "peers": 3,
+      "rollback": true,
+      "unchanged": true,
+      "recovered": true,
+      "pendingBefore": 1,
+      "pendingAfter": 0,
+      "transactions": 2,
+      "identitiesPreserved": true,
+      "refreshed": true
+    },
+    "flow7": {
+      "chain": "QBX-devnet-v7-velocity",
+      "packaged": true,
+      "oldZip": "6b94c9a04add46f9291dd2c777087197b8ebfd6effff72b31704f0eb07b25e82",
+      "newZip": "8d1e600dd600139fe2dda704bf05bd5cda339dd8ae382fc5f19723a5bced623a",
+      "peers": 3,
+      "rollback": true,
+      "unchanged": true,
+      "recovered": true,
+      "pendingBefore": 1,
+      "pendingAfter": 0,
+      "transactions": 2,
+      "identitiesPreserved": true,
+      "refreshed": true
+    },
+    "inspect-load": {
+      "packaged": true,
+      "height": 1032,
+      "checkpoints": [
+        1024,
+        1032
+      ],
+      "exportPages": 20,
+      "exportMs": 493,
+      "transfers": 256,
+      "samples": [
+        1024,
+        1025,
+        1027,
+        1027,
+        1028,
+        1029,
+        1031,
+        1031
+      ],
+      "reads": 32,
+      "localP95ms": 10.93,
+      "maxSampleMs": 276,
+      "initialBytes": [
+        6065872,
+        6065872,
+        6065872
+      ],
+      "finalBytes": [
+        12012128,
+        12073736,
+        12016272
+      ],
+      "peakKiB": [
+        119876,
+        89632,
+        87924
+      ],
+      "errors": 0
+    },
+    "loopback-load": {
+      "profile": "Web 0.5 HTTP loopback + in-memory SQLite",
+      "count": 4096,
+      "width": 8,
+      "before": {
+        "height": 10001,
+        "full": 176,
+        "unchanged": 1872,
+        "refreshed": 0
+      },
+      "after": {
+        "height": 10002,
+        "full": 176,
+        "unchanged": 1872,
+        "refreshed": 8
+      },
+      "queries": 4108,
+      "scans": 3,
+      "bytes": 9296752,
+      "ms": 929,
+      "readsPerSecond": 4408,
+      "p50ms": 1.3,
+      "p95ms": 4.15,
+      "p99ms": 7.27,
+      "cpuMs": 1111,
+      "peakKiB": 129032,
+      "errors": 0
+    },
+    "observer-network6capacity": {
+      "network": "QBX-devnet-v6-capacity",
+      "packaged": true,
+      "requireHybrid": true,
+      "peers": 5,
+      "states": [
+        "majority",
+        "conflict",
+        "unanimous",
+        "majority"
+      ],
+      "coalescedReads": 15,
+      "depth": 2
+    },
+    "observer-network6rapid": {
+      "network": "QBX-devnet-v6-rapid",
+      "packaged": true,
+      "requireHybrid": true,
+      "peers": 5,
+      "states": [
+        "majority",
+        "conflict",
+        "unanimous",
+        "majority"
+      ],
+      "coalescedReads": 15,
+      "depth": 2
+    },
+    "observer-network6standard": {
+      "network": "QBX-devnet-v6",
+      "packaged": true,
+      "requireHybrid": true,
+      "peers": 5,
+      "states": [
+        "majority",
+        "conflict",
+        "unanimous",
+        "majority"
+      ],
+      "coalescedReads": 15,
+      "depth": 2
+    },
+    "observer-network6velocity": {
+      "network": "QBX-devnet-v6-velocity",
+      "packaged": true,
+      "requireHybrid": true,
+      "peers": 5,
+      "states": [
+        "majority",
+        "conflict",
+        "unanimous",
+        "majority"
+      ],
+      "coalescedReads": 15,
+      "depth": 2
+    },
+    "observer-network7capacity": {
+      "network": "QBX-devnet-v7-capacity",
+      "packaged": true,
+      "requireHybrid": true,
+      "peers": 5,
+      "states": [
+        "majority",
+        "conflict",
+        "unanimous",
+        "majority"
+      ],
+      "coalescedReads": 15,
+      "depth": 2
+    },
+    "observer-network7rapid": {
+      "network": "QBX-devnet-v7-rapid",
+      "packaged": true,
+      "requireHybrid": true,
+      "peers": 5,
+      "states": [
+        "majority",
+        "conflict",
+        "unanimous",
+        "majority"
+      ],
+      "coalescedReads": 15,
+      "depth": 2
+    },
+    "observer-network7standard": {
+      "network": "QBX-devnet-v7",
+      "packaged": true,
+      "requireHybrid": true,
+      "peers": 5,
+      "states": [
+        "majority",
+        "conflict",
+        "unanimous",
+        "majority"
+      ],
+      "coalescedReads": 15,
+      "depth": 2
+    },
+    "observer-network7velocity": {
+      "network": "QBX-devnet-v7-velocity",
+      "packaged": true,
+      "requireHybrid": true,
+      "peers": 5,
+      "states": [
+        "majority",
+        "conflict",
+        "unanimous",
+        "majority"
+      ],
+      "coalescedReads": 15,
+      "depth": 2
+    },
+    "overflowsrc": {
+      "packaged": false,
+      "recoveryMs": 471,
+      "peakKiB": [
+        76684,
+        65708,
+        79312
+      ],
+      "independent": true,
+      "transactions": 256
+    },
+    "overflowzip": {
+      "packaged": true,
+      "recoveryMs": 428,
+      "peakKiB": [
+        76752,
+        66160,
+        66924
+      ],
+      "independent": true,
+      "transactions": 256
+    },
+    "partition6capacity": {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v6-capacity",
+      "blockCount": 4,
+      "perBlock": 64,
+      "nodes": 5,
+      "transactions": 256,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 1065,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 80384000,
+          "peakKiB": 84060,
+          "ledgerBytes": 10265096
+        },
+        {
+          "rss": 82251776,
+          "peakKiB": 84792,
+          "ledgerBytes": 10153832
+        },
+        {
+          "rss": 80171008,
+          "peakKiB": 81908,
+          "ledgerBytes": 10231944
+        },
+        {
+          "rss": 91664384,
+          "peakKiB": 95864,
+          "ledgerBytes": 10524608
+        },
+        {
+          "rss": 85065728,
+          "peakKiB": 85784,
+          "ledgerBytes": 10512248
+        }
+      ]
+    },
+    "partition6rapid": {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v6-rapid",
+      "blockCount": 4,
+      "perBlock": 64,
+      "nodes": 5,
+      "transactions": 256,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 1970,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 86986752,
+          "peakKiB": 86580,
+          "ledgerBytes": 10289816
+        },
+        {
+          "rss": 81903616,
+          "peakKiB": 85352,
+          "ledgerBytes": 10322776
+        },
+        {
+          "rss": 80994304,
+          "peakKiB": 82668,
+          "ledgerBytes": 10355544
+        },
+        {
+          "rss": 87990272,
+          "peakKiB": 90056,
+          "ledgerBytes": 10310392
+        },
+        {
+          "rss": 83202048,
+          "peakKiB": 84656,
+          "ledgerBytes": 10310392
+        }
+      ]
+    },
+    "partition6standard": {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v6",
+      "blockCount": 8,
+      "perBlock": 32,
+      "nodes": 5,
+      "transactions": 256,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 1813,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 81866752,
+          "peakKiB": 83460,
+          "ledgerBytes": 9843568
+        },
+        {
+          "rss": 79687680,
+          "peakKiB": 81212,
+          "ledgerBytes": 9810608
+        },
+        {
+          "rss": 73592832,
+          "peakKiB": 75512,
+          "ledgerBytes": 9843376
+        },
+        {
+          "rss": 80855040,
+          "peakKiB": 82468,
+          "ledgerBytes": 10115464
+        },
+        {
+          "rss": 80461824,
+          "peakKiB": 82220,
+          "ledgerBytes": 10082504
+        }
+      ]
+    },
+    "partition6velocity": {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v6-velocity",
+      "blockCount": 4,
+      "perBlock": 64,
+      "nodes": 5,
+      "transactions": 256,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 1907,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 86327296,
+          "peakKiB": 85484,
+          "ledgerBytes": 10281576
+        },
+        {
+          "rss": 81788928,
+          "peakKiB": 84124,
+          "ledgerBytes": 10236256
+        },
+        {
+          "rss": 79667200,
+          "peakKiB": 81420,
+          "ledgerBytes": 10269024
+        },
+        {
+          "rss": 80138240,
+          "peakKiB": 83012,
+          "ledgerBytes": 10475192
+        },
+        {
+          "rss": 82231296,
+          "peakKiB": 82944,
+          "ledgerBytes": 10499912
+        }
+      ]
+    },
+    "partition7capacity": {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v7-capacity",
+      "blockCount": 4,
+      "perBlock": 64,
+      "nodes": 5,
+      "calls": 256,
+      "counter": 640,
+      "fees": 231078,
+      "independent": true,
+      "transactions": 257,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 1693,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 82345984,
+          "peakKiB": 82896,
+          "ledgerBytes": 9461504
+        },
+        {
+          "rss": 83042304,
+          "peakKiB": 84116,
+          "ledgerBytes": 9531520
+        },
+        {
+          "rss": 79273984,
+          "peakKiB": 80968,
+          "ledgerBytes": 9564288
+        },
+        {
+          "rss": 87134208,
+          "peakKiB": 88984,
+          "ledgerBytes": 9482056
+        },
+        {
+          "rss": 87650304,
+          "peakKiB": 89172,
+          "ledgerBytes": 9449096
+        }
+      ]
+    },
+    "partition7rapid": {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v7-rapid",
+      "blockCount": 4,
+      "perBlock": 64,
+      "nodes": 5,
+      "calls": 256,
+      "counter": 640,
+      "fees": 231078,
+      "independent": true,
+      "transactions": 257,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 1846,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 76513280,
+          "peakKiB": 78956,
+          "ledgerBytes": 10409080
+        },
+        {
+          "rss": 82362368,
+          "peakKiB": 86516,
+          "ledgerBytes": 10409080
+        },
+        {
+          "rss": 80412672,
+          "peakKiB": 81948,
+          "ledgerBytes": 10474808
+        },
+        {
+          "rss": 97509376,
+          "peakKiB": 100604,
+          "ledgerBytes": 9642784
+        },
+        {
+          "rss": 76447744,
+          "peakKiB": 83396,
+          "ledgerBytes": 9593344
+        }
+      ]
+    },
+    "partition7standard": {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v7",
+      "blockCount": 8,
+      "perBlock": 32,
+      "nodes": 5,
+      "calls": 256,
+      "counter": 640,
+      "fees": 231078,
+      "independent": true,
+      "transactions": 257,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 1817,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 76185600,
+          "peakKiB": 76716,
+          "ledgerBytes": 9394248
+        },
+        {
+          "rss": 81055744,
+          "peakKiB": 81728,
+          "ledgerBytes": 9480768
+        },
+        {
+          "rss": 77586432,
+          "peakKiB": 77604,
+          "ledgerBytes": 9513536
+        },
+        {
+          "rss": 85405696,
+          "peakKiB": 84284,
+          "ledgerBytes": 9122352
+        },
+        {
+          "rss": 78028800,
+          "peakKiB": 79912,
+          "ledgerBytes": 9089392
+        }
+      ]
+    },
+    "partition7velocity": {
+      "packaged": true,
+      "transport": "hybrid",
+      "network": "QBX-devnet-v7-velocity",
+      "blockCount": 4,
+      "perBlock": 64,
+      "nodes": 5,
+      "calls": 256,
+      "counter": 640,
+      "fees": 231078,
+      "independent": true,
+      "transactions": 257,
+      "oldSpaceMiB": 64,
+      "delayMs": 1600,
+      "recoveryMs": 1459,
+      "errors": 0,
+      "resources": [
+        {
+          "rss": 80662528,
+          "peakKiB": 79252,
+          "ledgerBytes": 10404960
+        },
+        {
+          "rss": 86642688,
+          "peakKiB": 84612,
+          "ledgerBytes": 9420280
+        },
+        {
+          "rss": 80490496,
+          "peakKiB": 81272,
+          "ledgerBytes": 9453048
+        },
+        {
+          "rss": 82731008,
+          "peakKiB": 87344,
+          "ledgerBytes": 9696272
+        },
+        {
+          "rss": 82984960,
+          "peakKiB": 87056,
+          "ledgerBytes": 9667432
+        }
+      ]
+    },
+    "rejoin6src": {
+      "network": "QBX-devnet-v6",
+      "transport": "hybrid",
+      "peers": 5,
+      "senders": 4,
+      "transactions": 24,
+      "cycles": [
+        {
+          "height": 7,
+          "restartedMs": 962,
+          "rejoinMs": 1244,
+          "pauseMs": 250,
+          "resumeMs": 186
+        },
+        {
+          "height": 10,
+          "restartedMs": 984,
+          "rejoinMs": 1161,
+          "pauseMs": 500,
+          "resumeMs": 33
+        },
+        {
+          "height": 13,
+          "restartedMs": 811,
+          "rejoinMs": 375,
+          "pauseMs": 750,
+          "resumeMs": 138
+        }
+      ],
+      "height": 13,
+      "tip": "00044568097470d25a643932ccc58140266c034e2a7dc480aa21b1e5ed0d6dd01fef01848de35464bf159e53615703ac46b8c98de66567205a786c9d8b5157dd",
+      "peaks": [
+        {
+          "peakKiB": 50996,
+          "ledgerBytes": 2039216
+        },
+        {
+          "peakKiB": 53296,
+          "ledgerBytes": 2039216
+        },
+        {
+          "peakKiB": 51532,
+          "ledgerBytes": 1726096
+        },
+        {
+          "peakKiB": 53680,
+          "ledgerBytes": 1952696
+        },
+        {
+          "peakKiB": 51456,
+          "ledgerBytes": 1952696
+        }
+      ],
+      "pythonReplay": true,
+      "elapsedMs": 13645
+    },
+    "rejoin6zip": {
+      "network": "QBX-devnet-v6",
+      "sha256": "6ca947185d53986d31ed7d8d367550be4355b809426a01a97ee3ac6f80e007db",
+      "transport": "hybrid",
+      "peers": 5,
+      "senders": 4,
+      "transactions": 24,
+      "cycles": [
+        {
+          "height": 7,
+          "restartedMs": 947,
+          "rejoinMs": 1256,
+          "pauseMs": 250,
+          "resumeMs": 204
+        },
+        {
+          "height": 10,
+          "restartedMs": 1075,
+          "rejoinMs": 1149,
+          "pauseMs": 500,
+          "resumeMs": 163
+        },
+        {
+          "height": 13,
+          "restartedMs": 799,
+          "rejoinMs": 376,
+          "pauseMs": 750,
+          "resumeMs": 37
+        }
+      ],
+      "height": 13,
+      "tip": "000847296206e2f005d2f7171cc719a2b04743aa1657496490651dec7bb0bc16143f5644aae35d04f1e573fd9198b4e4e7413a28463a63da94faa1f2bb56a330",
+      "peaks": [
+        {
+          "peakKiB": 50880,
+          "ledgerBytes": 2039216
+        },
+        {
+          "peakKiB": 53428,
+          "ledgerBytes": 2039216
+        },
+        {
+          "peakKiB": 51636,
+          "ledgerBytes": 1726096
+        },
+        {
+          "peakKiB": 53812,
+          "ledgerBytes": 1973296
+        },
+        {
+          "peakKiB": 51712,
+          "ledgerBytes": 1973296
+        }
+      ],
+      "pythonReplay": true,
+      "elapsedMs": 14087
+    },
+    "rejoin7src": {
+      "network": "QBX-devnet-v7",
+      "transport": "hybrid",
+      "peers": 5,
+      "senders": 4,
+      "transactions": 24,
+      "cycles": [
+        {
+          "height": 7,
+          "restartedMs": 818,
+          "rejoinMs": 550,
+          "pauseMs": 250,
+          "resumeMs": 48
+        },
+        {
+          "height": 10,
+          "restartedMs": 819,
+          "rejoinMs": 305,
+          "pauseMs": 500,
+          "resumeMs": 154
+        },
+        {
+          "height": 13,
+          "restartedMs": 859,
+          "rejoinMs": 309,
+          "pauseMs": 750,
+          "resumeMs": 151
+        }
+      ],
+      "height": 13,
+      "tip": "000d3ea84f4a16d30362850d4622811bd5c63d278b51960249c0202d1e9c8d99fa37e7edca5ab54e2588673e7a57c8e3aaa45d2b8b611227e68926f3b4c1bdfb",
+      "peaks": [
+        {
+          "peakKiB": 51136,
+          "ledgerBytes": 2059816
+        },
+        {
+          "peakKiB": 52788,
+          "ledgerBytes": 2059816
+        },
+        {
+          "peakKiB": 52280,
+          "ledgerBytes": 1746696
+        },
+        {
+          "peakKiB": 53808,
+          "ledgerBytes": 1973296
+        },
+        {
+          "peakKiB": 51376,
+          "ledgerBytes": 1973296
+        }
+      ],
+      "pythonReplay": true,
+      "elapsedMs": 10542
+    },
+    "rejoin7zip": {
+      "network": "QBX-devnet-v7",
+      "sha256": "8d1e600dd600139fe2dda704bf05bd5cda339dd8ae382fc5f19723a5bced623a",
+      "transport": "hybrid",
+      "peers": 5,
+      "senders": 4,
+      "transactions": 24,
+      "cycles": [
+        {
+          "height": 7,
+          "restartedMs": 1057,
+          "rejoinMs": 1138,
+          "pauseMs": 250,
+          "resumeMs": 151
+        },
+        {
+          "height": 10,
+          "restartedMs": 1136,
+          "rejoinMs": 890,
+          "pauseMs": 500,
+          "resumeMs": 44
+        },
+        {
+          "height": 13,
+          "restartedMs": 1096,
+          "rejoinMs": 806,
+          "pauseMs": 750,
+          "resumeMs": 133
+        }
+      ],
+      "height": 13,
+      "tip": "00026a39c5459c243b5ec788ca8c9b613059f7739389ffb1fd220375af06e76670c3525b11e738e30ba2f4d3a8d6cfda08c8f5efaf96cedb2c127079c1a8055f",
+      "peaks": [
+        {
+          "peakKiB": 50868,
+          "ledgerBytes": 2043336
+        },
+        {
+          "peakKiB": 53504,
+          "ledgerBytes": 2043336
+        },
+        {
+          "peakKiB": 51764,
+          "ledgerBytes": 1730216
+        },
+        {
+          "peakKiB": 53560,
+          "ledgerBytes": 1973296
+        },
+        {
+          "peakKiB": 51764,
+          "ledgerBytes": 1973296
+        }
+      ],
+      "pythonReplay": true,
+      "elapsedMs": 12942
+    },
+    "roll42-6": {
+      "chain": "QBX-devnet-v6",
+      "packaged": true,
+      "oldZip": "15441b1af0e25eaf11b85f788675d6e5bfe8a66fdbb7cdf7cbe33f4aed738852",
+      "newZip": "6ca947185d53986d31ed7d8d367550be4355b809426a01a97ee3ac6f80e007db",
+      "liveRefused": true,
+      "badPinRefused": true,
+      "nodes": 3,
+      "rolledBack": [
+        "node2",
+        "node1"
+      ],
+      "updated": [
+        "node1",
+        "node2",
+        "node3"
+      ],
+      "restartedAfterCrash": [
+        "node3"
+      ],
+      "unchanged": true,
+      "identitiesPreserved": true,
+      "pendingBefore": 1,
+      "pendingAfter": 0,
+      "transactions": 2
+    },
+    "roll42-7": {
+      "chain": "QBX-devnet-v7-velocity",
+      "packaged": true,
+      "oldZip": "74ca2fd64b87debaf8f6f90d83651e6be5b16043a993e39465dd40cd0aea2036",
+      "newZip": "8d1e600dd600139fe2dda704bf05bd5cda339dd8ae382fc5f19723a5bced623a",
+      "liveRefused": true,
+      "badPinRefused": true,
+      "nodes": 3,
+      "rolledBack": [
+        "node2",
+        "node1"
+      ],
+      "updated": [
+        "node1",
+        "node2",
+        "node3"
+      ],
+      "restartedAfterCrash": [
+        "node3"
+      ],
+      "unchanged": true,
+      "identitiesPreserved": true,
+      "pendingBefore": 1,
+      "pendingAfter": 0,
+      "transactions": 2
+    },
+    "roster6": {
+      "version": 6,
+      "packaged": true,
+      "count": 16,
+      "distinctPins": 16,
+      "isolated": true,
+      "listeners": 0
+    },
+    "roster7": {
+      "version": 7,
+      "packaged": true,
+      "count": 16,
+      "distinctPins": 16,
+      "isolated": true,
+      "listeners": 0
+    }
+  },
+  "cadence": [
+    {
+      "passed": true,
+      "chain": "QBX-devnet-v6-rapid",
+      "sha256": "6ca947185d53986d31ed7d8d367550be4355b809426a01a97ee3ac6f80e007db",
+      "links": "hybrid",
+      "peers": 3,
+      "senders": 4,
+      "startTimestamp": 1797375440,
+      "endTimestamp": 1797375530,
+      "measuredSeconds": 90,
+      "transfers": 192,
+      "recipientAtoms": 19200,
+      "feesAtoms": 0,
+      "samples": [
+        {
+          "height": 5,
+          "time": 1797375470,
+          "producer": 1,
+          "convergenceMs": 264,
+          "transfers": 64,
+          "blockBytes": 933714
+        },
+        {
+          "height": 6,
+          "time": 1797375500,
+          "producer": 2,
+          "convergenceMs": 340,
+          "transfers": 64,
+          "blockBytes": 933753
+        },
+        {
+          "height": 7,
+          "time": 1797375530,
+          "producer": 3,
+          "convergenceMs": 303,
+          "transfers": 64,
+          "blockBytes": 933754
+        }
+      ],
+      "totalMs": 94341
+    },
+    {
+      "passed": true,
+      "chain": "QBX-devnet-v6-velocity",
+      "sha256": "6ca947185d53986d31ed7d8d367550be4355b809426a01a97ee3ac6f80e007db",
+      "links": "hybrid",
+      "peers": 3,
+      "senders": 4,
+      "startTimestamp": 1797375534,
+      "endTimestamp": 1797375624,
+      "measuredSeconds": 90,
+      "transfers": 576,
+      "recipientAtoms": 57600,
+      "feesAtoms": 0,
+      "samples": [
+        {
+          "height": 5,
+          "time": 1797375544,
+          "producer": 1,
+          "convergenceMs": 307,
+          "transfers": 64,
+          "blockBytes": 933909
+        },
+        {
+          "height": 6,
+          "time": 1797375554,
+          "producer": 2,
+          "convergenceMs": 200,
+          "transfers": 64,
+          "blockBytes": 933949
+        },
+        {
+          "height": 7,
+          "time": 1797375564,
+          "producer": 3,
+          "convergenceMs": 283,
+          "transfers": 64,
+          "blockBytes": 933948
+        },
+        {
+          "height": 8,
+          "time": 1797375574,
+          "producer": 1,
+          "convergenceMs": 449,
+          "transfers": 64,
+          "blockBytes": 933949
+        },
+        {
+          "height": 9,
+          "time": 1797375584,
+          "producer": 2,
+          "convergenceMs": 231,
+          "transfers": 64,
+          "blockBytes": 933949
+        },
+        {
+          "height": 10,
+          "time": 1797375594,
+          "producer": 3,
+          "convergenceMs": 368,
+          "transfers": 64,
+          "blockBytes": 933950
+        },
+        {
+          "height": 11,
+          "time": 1797375604,
+          "producer": 1,
+          "convergenceMs": 315,
+          "transfers": 64,
+          "blockBytes": 933997
+        },
+        {
+          "height": 12,
+          "time": 1797375614,
+          "producer": 2,
+          "convergenceMs": 153,
+          "transfers": 64,
+          "blockBytes": 934014
+        },
+        {
+          "height": 13,
+          "time": 1797375624,
+          "producer": 3,
+          "convergenceMs": 375,
+          "transfers": 64,
+          "blockBytes": 934013
+        }
+      ],
+      "totalMs": 94966
+    },
+    {
+      "passed": true,
+      "chain": "QBX-devnet-v7-velocity",
+      "sha256": "8d1e600dd600139fe2dda704bf05bd5cda339dd8ae382fc5f19723a5bced623a",
+      "links": "hybrid",
+      "peers": 3,
+      "senders": 4,
+      "startTimestamp": 1797375534,
+      "endTimestamp": 1797375624,
+      "measuredSeconds": 90,
+      "transfers": 576,
+      "recipientAtoms": 57600,
+      "feesAtoms": 147456,
+      "samples": [
+        {
+          "height": 5,
+          "time": 1797375544,
+          "producer": 1,
+          "convergenceMs": 281,
+          "transfers": 64,
+          "blockBytes": 934741
+        },
+        {
+          "height": 6,
+          "time": 1797375554,
+          "producer": 2,
+          "convergenceMs": 305,
+          "transfers": 64,
+          "blockBytes": 934781
+        },
+        {
+          "height": 7,
+          "time": 1797375564,
+          "producer": 3,
+          "convergenceMs": 270,
+          "transfers": 64,
+          "blockBytes": 934781
+        },
+        {
+          "height": 8,
+          "time": 1797375574,
+          "producer": 1,
+          "convergenceMs": 465,
+          "transfers": 64,
+          "blockBytes": 934781
+        },
+        {
+          "height": 9,
+          "time": 1797375584,
+          "producer": 2,
+          "convergenceMs": 189,
+          "transfers": 64,
+          "blockBytes": 934780
+        },
+        {
+          "height": 10,
+          "time": 1797375594,
+          "producer": 3,
+          "convergenceMs": 365,
+          "transfers": 64,
+          "blockBytes": 934781
+        },
+        {
+          "height": 11,
+          "time": 1797375604,
+          "producer": 1,
+          "convergenceMs": 295,
+          "transfers": 64,
+          "blockBytes": 934829
+        },
+        {
+          "height": 12,
+          "time": 1797375614,
+          "producer": 2,
+          "convergenceMs": 177,
+          "transfers": 64,
+          "blockBytes": 934846
+        },
+        {
+          "height": 13,
+          "time": 1797375624,
+          "producer": 3,
+          "convergenceMs": 460,
+          "transfers": 64,
+          "blockBytes": 934846
+        }
+      ],
+      "totalMs": 94762
+    },
+    {
+      "passed": true,
+      "chain": "QBX-devnet-v7-rapid",
+      "sha256": "8d1e600dd600139fe2dda704bf05bd5cda339dd8ae382fc5f19723a5bced623a",
+      "links": "hybrid",
+      "peers": 3,
+      "senders": 4,
+      "startTimestamp": 1797375615,
+      "endTimestamp": 1797375705,
+      "measuredSeconds": 90,
+      "transfers": 192,
+      "recipientAtoms": 19200,
+      "feesAtoms": 49152,
+      "samples": [
+        {
+          "height": 5,
+          "time": 1797375645,
+          "producer": 1,
+          "convergenceMs": 289,
+          "transfers": 64,
+          "blockBytes": 934546
+        },
+        {
+          "height": 6,
+          "time": 1797375675,
+          "producer": 2,
+          "convergenceMs": 183,
+          "transfers": 64,
+          "blockBytes": 934586
+        },
+        {
+          "height": 7,
+          "time": 1797375705,
+          "producer": 3,
+          "convergenceMs": 292,
+          "transfers": 64,
+          "blockBytes": 934586
+        }
+      ],
+      "totalMs": 94666
+    }
+  ],
+  "cycles": [
+    {
+      "format": 2,
+      "mode": "cycles",
+      "network": "QBX-devnet-v6",
+      "stage": "cycles-passed",
+      "requestedMs": 0,
+      "round": 72,
+      "probes": 72,
+      "elapsedMs": 80788,
+      "peakKiB": 67808,
+      "maxProbeGapMs": 1920,
+      "restarts": 72,
+      "passedHours": [],
+      "sha256": "6ca947185d53986d31ed7d8d367550be4355b809426a01a97ee3ac6f80e007db",
+      "started": "2026-12-15T22:57:27.653Z",
+      "updated": "2026-12-15T22:58:48.446Z",
+      "rejoinMs": 226,
+      "height": 75,
+      "confirmed": 216,
+      "event": "complete",
+      "replayed": [
+        "cycles-24",
+        "cycles-72"
+      ],
+      "verifiedHours": []
+    },
+    {
+      "format": 2,
+      "mode": "cycles",
+      "network": "QBX-devnet-v7",
+      "stage": "cycles-passed",
+      "requestedMs": 0,
+      "round": 72,
+      "probes": 72,
+      "elapsedMs": 80719,
+      "peakKiB": 67760,
+      "maxProbeGapMs": 2101,
+      "restarts": 72,
+      "passedHours": [],
+      "sha256": "8d1e600dd600139fe2dda704bf05bd5cda339dd8ae382fc5f19723a5bced623a",
+      "started": "2026-12-15T22:57:27.569Z",
+      "updated": "2026-12-15T22:58:48.292Z",
+      "rejoinMs": 241,
+      "height": 75,
+      "confirmed": 216,
+      "event": "complete",
+      "replayed": [
+        "cycles-24",
+        "cycles-72"
+      ],
+      "verifiedHours": []
+    }
+  ],
+  "previousTimedSnapshots": [
+    {
+      "network": "QBX-devnet-v6",
+      "mode": "24h",
+      "updated": "2026-12-15T23:08:16.981Z",
+      "elapsedMs": 1383082,
+      "round": 0,
+      "probes": 46,
+      "sha256": "15441b1af0e25eaf11b85f788675d6e5bfe8a66fdbb7cdf7cbe33f4aed738852",
+      "verifiedHours": [],
+      "replayed": [],
+      "release": 42,
+      "currentKit": false,
+      "state": "recent-heartbeat",
+      "ageMs": 1955
+    },
+    {
+      "network": "QBX-devnet-v7",
+      "mode": "72h",
+      "updated": "2026-12-15T23:08:17.616Z",
+      "elapsedMs": 1383265,
+      "round": 0,
+      "probes": 46,
+      "sha256": "74ca2fd64b87debaf8f6f90d83651e6be5b16043a993e39465dd40cd0aea2036",
+      "verifiedHours": [],
+      "replayed": [],
+      "release": 42,
+      "currentKit": false,
+      "state": "recent-heartbeat",
+      "ageMs": 2812
+    }
+  ],
+  "endurance": [
+    {
+      "chain": "QBX-devnet-v6",
+      "packaged": false,
+      "peers": 5,
+      "senders": 4,
+      "height": 404,
+      "transfers": 1600,
+      "restarts": 56,
+      "pairedRestarts": 8,
+      "paid": 802000,
+      "fees": 0,
+      "independent": true,
+      "extended": true,
+      "sha256": null,
+      "pacingMs": 5000,
+      "minutes": 0,
+      "windowMs": 289207,
+      "idleProbes": 0,
+      "elapsedMs": 300206,
+      "samples": [
+        {
+          "height": 14,
+          "offline": 1,
+          "rejoinMs": 553,
+          "elapsedMs": 9021,
+          "observerRssBytes": 56020992,
+          "peakKiB": 54836,
+          "maxLedgerBytes": 2912656
+        },
+        {
+          "height": 24,
+          "offline": 2,
+          "rejoinMs": 390,
+          "elapsedMs": 12796,
+          "observerRssBytes": 61657088,
+          "peakKiB": 60724,
+          "maxLedgerBytes": 5337192
+        },
+        {
+          "height": 34,
+          "offline": 3,
+          "rejoinMs": 264,
+          "elapsedMs": 16586,
+          "observerRssBytes": 61919232,
+          "peakKiB": 60980,
+          "maxLedgerBytes": 5644032
+        },
+        {
+          "height": 44,
+          "offline": 4,
+          "rejoinMs": 353,
+          "elapsedMs": 20309,
+          "observerRssBytes": 63991808,
+          "peakKiB": 62772,
+          "maxLedgerBytes": 6660200
+        },
+        {
+          "height": 54,
+          "offline": 1,
+          "rejoinMs": 2875,
+          "elapsedMs": 27904,
+          "observerRssBytes": 64253952,
+          "peakKiB": 66180,
+          "maxLedgerBytes": 7188584
+        },
+        {
+          "height": 64,
+          "offline": 2,
+          "rejoinMs": 336,
+          "elapsedMs": 41411,
+          "observerRssBytes": 65302528,
+          "peakKiB": 79972,
+          "maxLedgerBytes": 8069224
+        },
+        {
+          "height": 74,
+          "offline": 3,
+          "rejoinMs": 370,
+          "elapsedMs": 48525,
+          "observerRssBytes": 65921024,
+          "peakKiB": 79972,
+          "maxLedgerBytes": 8532072
+        },
+        {
+          "height": 84,
+          "offline": 4,
+          "rejoinMs": 363,
+          "elapsedMs": 55497,
+          "observerRssBytes": 66768896,
+          "peakKiB": 93152,
+          "maxLedgerBytes": 8999016
+        },
+        {
+          "height": 94,
+          "offline": 1,
+          "rejoinMs": 1840,
+          "elapsedMs": 62868,
+          "observerRssBytes": 66875392,
+          "peakKiB": 93152,
+          "maxLedgerBytes": 9879656
+        },
+        {
+          "height": 104,
+          "offline": 2,
+          "rejoinMs": 469,
+          "elapsedMs": 70068,
+          "observerRssBytes": 67633152,
+          "peakKiB": 97968,
+          "maxLedgerBytes": 10596456
+        },
+        {
+          "height": 114,
+          "offline": 3,
+          "rejoinMs": 995,
+          "elapsedMs": 77485,
+          "observerRssBytes": 70057984,
+          "peakKiB": 97704,
+          "maxLedgerBytes": 10911488
+        },
+        {
+          "height": 124,
+          "offline": 4,
+          "rejoinMs": 555,
+          "elapsedMs": 84420,
+          "observerRssBytes": 70451200,
+          "peakKiB": 97704,
+          "maxLedgerBytes": 11866216
+        },
+        {
+          "height": 134,
+          "offline": 1,
+          "rejoinMs": 1992,
+          "elapsedMs": 91597,
+          "observerRssBytes": 64286720,
+          "peakKiB": 104076,
+          "maxLedgerBytes": 11866216
+        },
+        {
+          "height": 144,
+          "offline": 2,
+          "rejoinMs": 437,
+          "elapsedMs": 98799,
+          "observerRssBytes": 65204224,
+          "peakKiB": 110456,
+          "maxLedgerBytes": 13053696
+        },
+        {
+          "height": 154,
+          "offline": 3,
+          "rejoinMs": 524,
+          "elapsedMs": 105935,
+          "observerRssBytes": 65335296,
+          "peakKiB": 110456,
+          "maxLedgerBytes": 13680744
+        },
+        {
+          "height": 164,
+          "offline": 4,
+          "rejoinMs": 529,
+          "elapsedMs": 113280,
+          "observerRssBytes": 67170304,
+          "peakKiB": 110456,
+          "maxLedgerBytes": 14348464
+        },
+        {
+          "height": 174,
+          "offline": 1,
+          "rejoinMs": 2894,
+          "elapsedMs": 120450,
+          "observerRssBytes": 67694592,
+          "peakKiB": 110456,
+          "maxLedgerBytes": 14962936
+        },
+        {
+          "height": 184,
+          "offline": 2,
+          "rejoinMs": 549,
+          "elapsedMs": 127633,
+          "observerRssBytes": 68218880,
+          "peakKiB": 112484,
+          "maxLedgerBytes": 15229104
+        },
+        {
+          "height": 194,
+          "offline": 3,
+          "rejoinMs": 776,
+          "elapsedMs": 134877,
+          "observerRssBytes": 68612096,
+          "peakKiB": 112488,
+          "maxLedgerBytes": 16097456
+        },
+        {
+          "height": 204,
+          "offline": 4,
+          "rejoinMs": 622,
+          "elapsedMs": 141728,
+          "observerRssBytes": 69136384,
+          "peakKiB": 112752,
+          "maxLedgerBytes": 16097456
+        },
+        {
+          "height": 214,
+          "offline": 1,
+          "rejoinMs": 1216,
+          "elapsedMs": 148850,
+          "observerRssBytes": 69136384,
+          "peakKiB": 112752,
+          "maxLedgerBytes": 17088760
+        },
+        {
+          "height": 224,
+          "offline": 2,
+          "rejoinMs": 612,
+          "elapsedMs": 155979,
+          "observerRssBytes": 69136384,
+          "peakKiB": 112752,
+          "maxLedgerBytes": 17961208
+        },
+        {
+          "height": 234,
+          "offline": 3,
+          "rejoinMs": 633,
+          "elapsedMs": 163158,
+          "observerRssBytes": 69226496,
+          "peakKiB": 112752,
+          "maxLedgerBytes": 18338016
+        },
+        {
+          "height": 244,
+          "offline": 4,
+          "rejoinMs": 747,
+          "elapsedMs": 170380,
+          "observerRssBytes": 69226496,
+          "peakKiB": 112752,
+          "maxLedgerBytes": 19214584
+        },
+        {
+          "height": 254,
+          "offline": 1,
+          "rejoinMs": 2463,
+          "elapsedMs": 177549,
+          "observerRssBytes": 71061504,
+          "peakKiB": 112752,
+          "maxLedgerBytes": 19665072
+        },
+        {
+          "height": 264,
+          "offline": 2,
+          "rejoinMs": 761,
+          "elapsedMs": 184782,
+          "observerRssBytes": 71192576,
+          "peakKiB": 112752,
+          "maxLedgerBytes": 20537520
+        },
+        {
+          "height": 274,
+          "offline": 3,
+          "rejoinMs": 896,
+          "elapsedMs": 191958,
+          "observerRssBytes": 71323648,
+          "peakKiB": 112752,
+          "maxLedgerBytes": 21336288
+        },
+        {
+          "height": 284,
+          "offline": 4,
+          "rejoinMs": 744,
+          "elapsedMs": 198965,
+          "observerRssBytes": 71323648,
+          "peakKiB": 112752,
+          "maxLedgerBytes": 21418160
+        },
+        {
+          "height": 294,
+          "offline": 1,
+          "rejoinMs": 2695,
+          "elapsedMs": 206263,
+          "observerRssBytes": 71454720,
+          "peakKiB": 112752,
+          "maxLedgerBytes": 22314752
+        },
+        {
+          "height": 304,
+          "offline": 2,
+          "rejoinMs": 748,
+          "elapsedMs": 213363,
+          "observerRssBytes": 71454720,
+          "peakKiB": 114560,
+          "maxLedgerBytes": 23089400
+        },
+        {
+          "height": 314,
+          "offline": 3,
+          "rejoinMs": 905,
+          "elapsedMs": 220258,
+          "observerRssBytes": 71454720,
+          "peakKiB": 114976,
+          "maxLedgerBytes": 23453920
+        },
+        {
+          "height": 324,
+          "offline": 4,
+          "rejoinMs": 1097,
+          "elapsedMs": 227358,
+          "observerRssBytes": 71454720,
+          "peakKiB": 114980,
+          "maxLedgerBytes": 24334584
+        },
+        {
+          "height": 334,
+          "offline": 1,
+          "rejoinMs": 3540,
+          "elapsedMs": 234662,
+          "observerRssBytes": 71454720,
+          "peakKiB": 115084,
+          "maxLedgerBytes": 24916144
+        },
+        {
+          "height": 344,
+          "offline": 2,
+          "rejoinMs": 1071,
+          "elapsedMs": 241707,
+          "observerRssBytes": 71716864,
+          "peakKiB": 115084,
+          "maxLedgerBytes": 25440000
+        },
+        {
+          "height": 354,
+          "offline": 3,
+          "rejoinMs": 1145,
+          "elapsedMs": 248830,
+          "observerRssBytes": 71716864,
+          "peakKiB": 115084,
+          "maxLedgerBytes": 26071144
+        },
+        {
+          "height": 364,
+          "offline": 4,
+          "rejoinMs": 1043,
+          "elapsedMs": 256000,
+          "observerRssBytes": 71979008,
+          "peakKiB": 109668,
+          "maxLedgerBytes": 26669232
+        },
+        {
+          "height": 374,
+          "offline": 1,
+          "rejoinMs": 2867,
+          "elapsedMs": 263133,
+          "observerRssBytes": 71979008,
+          "peakKiB": 113452,
+          "maxLedgerBytes": 27345144
+        },
+        {
+          "height": 384,
+          "offline": 2,
+          "rejoinMs": 1023,
+          "elapsedMs": 270840,
+          "observerRssBytes": 71872512,
+          "peakKiB": 113452,
+          "maxLedgerBytes": 27623672
+        },
+        {
+          "height": 394,
+          "offline": 3,
+          "rejoinMs": 914,
+          "elapsedMs": 284291,
+          "observerRssBytes": 72310784,
+          "peakKiB": 113452,
+          "maxLedgerBytes": 28582112
+        },
+        {
+          "height": 404,
+          "offline": 4,
+          "rejoinMs": 1033,
+          "elapsedMs": 291290,
+          "observerRssBytes": 72441856,
+          "peakKiB": 113452,
+          "maxLedgerBytes": 29475136
+        }
+      ]
+    },
+    {
+      "chain": "QBX-devnet-v6",
+      "packaged": true,
+      "peers": 5,
+      "senders": 4,
+      "height": 404,
+      "transfers": 1600,
+      "restarts": 56,
+      "pairedRestarts": 8,
+      "paid": 802000,
+      "fees": 0,
+      "independent": true,
+      "extended": true,
+      "sha256": "6ca947185d53986d31ed7d8d367550be4355b809426a01a97ee3ac6f80e007db",
+      "pacingMs": 0,
+      "minutes": 10,
+      "windowMs": 601468,
+      "idleProbes": 400,
+      "elapsedMs": 611568,
+      "samples": [
+        {
+          "height": 14,
+          "offline": 1,
+          "rejoinMs": 660,
+          "elapsedMs": 21747,
+          "observerRssBytes": 50372608,
+          "peakKiB": 54400,
+          "maxLedgerBytes": 2912656
+        },
+        {
+          "height": 24,
+          "offline": 2,
+          "rejoinMs": 259,
+          "elapsedMs": 35247,
+          "observerRssBytes": 56270848,
+          "peakKiB": 56488,
+          "maxLedgerBytes": 5337192
+        },
+        {
+          "height": 34,
+          "offline": 3,
+          "rejoinMs": 260,
+          "elapsedMs": 48687,
+          "observerRssBytes": 59510784,
+          "peakKiB": 58116,
+          "maxLedgerBytes": 5648152
+        },
+        {
+          "height": 44,
+          "offline": 4,
+          "rejoinMs": 262,
+          "elapsedMs": 68469,
+          "observerRssBytes": 60657664,
+          "peakKiB": 59440,
+          "maxLedgerBytes": 6660200
+        },
+        {
+          "height": 54,
+          "offline": 1,
+          "rejoinMs": 4587,
+          "elapsedMs": 82005,
+          "observerRssBytes": 61927424,
+          "peakKiB": 62776,
+          "maxLedgerBytes": 7188584
+        },
+        {
+          "height": 64,
+          "offline": 2,
+          "rejoinMs": 487,
+          "elapsedMs": 95621,
+          "observerRssBytes": 64331776,
+          "peakKiB": 63164,
+          "maxLedgerBytes": 8069224
+        },
+        {
+          "height": 74,
+          "offline": 3,
+          "rejoinMs": 354,
+          "elapsedMs": 109012,
+          "observerRssBytes": 66703360,
+          "peakKiB": 65256,
+          "maxLedgerBytes": 8536168
+        },
+        {
+          "height": 84,
+          "offline": 4,
+          "rejoinMs": 334,
+          "elapsedMs": 128748,
+          "observerRssBytes": 67620864,
+          "peakKiB": 95908,
+          "maxLedgerBytes": 8999016
+        },
+        {
+          "height": 94,
+          "offline": 1,
+          "rejoinMs": 4312,
+          "elapsedMs": 142363,
+          "observerRssBytes": 68145152,
+          "peakKiB": 95908,
+          "maxLedgerBytes": 9879656
+        },
+        {
+          "height": 104,
+          "offline": 2,
+          "rejoinMs": 607,
+          "elapsedMs": 155970,
+          "observerRssBytes": 69062656,
+          "peakKiB": 99780,
+          "maxLedgerBytes": 10104960
+        },
+        {
+          "height": 114,
+          "offline": 3,
+          "rejoinMs": 573,
+          "elapsedMs": 169380,
+          "observerRssBytes": 69062656,
+          "peakKiB": 98344,
+          "maxLedgerBytes": 11038848
+        },
+        {
+          "height": 124,
+          "offline": 4,
+          "rejoinMs": 467,
+          "elapsedMs": 189050,
+          "observerRssBytes": 69193728,
+          "peakKiB": 101204,
+          "maxLedgerBytes": 11931776
+        },
+        {
+          "height": 134,
+          "offline": 1,
+          "rejoinMs": 5185,
+          "elapsedMs": 202722,
+          "observerRssBytes": 69586944,
+          "peakKiB": 101204,
+          "maxLedgerBytes": 11981216
+        },
+        {
+          "height": 144,
+          "offline": 2,
+          "rejoinMs": 532,
+          "elapsedMs": 216476,
+          "observerRssBytes": 69951488,
+          "peakKiB": 101204,
+          "maxLedgerBytes": 12984040
+        },
+        {
+          "height": 154,
+          "offline": 3,
+          "rejoinMs": 548,
+          "elapsedMs": 230549,
+          "observerRssBytes": 70533120,
+          "peakKiB": 101204,
+          "maxLedgerBytes": 13775144
+        },
+        {
+          "height": 164,
+          "offline": 4,
+          "rejoinMs": 674,
+          "elapsedMs": 244543,
+          "observerRssBytes": 70664192,
+          "peakKiB": 102656,
+          "maxLedgerBytes": 14332008
+        },
+        {
+          "height": 174,
+          "offline": 1,
+          "rejoinMs": 966,
+          "elapsedMs": 263837,
+          "observerRssBytes": 71057408,
+          "peakKiB": 102656,
+          "maxLedgerBytes": 15045024
+        },
+        {
+          "height": 184,
+          "offline": 2,
+          "rejoinMs": 1226,
+          "elapsedMs": 277659,
+          "observerRssBytes": 71188480,
+          "peakKiB": 100596,
+          "maxLedgerBytes": 15380632
+        },
+        {
+          "height": 194,
+          "offline": 3,
+          "rejoinMs": 733,
+          "elapsedMs": 290953,
+          "observerRssBytes": 70828032,
+          "peakKiB": 116084,
+          "maxLedgerBytes": 16253080
+        },
+        {
+          "height": 204,
+          "offline": 4,
+          "rejoinMs": 649,
+          "elapsedMs": 304352,
+          "observerRssBytes": 70959104,
+          "peakKiB": 116084,
+          "maxLedgerBytes": 16253080
+        },
+        {
+          "height": 214,
+          "offline": 1,
+          "rejoinMs": 661,
+          "elapsedMs": 323844,
+          "observerRssBytes": 71090176,
+          "peakKiB": 108308,
+          "maxLedgerBytes": 17436824
+        },
+        {
+          "height": 224,
+          "offline": 2,
+          "rejoinMs": 718,
+          "elapsedMs": 337297,
+          "observerRssBytes": 71090176,
+          "peakKiB": 108308,
+          "maxLedgerBytes": 18108832
+        },
+        {
+          "height": 234,
+          "offline": 3,
+          "rejoinMs": 657,
+          "elapsedMs": 350611,
+          "observerRssBytes": 71221248,
+          "peakKiB": 108308,
+          "maxLedgerBytes": 18436248
+        },
+        {
+          "height": 244,
+          "offline": 4,
+          "rejoinMs": 617,
+          "elapsedMs": 364186,
+          "observerRssBytes": 71352320,
+          "peakKiB": 112716,
+          "maxLedgerBytes": 19358112
+        },
+        {
+          "height": 254,
+          "offline": 1,
+          "rejoinMs": 6217,
+          "elapsedMs": 383938,
+          "observerRssBytes": 71745536,
+          "peakKiB": 112716,
+          "maxLedgerBytes": 19747136
+        },
+        {
+          "height": 264,
+          "offline": 2,
+          "rejoinMs": 959,
+          "elapsedMs": 397043,
+          "observerRssBytes": 71876608,
+          "peakKiB": 112716,
+          "maxLedgerBytes": 20627776
+        },
+        {
+          "height": 274,
+          "offline": 3,
+          "rejoinMs": 742,
+          "elapsedMs": 410562,
+          "observerRssBytes": 72138752,
+          "peakKiB": 112716,
+          "maxLedgerBytes": 21147944
+        },
+        {
+          "height": 284,
+          "offline": 4,
+          "rejoinMs": 1003,
+          "elapsedMs": 423928,
+          "observerRssBytes": 72531968,
+          "peakKiB": 112716,
+          "maxLedgerBytes": 21504320
+        },
+        {
+          "height": 294,
+          "offline": 1,
+          "rejoinMs": 5834,
+          "elapsedMs": 443699,
+          "observerRssBytes": 72531968,
+          "peakKiB": 112716,
+          "maxLedgerBytes": 22405416
+        },
+        {
+          "height": 304,
+          "offline": 2,
+          "rejoinMs": 837,
+          "elapsedMs": 457026,
+          "observerRssBytes": 72663040,
+          "peakKiB": 111544,
+          "maxLedgerBytes": 22687896
+        },
+        {
+          "height": 314,
+          "offline": 3,
+          "rejoinMs": 842,
+          "elapsedMs": 470532,
+          "observerRssBytes": 72925184,
+          "peakKiB": 111544,
+          "maxLedgerBytes": 23560344
+        },
+        {
+          "height": 324,
+          "offline": 4,
+          "rejoinMs": 811,
+          "elapsedMs": 484031,
+          "observerRssBytes": 72925184,
+          "peakKiB": 109776,
+          "maxLedgerBytes": 24440984
+        },
+        {
+          "height": 334,
+          "offline": 1,
+          "rejoinMs": 6151,
+          "elapsedMs": 503794,
+          "observerRssBytes": 72925184,
+          "peakKiB": 109776,
+          "maxLedgerBytes": 24998208
+        },
+        {
+          "height": 344,
+          "offline": 2,
+          "rejoinMs": 821,
+          "elapsedMs": 517157,
+          "observerRssBytes": 72925184,
+          "peakKiB": 110648,
+          "maxLedgerBytes": 25518352
+        },
+        {
+          "height": 354,
+          "offline": 3,
+          "rejoinMs": 1197,
+          "elapsedMs": 530672,
+          "observerRssBytes": 72925184,
+          "peakKiB": 116028,
+          "maxLedgerBytes": 26288424
+        },
+        {
+          "height": 364,
+          "offline": 4,
+          "rejoinMs": 815,
+          "elapsedMs": 543926,
+          "observerRssBytes": 72966144,
+          "peakKiB": 116988,
+          "maxLedgerBytes": 26755392
+        },
+        {
+          "height": 374,
+          "offline": 1,
+          "rejoinMs": 5667,
+          "elapsedMs": 563416,
+          "observerRssBytes": 73097216,
+          "peakKiB": 118896,
+          "maxLedgerBytes": 27525416
+        },
+        {
+          "height": 384,
+          "offline": 2,
+          "rejoinMs": 928,
+          "elapsedMs": 576780,
+          "observerRssBytes": 72802304,
+          "peakKiB": 118928,
+          "maxLedgerBytes": 27910800
+        },
+        {
+          "height": 394,
+          "offline": 3,
+          "rejoinMs": 944,
+          "elapsedMs": 590012,
+          "observerRssBytes": 72802304,
+          "peakKiB": 122088,
+          "maxLedgerBytes": 28844688
+        },
+        {
+          "height": 404,
+          "offline": 4,
+          "rejoinMs": 909,
+          "elapsedMs": 603370,
+          "observerRssBytes": 72933376,
+          "peakKiB": 122088,
+          "maxLedgerBytes": 28844688
+        }
+      ]
+    },
+    {
+      "chain": "QBX-devnet-v7",
+      "packaged": false,
+      "peers": 5,
+      "senders": 4,
+      "height": 404,
+      "transfers": 1600,
+      "restarts": 56,
+      "pairedRestarts": 8,
+      "paid": 802000,
+      "fees": 409590,
+      "independent": true,
+      "extended": true,
+      "sha256": null,
+      "pacingMs": 0,
+      "minutes": 0,
+      "windowMs": 294841,
+      "idleProbes": 0,
+      "elapsedMs": 306557,
+      "samples": [
+        {
+          "height": 14,
+          "offline": 1,
+          "rejoinMs": 1277,
+          "elapsedMs": 9125,
+          "observerRssBytes": 56049664,
+          "peakKiB": 54736,
+          "maxLedgerBytes": 2933256
+        },
+        {
+          "height": 24,
+          "offline": 2,
+          "rejoinMs": 366,
+          "elapsedMs": 12836,
+          "observerRssBytes": 62078976,
+          "peakKiB": 61364,
+          "maxLedgerBytes": 5168608
+        },
+        {
+          "height": 34,
+          "offline": 3,
+          "rejoinMs": 367,
+          "elapsedMs": 16651,
+          "observerRssBytes": 62603264,
+          "peakKiB": 62644,
+          "maxLedgerBytes": 6283440
+        },
+        {
+          "height": 44,
+          "offline": 4,
+          "rejoinMs": 372,
+          "elapsedMs": 20305,
+          "observerRssBytes": 63651840,
+          "peakKiB": 62160,
+          "maxLedgerBytes": 6635408
+        },
+        {
+          "height": 54,
+          "offline": 1,
+          "rejoinMs": 2433,
+          "elapsedMs": 27658,
+          "observerRssBytes": 65486848,
+          "peakKiB": 63952,
+          "maxLedgerBytes": 7213232
+        },
+        {
+          "height": 64,
+          "offline": 2,
+          "rejoinMs": 521,
+          "elapsedMs": 41370,
+          "observerRssBytes": 65798144,
+          "peakKiB": 64592,
+          "maxLedgerBytes": 8155312
+        },
+        {
+          "height": 74,
+          "offline": 3,
+          "rejoinMs": 333,
+          "elapsedMs": 48559,
+          "observerRssBytes": 67403776,
+          "peakKiB": 85680,
+          "maxLedgerBytes": 8672056
+        },
+        {
+          "height": 84,
+          "offline": 4,
+          "rejoinMs": 337,
+          "elapsedMs": 55642,
+          "observerRssBytes": 68775936,
+          "peakKiB": 93208,
+          "maxLedgerBytes": 9109800
+        },
+        {
+          "height": 94,
+          "offline": 1,
+          "rejoinMs": 2978,
+          "elapsedMs": 63144,
+          "observerRssBytes": 69038080,
+          "peakKiB": 96828,
+          "maxLedgerBytes": 9986344
+        },
+        {
+          "height": 104,
+          "offline": 2,
+          "rejoinMs": 440,
+          "elapsedMs": 70435,
+          "observerRssBytes": 69300224,
+          "peakKiB": 96828,
+          "maxLedgerBytes": 10170448
+        },
+        {
+          "height": 114,
+          "offline": 3,
+          "rejoinMs": 460,
+          "elapsedMs": 83798,
+          "observerRssBytes": 71499776,
+          "peakKiB": 109092,
+          "maxLedgerBytes": 11075856
+        },
+        {
+          "height": 124,
+          "offline": 4,
+          "rejoinMs": 548,
+          "elapsedMs": 91019,
+          "observerRssBytes": 66453504,
+          "peakKiB": 109092,
+          "maxLedgerBytes": 11747624
+        },
+        {
+          "height": 134,
+          "offline": 1,
+          "rejoinMs": 3557,
+          "elapsedMs": 98248,
+          "observerRssBytes": 67371008,
+          "peakKiB": 109092,
+          "maxLedgerBytes": 12030776
+        },
+        {
+          "height": 144,
+          "offline": 2,
+          "rejoinMs": 444,
+          "elapsedMs": 105498,
+          "observerRssBytes": 67133440,
+          "peakKiB": 109092,
+          "maxLedgerBytes": 12997432
+        },
+        {
+          "height": 154,
+          "offline": 3,
+          "rejoinMs": 549,
+          "elapsedMs": 112536,
+          "observerRssBytes": 67264512,
+          "peakKiB": 106196,
+          "maxLedgerBytes": 13878072
+        },
+        {
+          "height": 164,
+          "offline": 4,
+          "rejoinMs": 690,
+          "elapsedMs": 119336,
+          "observerRssBytes": 67657728,
+          "peakKiB": 105684,
+          "maxLedgerBytes": 14156048
+        },
+        {
+          "height": 174,
+          "offline": 1,
+          "rejoinMs": 2840,
+          "elapsedMs": 126504,
+          "observerRssBytes": 67788800,
+          "peakKiB": 105684,
+          "maxLedgerBytes": 15123256
+        },
+        {
+          "height": 184,
+          "offline": 2,
+          "rejoinMs": 681,
+          "elapsedMs": 133540,
+          "observerRssBytes": 67788800,
+          "peakKiB": 106436,
+          "maxLedgerBytes": 15397088
+        },
+        {
+          "height": 194,
+          "offline": 3,
+          "rejoinMs": 631,
+          "elapsedMs": 140920,
+          "observerRssBytes": 67919872,
+          "peakKiB": 106436,
+          "maxLedgerBytes": 16343264
+        },
+        {
+          "height": 204,
+          "offline": 4,
+          "rejoinMs": 658,
+          "elapsedMs": 147916,
+          "observerRssBytes": 68313088,
+          "peakKiB": 106436,
+          "maxLedgerBytes": 16343264
+        },
+        {
+          "height": 214,
+          "offline": 1,
+          "rejoinMs": 1129,
+          "elapsedMs": 155138,
+          "observerRssBytes": 68804608,
+          "peakKiB": 106436,
+          "maxLedgerBytes": 17314616
+        },
+        {
+          "height": 224,
+          "offline": 2,
+          "rejoinMs": 653,
+          "elapsedMs": 162477,
+          "observerRssBytes": 69722112,
+          "peakKiB": 108540,
+          "maxLedgerBytes": 18187064
+        },
+        {
+          "height": 234,
+          "offline": 3,
+          "rejoinMs": 622,
+          "elapsedMs": 169753,
+          "observerRssBytes": 71819264,
+          "peakKiB": 115960,
+          "maxLedgerBytes": 18551176
+        },
+        {
+          "height": 244,
+          "offline": 4,
+          "rejoinMs": 751,
+          "elapsedMs": 176685,
+          "observerRssBytes": 71819264,
+          "peakKiB": 115960,
+          "maxLedgerBytes": 19431816
+        },
+        {
+          "height": 254,
+          "offline": 1,
+          "rejoinMs": 3008,
+          "elapsedMs": 184013,
+          "observerRssBytes": 71950336,
+          "peakKiB": 115960,
+          "maxLedgerBytes": 19878184
+        },
+        {
+          "height": 264,
+          "offline": 2,
+          "rejoinMs": 835,
+          "elapsedMs": 191118,
+          "observerRssBytes": 72212480,
+          "peakKiB": 115960,
+          "maxLedgerBytes": 20746656
+        },
+        {
+          "height": 274,
+          "offline": 3,
+          "rejoinMs": 836,
+          "elapsedMs": 198400,
+          "observerRssBytes": 72212480,
+          "peakKiB": 115960,
+          "maxLedgerBytes": 21246776
+        },
+        {
+          "height": 284,
+          "offline": 4,
+          "rejoinMs": 860,
+          "elapsedMs": 205457,
+          "observerRssBytes": 72212480,
+          "peakKiB": 115960,
+          "maxLedgerBytes": 21618984
+        },
+        {
+          "height": 294,
+          "offline": 1,
+          "rejoinMs": 2629,
+          "elapsedMs": 212621,
+          "observerRssBytes": 72474624,
+          "peakKiB": 115960,
+          "maxLedgerBytes": 22504248
+        },
+        {
+          "height": 304,
+          "offline": 2,
+          "rejoinMs": 945,
+          "elapsedMs": 219846,
+          "observerRssBytes": 72474624,
+          "peakKiB": 115960,
+          "maxLedgerBytes": 22868384
+        },
+        {
+          "height": 314,
+          "offline": 3,
+          "rejoinMs": 859,
+          "elapsedMs": 226987,
+          "observerRssBytes": 72474624,
+          "peakKiB": 115960,
+          "maxLedgerBytes": 23749024
+        },
+        {
+          "height": 324,
+          "offline": 4,
+          "rejoinMs": 937,
+          "elapsedMs": 234216,
+          "observerRssBytes": 72474624,
+          "peakKiB": 119276,
+          "maxLedgerBytes": 24256808
+        },
+        {
+          "height": 334,
+          "offline": 1,
+          "rejoinMs": 2637,
+          "elapsedMs": 241352,
+          "observerRssBytes": 72474624,
+          "peakKiB": 119452,
+          "maxLedgerBytes": 24805792
+        },
+        {
+          "height": 344,
+          "offline": 2,
+          "rejoinMs": 1156,
+          "elapsedMs": 248436,
+          "observerRssBytes": 72474624,
+          "peakKiB": 119452,
+          "maxLedgerBytes": 25498424
+        },
+        {
+          "height": 354,
+          "offline": 3,
+          "rejoinMs": 1054,
+          "elapsedMs": 255726,
+          "observerRssBytes": 72474624,
+          "peakKiB": 119452,
+          "maxLedgerBytes": 26374968
+        },
+        {
+          "height": 364,
+          "offline": 4,
+          "rejoinMs": 1134,
+          "elapsedMs": 268766,
+          "observerRssBytes": 72605696,
+          "peakKiB": 119452,
+          "maxLedgerBytes": 26931496
+        },
+        {
+          "height": 374,
+          "offline": 1,
+          "rejoinMs": 2770,
+          "elapsedMs": 275837,
+          "observerRssBytes": 72867840,
+          "peakKiB": 119452,
+          "maxLedgerBytes": 27628344
+        },
+        {
+          "height": 384,
+          "offline": 2,
+          "rejoinMs": 924,
+          "elapsedMs": 282898,
+          "observerRssBytes": 73129984,
+          "peakKiB": 119452,
+          "maxLedgerBytes": 28017056
+        },
+        {
+          "height": 394,
+          "offline": 3,
+          "rejoinMs": 1028,
+          "elapsedMs": 289987,
+          "observerRssBytes": 73129984,
+          "peakKiB": 119452,
+          "maxLedgerBytes": 28799248
+        },
+        {
+          "height": 404,
+          "offline": 4,
+          "rejoinMs": 1047,
+          "elapsedMs": 296790,
+          "observerRssBytes": 72933376,
+          "peakKiB": 119452,
+          "maxLedgerBytes": 28946848
+        }
+      ]
+    },
+    {
+      "chain": "QBX-devnet-v7",
+      "packaged": true,
+      "peers": 5,
+      "senders": 4,
+      "height": 404,
+      "transfers": 1600,
+      "restarts": 56,
+      "pairedRestarts": 8,
+      "paid": 802000,
+      "fees": 409590,
+      "independent": true,
+      "extended": true,
+      "sha256": "8d1e600dd600139fe2dda704bf05bd5cda339dd8ae382fc5f19723a5bced623a",
+      "pacingMs": 0,
+      "minutes": 10,
+      "windowMs": 605399,
+      "idleProbes": 400,
+      "elapsedMs": 615549,
+      "samples": [
+        {
+          "height": 14,
+          "offline": 1,
+          "rejoinMs": 2246,
+          "elapsedMs": 21382,
+          "observerRssBytes": 56156160,
+          "peakKiB": 54840,
+          "maxLedgerBytes": 2933256
+        },
+        {
+          "height": 24,
+          "offline": 2,
+          "rejoinMs": 255,
+          "elapsedMs": 34940,
+          "observerRssBytes": 60874752,
+          "peakKiB": 59448,
+          "maxLedgerBytes": 5168608
+        },
+        {
+          "height": 34,
+          "offline": 3,
+          "rejoinMs": 359,
+          "elapsedMs": 48368,
+          "observerRssBytes": 55771136,
+          "peakKiB": 59568,
+          "maxLedgerBytes": 6283440
+        },
+        {
+          "height": 44,
+          "offline": 4,
+          "rejoinMs": 255,
+          "elapsedMs": 67537,
+          "observerRssBytes": 56856576,
+          "peakKiB": 59568,
+          "maxLedgerBytes": 6631288
+        },
+        {
+          "height": 54,
+          "offline": 1,
+          "rejoinMs": 3214,
+          "elapsedMs": 81385,
+          "observerRssBytes": 61657088,
+          "peakKiB": 60244,
+          "maxLedgerBytes": 7213232
+        },
+        {
+          "height": 64,
+          "offline": 2,
+          "rejoinMs": 581,
+          "elapsedMs": 95029,
+          "observerRssBytes": 62337024,
+          "peakKiB": 61244,
+          "maxLedgerBytes": 8093872
+        },
+        {
+          "height": 74,
+          "offline": 3,
+          "rejoinMs": 464,
+          "elapsedMs": 108555,
+          "observerRssBytes": 62861312,
+          "peakKiB": 61388,
+          "maxLedgerBytes": 8672056
+        },
+        {
+          "height": 84,
+          "offline": 4,
+          "rejoinMs": 471,
+          "elapsedMs": 128246,
+          "observerRssBytes": 63975424,
+          "peakKiB": 62796,
+          "maxLedgerBytes": 9023664
+        },
+        {
+          "height": 94,
+          "offline": 1,
+          "rejoinMs": 3927,
+          "elapsedMs": 141833,
+          "observerRssBytes": 69316608,
+          "peakKiB": 67692,
+          "maxLedgerBytes": 9925432
+        },
+        {
+          "height": 104,
+          "offline": 2,
+          "rejoinMs": 606,
+          "elapsedMs": 155425,
+          "observerRssBytes": 69840896,
+          "peakKiB": 86624,
+          "maxLedgerBytes": 10195192
+        },
+        {
+          "height": 114,
+          "offline": 3,
+          "rejoinMs": 559,
+          "elapsedMs": 168909,
+          "observerRssBytes": 69644288,
+          "peakKiB": 96608,
+          "maxLedgerBytes": 11071736
+        },
+        {
+          "height": 124,
+          "offline": 4,
+          "rejoinMs": 467,
+          "elapsedMs": 188260,
+          "observerRssBytes": 69644288,
+          "peakKiB": 96608,
+          "maxLedgerBytes": 11993912
+        },
+        {
+          "height": 134,
+          "offline": 1,
+          "rejoinMs": 4155,
+          "elapsedMs": 202045,
+          "observerRssBytes": 69906432,
+          "peakKiB": 99772,
+          "maxLedgerBytes": 11993912
+        },
+        {
+          "height": 144,
+          "offline": 2,
+          "rejoinMs": 677,
+          "elapsedMs": 215686,
+          "observerRssBytes": 70037504,
+          "peakKiB": 99772,
+          "maxLedgerBytes": 13140168
+        },
+        {
+          "height": 154,
+          "offline": 3,
+          "rejoinMs": 847,
+          "elapsedMs": 229044,
+          "observerRssBytes": 70037504,
+          "peakKiB": 99772,
+          "maxLedgerBytes": 13878072
+        },
+        {
+          "height": 164,
+          "offline": 4,
+          "rejoinMs": 653,
+          "elapsedMs": 248727,
+          "observerRssBytes": 70037504,
+          "peakKiB": 96736,
+          "maxLedgerBytes": 14414000
+        },
+        {
+          "height": 174,
+          "offline": 1,
+          "rejoinMs": 4486,
+          "elapsedMs": 262266,
+          "observerRssBytes": 70299648,
+          "peakKiB": 96736,
+          "maxLedgerBytes": 15123256
+        },
+        {
+          "height": 184,
+          "offline": 2,
+          "rejoinMs": 1159,
+          "elapsedMs": 275784,
+          "observerRssBytes": 70299648,
+          "peakKiB": 99884,
+          "maxLedgerBytes": 15466744
+        },
+        {
+          "height": 194,
+          "offline": 3,
+          "rejoinMs": 751,
+          "elapsedMs": 289006,
+          "observerRssBytes": 70299648,
+          "peakKiB": 100984,
+          "maxLedgerBytes": 16273608
+        },
+        {
+          "height": 204,
+          "offline": 4,
+          "rejoinMs": 649,
+          "elapsedMs": 308739,
+          "observerRssBytes": 72134656,
+          "peakKiB": 100984,
+          "maxLedgerBytes": 16343288
+        },
+        {
+          "height": 214,
+          "offline": 1,
+          "rejoinMs": 1120,
+          "elapsedMs": 322231,
+          "observerRssBytes": 73314304,
+          "peakKiB": 97884,
+          "maxLedgerBytes": 17314616
+        },
+        {
+          "height": 224,
+          "offline": 2,
+          "rejoinMs": 747,
+          "elapsedMs": 335502,
+          "observerRssBytes": 73314304,
+          "peakKiB": 97884,
+          "maxLedgerBytes": 18195256
+        },
+        {
+          "height": 234,
+          "offline": 3,
+          "rejoinMs": 659,
+          "elapsedMs": 348924,
+          "observerRssBytes": 73314304,
+          "peakKiB": 97884,
+          "maxLedgerBytes": 18530552
+        },
+        {
+          "height": 244,
+          "offline": 4,
+          "rejoinMs": 736,
+          "elapsedMs": 368490,
+          "observerRssBytes": 73314304,
+          "peakKiB": 95852,
+          "maxLedgerBytes": 19403000
+        },
+        {
+          "height": 254,
+          "offline": 1,
+          "rejoinMs": 4209,
+          "elapsedMs": 381966,
+          "observerRssBytes": 73314304,
+          "peakKiB": 96180,
+          "maxLedgerBytes": 19792048
+        },
+        {
+          "height": 264,
+          "offline": 2,
+          "rejoinMs": 844,
+          "elapsedMs": 395454,
+          "observerRssBytes": 73576448,
+          "peakKiB": 100504,
+          "maxLedgerBytes": 20648184
+        },
+        {
+          "height": 274,
+          "offline": 3,
+          "rejoinMs": 953,
+          "elapsedMs": 408730,
+          "observerRssBytes": 73576448,
+          "peakKiB": 100504,
+          "maxLedgerBytes": 21250872
+        },
+        {
+          "height": 284,
+          "offline": 4,
+          "rejoinMs": 1201,
+          "elapsedMs": 428021,
+          "observerRssBytes": 73576448,
+          "peakKiB": 100504,
+          "maxLedgerBytes": 21545136
+        },
+        {
+          "height": 294,
+          "offline": 1,
+          "rejoinMs": 3957,
+          "elapsedMs": 441758,
+          "observerRssBytes": 73576448,
+          "peakKiB": 100504,
+          "maxLedgerBytes": 22504248
+        },
+        {
+          "height": 304,
+          "offline": 2,
+          "rejoinMs": 845,
+          "elapsedMs": 455442,
+          "observerRssBytes": 73707520,
+          "peakKiB": 99152,
+          "maxLedgerBytes": 22774008
+        },
+        {
+          "height": 314,
+          "offline": 3,
+          "rejoinMs": 1313,
+          "elapsedMs": 474863,
+          "observerRssBytes": 73838592,
+          "peakKiB": 100880,
+          "maxLedgerBytes": 23646480
+        },
+        {
+          "height": 324,
+          "offline": 4,
+          "rejoinMs": 849,
+          "elapsedMs": 487902,
+          "observerRssBytes": 73838592,
+          "peakKiB": 100880,
+          "maxLedgerBytes": 24228016
+        },
+        {
+          "height": 334,
+          "offline": 1,
+          "rejoinMs": 3982,
+          "elapsedMs": 501339,
+          "observerRssBytes": 73838592,
+          "peakKiB": 100880,
+          "maxLedgerBytes": 24649976
+        },
+        {
+          "height": 344,
+          "offline": 2,
+          "rejoinMs": 1262,
+          "elapsedMs": 514810,
+          "observerRssBytes": 73838592,
+          "peakKiB": 100880,
+          "maxLedgerBytes": 25502520
+        },
+        {
+          "height": 354,
+          "offline": 3,
+          "rejoinMs": 926,
+          "elapsedMs": 534589,
+          "observerRssBytes": 73482240,
+          "peakKiB": 99876,
+          "maxLedgerBytes": 26379064
+        },
+        {
+          "height": 364,
+          "offline": 4,
+          "rejoinMs": 934,
+          "elapsedMs": 547597,
+          "observerRssBytes": 73482240,
+          "peakKiB": 98940,
+          "maxLedgerBytes": 26853552
+        },
+        {
+          "height": 374,
+          "offline": 1,
+          "rejoinMs": 3529,
+          "elapsedMs": 561213,
+          "observerRssBytes": 73482240,
+          "peakKiB": 98940,
+          "maxLedgerBytes": 27628344
+        },
+        {
+          "height": 384,
+          "offline": 2,
+          "rejoinMs": 939,
+          "elapsedMs": 574371,
+          "observerRssBytes": 73613312,
+          "peakKiB": 101560,
+          "maxLedgerBytes": 27975928
+        },
+        {
+          "height": 394,
+          "offline": 3,
+          "rejoinMs": 906,
+          "elapsedMs": 594021,
+          "observerRssBytes": 73744384,
+          "peakKiB": 101560,
+          "maxLedgerBytes": 28782864
+        },
+        {
+          "height": 404,
+          "offline": 4,
+          "rejoinMs": 1017,
+          "elapsedMs": 607233,
+          "observerRssBytes": 73744384,
+          "peakKiB": 101560,
+          "maxLedgerBytes": 28840184
+        }
+      ]
+    }
+  ]
+}

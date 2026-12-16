@@ -1,0 +1,87 @@
+﻿QBX  /  Private Core tests  /  16 December 2026
+
+English
+
+One Linux host, loopback peers and disposable test balances. The Web 0.5, Core 0.6 and Core 0.7 ledgers stayed separate. No mainnet activation or use of real keys.
+
+01  Repeated interruption and recovery
+
+Both extracted Core kits completed a 10-minute window. The windows overlapped. Each used five peers and four simultaneous senders. We stopped one rotating peer for ten blocks in each of 40 rounds. Eight times we also restarted two other peers together while four payments were pending. Each run finished at height 404 with 1,600 payments, 56 process restarts and independent Python replay.
+
+Each row shows the measured window in seconds, extra observer checks while waiting, minimum and maximum tip rejoin time in milliseconds and largest sampled per-process peak RSS in KiB.
+
+  Core   seconds     checks     rejoin ms       peak KiB
+  0.6    607.527     400         332–6579       119996
+  0.7    601.813     400         327–6605       109260
+
+Four additional extended runs covered both source trees and both extracted kits with the same payment and restart counts per run. Early unpaced attempts on the earlier release hit the clock guard after the height 304 checkpoint. The driver now waits for valid block times. The clock rules are unchanged.
+
+Each Velocity fleet restored 120 links across 16 peers after four simultaneous restarts. Eight senders completed 64 payments with none pending. Tip recovery took 303 ms for 0.6 and 292 ms for 0.7. Separate tests covered all eight Core network combinations with a 1.6-second relay delay and two interruptions, plus branch changes. Core 0.6 reached height 1,032. A resumed Core 0.7 history covered 102 pages without duplicate bytes.
+
+02  Pending queue
+
+Median of three fresh processes per revision. One sender submitted 256 pre-signed payments, each followed by a wallet read. SQLite ran in memory. Peak RSS includes setup through admission. The timed interval excludes signing, disk and network transit. All six result digests matched per version.
+
+  Core   admission + reads (ms)    peak RSS (KiB)     adopt 8 blocks (ms)
+  0.6         645 → 104             195604 → 73020          300 → 137
+  0.7         554 → 126             183644 → 77888          367 → 223
+
+Separate three-peer trials each confirmed 576 payments in nine scheduled blocks over 90 seconds. A Web test ran 4,096 loopback reads with eight clients and a p95 of 3.58 ms. A second test called a handler one million times in one process. Both recorded zero errors. These measurements do not establish public throughput or a concurrent visitor count.
+
+03  Upgrades, assets and wallet
+
+Two three-peer rehearsals selected a pinned local ZIP for a stopped node. Both rolled back an interrupted selection, restored a missing ledger from a checked backup, retained identities and confirmed the pending transfer. Operators still review the pin and restart the node. Temporary signing rehearsals used disposable ML-DSA-87 keys. The checksums below identify these files. Obtain trusted verification separately.
+
+Core 0.7 supports 17 asset and program actions in its offline toolkit. A 13-step token, NFT and VM1 simulation matched a signed disposable ledger after each step across all four profiles. The developer guide examples passed 52 curl and 52 Node.js comparisons with local APIs. The two extracted Core suites passed 85 and 84 tests. Web passed 67 JavaScript and six Python tests plus a two-process convergence check.
+
+Two Web node restarts reopened two unsigned drafts without changing the ledger. The test used real HTTP with simulated worker events and cache. English and Simplified Chinese previews used 360 and 390 CSS pixels. The standalone mobile browser suite could not launch Chromium. Installation on real phones remains unverified. Draft files expose the recipient and amount and expire after 24 hours. They cannot send a payment.
+
+04  Release limits
+
+The proposed 10-second reward schedule is for review only. Existing private networks retain their rules. Longer multi-host trials, real devices, independent review and launch decisions remain open.
+
+简体中文
+
+测试使用单台 Linux 主机、回环节点和临时测试余额。网页版 0.5、核心版 0.6 与 0.7 的账本相互独立。未启用主网或使用真实密钥。
+
+01  多次中断与恢复
+
+两个解压后的核心软件包分别完成了十分钟测试，时间段重叠。每次使用五个节点和四个并发发送方。共 40 轮，每轮让一个节点轮流离线十个区块。其中八次在四笔付款待确认时同时重启另外两个节点。每次均在高度 404 完成 1,600 笔付款和 56 次进程重启，通过独立 Python 重放。
+
+各列分别为版本、实测时长（秒）、等待期间额外观察次数、链头重新一致的最短和最长时间（毫秒）、采样到的单进程峰值内存最大值（KiB）。
+  0.6    607.527     400         332–6579       119996
+  0.7    601.813     400         327–6605       109260
+
+另外四次扩展测试分别使用两个版本的源码和解压包，每次付款和重启次数相同。旧版的早期测试未限速，在高度 304 检查点后触发时钟限制。现在测试程序会等待有效出块时间，时钟规则保持不变。
+
+两次极速模式集群测试各有 16 个节点。四个节点同时重启后，120 条连接全部恢复。八个发送方完成 64 笔付款，无待确认交易。核心版 0.6 和 0.7 的链头恢复分别耗时 303 和 292 毫秒。八种网络组合另行通过 1.6 秒中继延迟、两次中断及分叉切换测试。核心版 0.6 达到高度 1,032。核心版 0.7 续传 102 页历史，无重复字节。
+
+02  待确认队列
+
+每版使用三个新进程并取中位数。单个发送方提交 256 笔已签名付款，每笔后查询一次钱包。使用内存 SQLite。峰值内存包括准备阶段，计时不包括签名、磁盘持久化或网络传输。每个核心版本的六次结果摘要均一致。
+
+  版本    入池与查询（毫秒）    峰值内存（KiB）    接受八个区块（毫秒）
+  0.6         645 → 104          195604 → 73020          300 → 137
+  0.7         554 → 126          183644 → 77888          367 → 223
+
+两个版本另行测试，每次使用三个节点，在 90 秒内按计划生成九个区块并确认 576 笔付款。八个本机客户端读取网页接口 4,096 次，第 95 百分位为 3.58 毫秒。另一次在单进程内调用处理函数一百万次。两次均无错误，结果不能证明公网吞吐量或并发访客数量。
+
+03  升级、资产与钱包
+
+两次三节点演练均使用已核对摘要的本地压缩包升级已停止的节点。成功回退中断的版本切换，从核验过的备份恢复缺失账本，保留节点身份并确认待处理转账。运营者仍需核对摘要并重启节点。签名演练仅使用临时 ML-DSA-87 密钥。下方摘要用于识别文件，还需从独立可信渠道验证。
+
+核心版 0.7 离线工具支持 17 种资产和程序操作。代币、数字藏品和 VM1 的 13 步模拟在四种模式下逐步匹配已签名的临时账本。开发者示例通过 52 次 curl 和 52 次 Node.js 本机接口对比。两个解压包分别通过 85 和 84 项测试。网页通过 67 项 JavaScript 和六项 Python 测试，两个进程达成一致。
+
+网页节点重启两次后可重新打开两份未签名草稿，账本保持不变。测试使用真实 HTTP，模拟工作线程事件和缓存。英文和简体中文预览宽度分别为 360 和 390 像素。单独的移动浏览器测试未能启动 Chromium，尚未验证真机安装。草稿以明文保存收款地址和金额，24 小时后过期，不能直接付款。
+
+04  发布限制
+
+十秒出块的补贴方案仅供评审。现有私有网络规则不变。仍需更长时间的多主机测试、真机验证、独立审查和上线决策。
+
+SHA-256  /  压缩包摘要
+
+c6b7f3bec3341826832cec460b0b82338100b58a6ca20d73bff1dec3846fbc8a  QBX-Core-0.6.0.zip
+8b1dac5c0a4a77cf78eff875edf3dfbcf48d7f6fa0abc992a38daf3793248111  QBX-Core-0.7.0.zip
+451de612532a1bb273c4d01220536c9f91d2b5a8c9a747660b84763f55319ea3  QBX-Miner-0.5.0.zip
+68c5c5571786056da736ec97f5458f0e5bf128bd34ef755cd98f1e254c31a110  QBX-Node-0.5.0.zip
+d7447027a09a2e232d14638be1bb554ecee2168b15c5d71be72fae70c9416583  QBX-Server.zip

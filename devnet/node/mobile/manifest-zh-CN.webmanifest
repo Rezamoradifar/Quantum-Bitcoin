@@ -1,0 +1,41 @@
+{
+  "id": "/",
+  "name": "QBX 本地测试网",
+  "short_name": "QBX 测试网",
+  "description": "在本机使用 QBX 0.5 测试钱包和区块浏览器。仅供测试。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "测试钱包",
+      "url": "/#wallet"
+    },
+    {
+      "name": "区块浏览器",
+      "url": "/#explorer"
+    }
+  ]
+}

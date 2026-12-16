@@ -1,0 +1,168 @@
+﻿QBX LAB   /   43                                  16 December 2026
+Private trial results and limits   ·   English / 简体中文
+
+Test scope
+These measurements use temporary data on a single Linux host. The site,
+Core 0.6 and Core 0.7 have separate ledgers. No public nodes or real assets
+were involved. This release does not authorize mainnet use.
+
+01    Reproduce the release checks
+Verify the download against a trusted digest first. On Linux, with
+Python 3.10+, Node.js 24 and OpenSSL 3.5+, run
+
+    python3 QBX-Lab.zip --verify
+
+Use --core 6 or --core 7 to choose one Core suite. The command checks
+five bundled archives and their copies, then runs the Web Python tests,
+wallet interoperability, launcher checks, proposal checks and the selected
+Core suites. It uses disposable local files. The guide explains the extra
+development, browser and timed checks. These are separate runs.
+
+The full source suite passed 154 Core tests. The extracted 0.6 kit passed
+92 tests and an independent 2,048-transfer replay with reopening. The 0.7
+kit passed 102 tests. The website passed 105 JavaScript tests and six
+Python tests. Test groups overlap. Do not add them up as unique coverage.
+
+02    Recovery and P2P
+Each four-node drill completed 72 disconnects, 72 restarts and 216
+payments. Peers agreed at height 75. Python replay checked the tip at
+rounds 24 and 72. These accelerated drills took about 81 seconds each.
+
+In a separate five-peer test, a bridge went offline while branches
+diverged. All four other peers stopped together. After each restart, we
+checked the queues before restoring the links. Four senders completed
+24 payments across three outages per test. Both source and extracted
+kits agreed with independent ledger replay.
+
+Each ten-minute window used five peers, 400 new blocks, 1,600 payments
+and 56 restarts, including eight paired restarts. Replay matched. Measured
+windows in seconds for 0.6 and 0.7 respectively were 601.468, 605.399.
+Idle probes numbered 400, 400. Runs overlap in wall time.
+
+Each 16-peer mesh formed 120 links. Eight senders completed 64 payments
+with four simultaneous restarts and zero pending. Five-peer tests with
+1.6 s delays passed across four profiles per Core. Each processed 256
+payments on 0.6 or 256 contract calls on 0.7. The history checks reached
+1,032 blocks on 0.6 and resumed 102 pages with zero duplicate bytes on 0.7.
+The 42 to 43 rollout retained identities, rolled back after startup failure,
+recovered a crashed peer and confirmed the pending payment on both cores.
+
+03    Long trials remain open
+The 24 h and 72 h trials started with release 42 at 02:15 Tehran time.
+At capture they had recent heartbeats after 23.1, 23.1 minutes respectively.
+Neither had a verified hour milestone. These observations belong to the
+older kits. They provide no duration credit for 43. This is a fixed report.
+
+    python3 QBX-Lab.zip --trial cycles --dir ./cycles-7
+    python3 QBX-Lab.zip --trial-status ./cycles-7
+
+Use fresh report directories. Only verifiedHours lists actual completed
+hour milestones. The inspector replays saved checkpoints, including a
+completed 24-hour checkpoint during a longer run. A later interruption
+keeps the run incomplete. Historical release 42 evidence is labelled
+currentKit false. Local journals are not externally attested.
+
+04    Local performance
+We tested the same 256 signed payments on versions 41, 42 and 43.
+All 72 process results agreed within each workload. For 32 blocks of
+eight, median admission changed from 120.63 to 94.11 ms on 0.6 and from
+107.125 to 98.985 ms on 0.7 versus 42. For eight full blocks, median
+peak RSS on 0.6 fell from 86,708 to 82,938 KiB, still 828 KiB above 41.
+This in-memory SQLite comparison excludes signing and network time.
+
+One million direct handler reads and 4,096 HTTP loopback reads completed
+with zero errors. They provide no estimate of concurrent public users.
+52 curl and 52 SDK comparisons passed across eight network profiles.
+
+05    Wallet and rules
+An encrypted disposable backup was restored in memory. The bundled
+Web 0.5 signer signed a test payment. Python and OpenSSL accepted the
+original and rejected changes to amount, nonce, recipient and signature.
+The browser recovery check passed in English and Simplified Chinese.
+The local HTTP test exercised three restarts, two draft reloads, a signed
+1.25 test QBX transfer and replay refusal. Worker events were simulated.
+Physical Android and iOS installation and full offline PWA checks remain open.
+
+Independent arithmetic reproduced 44 simulated histories and four branch
+comparisons. At 1/64 reference work rate the wider target restored a
+10-second block interval after adjustment but reduced minimum work to
+one quarter. At 1/128 the interval remained 20 seconds. No proposal was
+activated. Independent audits, public load and multiple hosts remain open.
+
+The source contains review/lab-43.json, review/queue-bench.json,
+review/difficulty.json and the bilingual guide in scripts/lab/README.md.
+
+─────────────────────────────────────────────────────────────────────
+QBX 私有实验室   /   第 43 版                       2026 年 12 月 16 日
+
+测试范围
+本次使用一台 Linux 主机和临时数据。网站、核心版 0.6 与核心版 0.7 的账本相互独立。
+未接入公网节点，也未使用真实资产。本次发布不代表可以上线主网。
+
+01    复现发布检查
+先使用可信摘要确认下载文件。在 Linux 上准备 Python 3.10 以上版本、Node.js 24
+和 OpenSSL 3.5 以上版本，然后运行
+
+    python3 QBX-Lab.zip --verify
+
+加上 --core 6 或 --core 7 可以选择一个核心版。命令比对五个内嵌压缩包及副本，
+使用临时目录运行网页版 Python 测试、钱包互操作、启动器、提案和所选核心版的测试。
+开发环境、浏览器和计时测试单独进行，详见指南。
+
+核心源码的 154 项测试通过。解压后的核心版 0.6 通过 92 项测试，另完成 2,048 笔
+转账的独立重放并重新打开账本。核心版 0.7 通过 102 项测试。网站通过 105 项
+JavaScript 和六项 Python 测试。测试组之间有重叠，不能简单相加。
+
+02    恢复与点对点网络
+每个四节点测试完成 72 次断线、72 次重启和 216 笔付款。各节点在高度 75 达成一致。
+Python 在第 24 和 72 轮重放并核对链顶。每次加速测试约 81 秒。
+
+独立的五节点测试在桥接节点离线时产生分叉，并同时停止其余四个节点。重启后先核对
+各自的待确认队列，再恢复连接。每次测试经历三次停机，四个发送方共完成 24 笔付款。
+源码和解压包的结果均与独立重放一致。
+
+每个十分钟测试窗口使用五个节点，新增 400 个区块，确认 1,600 笔付款，重启 56 次，
+其中八次同时重启两个节点。独立重放一致。核心版 0.6 和 0.7 的实测窗口分别为
+601.468, 605.399 秒，空闲探测次数分别为 400, 400。两次测试时间重叠。
+
+每组 16 个节点建立 120 条连接，四个节点同时重启，八个发送方完成 64 笔付款，
+待确认数为零。五节点测试引入 1.6 秒延迟，每个核心版测试四种模式，每次在 0.6
+处理 256 笔付款，或在 0.7 执行 256 次合约调用。核心版 0.6 历史同步达到高度
+1,032，0.7 在恢复连接后完成 102 页同步，重复字节为零。从第 42 版升级到
+第 43 版时保留了节点身份，启动失败后回退，节点异常退出后恢复，待确认付款完成。
+
+03    长时间测试尚未完成
+德黑兰时间 02:15 启动的 24 小时和 72 小时测试使用第 42 版。记录时分别运行
+23.1, 23.1 分钟，均有近期心跳。尚无通过验证的小时检查点。旧版的实测时间
+不能计入第 43 版。本报告为静态记录。
+
+    python3 QBX-Lab.zip --trial cycles --dir ./cycles-7
+    python3 QBX-Lab.zip --trial-status ./cycles-7
+
+每次使用新的报告目录。只有 verifiedHours 列出通过验证的小时检查点。工具可重放
+已保存的检查点，包括长测中已完成的 24 小时部分。之后中断的测试仍显示未完成。
+第 42 版的历史记录标记为 currentKit false。本地日志未经外部认证。
+
+04    本机性能
+第 41、42 和 43 版分别处理相同的 256 笔已签名付款。共运行 72 个独立进程，
+同一工作负载下的结果均一致。每块八笔、共 32 块时，与第 42 版相比，0.6 入池
+耗时中位数从 120.63 降至 94.11 毫秒，0.7 从 107.125 降至 98.985 毫秒。
+八个满块时，0.6 进程峰值内存中位数从 86,708 降至 82,938 KiB，仍比第 41 版高
+828 KiB。本测试使用内存 SQLite，不计签名和网络耗时。
+
+一百万次进程内读取和 4,096 次本机 HTTP 读取均无错误，无法据此估算公网并发用户数。
+八种网络配置的 52 项 curl 和 52 项 SDK 比对全部通过。
+
+05    钱包与规则
+在内存中恢复临时加密备份后，使用网页版 0.5 内嵌签名工具签署测试付款。Python 和
+OpenSSL 验证原始付款成功，并拒绝了分别修改金额、序号、收款地址或签名的四个版本。
+浏览器中的英文和简体中文恢复检查通过。本机 HTTP 测试完成三次重启、两次重开草稿、
+一笔 1.25 测试 QBX 的签名付款及重复提交拒绝。工作线程事件为模拟。仍需在真实
+Android 与 iOS 设备上检查安装和完整的离线网页应用。
+
+独立算法复现 44 条模拟历史与四次分支比较。算力为基准的 1/64 时，放宽目标后出块
+间隔可回到十秒，但最低工作量仅为原来的四分之一。算力为 1/128 时仍需二十秒。
+未启用任何提案。仍需独立审计、公网负载和多主机测试。
+
+数据文件位于源码中的 review/lab-43.json、review/queue-bench.json 和
+review/difficulty.json，双语指南见 scripts/lab/README.md。

@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-16",
+  "source": "Private Sites version 39 base commit 6d7e8eb6186657c4fdb85e9e2ca02d2e76ad0b9a",
+  "changed": "lab/ledger.mjs caches successful sender debit reservations for each active tip, streams pending rows, avoids decoding full pending bodies for receipt status and preserves existing SQLite rows after validation when the exact queue is unchanged. No wire, consensus or DB schema changes.",
+  "development": "The initial comparison flagged a different JSON field order for cached wallet reads. Fixed the order and added a regression check before recording these runs.",
+  "commands": [
+    "node test/perf-transfers.mjs",
+    "node test/perf-transfers.mjs --contracts"
+  ],
+  "method": "One Linux host. Each version compares exactly the same fresh signed transactions and blocks on both implementations with three fresh child processes per side, alternating run order. One sender, standard profile, in-memory SQLite, one wallet lookup after each admission. Peak RSS from process launch through admission includes fixture load. Adoption includes querying the inventory after each block. Timings exclude signing, proof construction and final audit. No network or disk persistence measurements.",
+  "equality": "Each version compares the digest of serialized account snapshots, ordered inventories, audit and final accounts. All six samples matched per Core version. Inputs are regenerated on every invocation.",
+  "sha256": {
+    "lab/ledger.mjs": "f4d3f5c5b1791e46f09680a4b9d8a183e3fc915afe06c71841dbf3a830dfc365",
+    "lab/test/performance.test.mjs": "2876f27cd1a1f160382b9f99b66bbca0a4d758817d2a2e122085af21753c915f",
+    "test/perf-transfers.mjs": "9695c935e4d80b9ba05e8b50c06225906a3a9c27ee67cf978951c0279a3ebb45",
+    "lab/PERFORMANCE.md": "74f4ba145214be927e862369e34122693c1373c9fbb803e9cb70fbd8caaa10ee"
+  },
+  "runs": [
+    {
+      "chain": "QBX-devnet-v6",
+      "prior": "6d7e8eb6186657c4fdb85e9e2ca02d2e76ad0b9a",
+      "node": "v24.24.0",
+      "senders": 1,
+      "payments": 256,
+      "blocks": 8,
+      "matchingOutcomes": 6,
+      "outcome": "731ba279c4e439c34cf03ddcdebaed1439d17d1c6d377e2518dceaac9e8e96f9",
+      "samples": {
+        "prior": [
+          {
+            "admissionMs": 891,
+            "admissionPeakKiB": 195604,
+            "adoptionMs": 322
+          },
+          {
+            "admissionMs": 645,
+            "admissionPeakKiB": 195796,
+            "adoptionMs": 300
+          },
+          {
+            "admissionMs": 545,
+            "admissionPeakKiB": 195528,
+            "adoptionMs": 186
+          }
+        ],
+        "current": [
+          {
+            "admissionMs": 102,
+            "admissionPeakKiB": 73020,
+            "adoptionMs": 127
+          },
+          {
+            "admissionMs": 104,
+            "admissionPeakKiB": 73268,
+            "adoptionMs": 137
+          },
+          {
+            "admissionMs": 122,
+            "admissionPeakKiB": 72876,
+            "adoptionMs": 145
+          }
+        ]
+      },
+      "medians": {
+        "prior": {
+          "admissionMs": 645,
+          "admissionPeakKiB": 195604,
+          "adoptionMs": 300
+        },
+        "current": {
+          "admissionMs": 104,
+          "admissionPeakKiB": 73020,
+          "adoptionMs": 137
+        }
+      }
+    },
+    {
+      "chain": "QBX-devnet-v7",
+      "prior": "6d7e8eb6186657c4fdb85e9e2ca02d2e76ad0b9a",
+      "node": "v24.24.0",
+      "senders": 1,
+      "payments": 256,
+      "blocks": 8,
+      "matchingOutcomes": 6,
+      "outcome": "c4d4e006ef658f20d9ca796161b71b7e99d571554b1b4aa0091f5613155be858",
+      "samples": {
+        "prior": [
+          {
+            "admissionMs": 738,
+            "admissionPeakKiB": 183608,
+            "adoptionMs": 367
+          },
+          {
+            "admissionMs": 554,
+            "admissionPeakKiB": 183968,
+            "adoptionMs": 392
+          },
+          {
+            "admissionMs": 388,
+            "admissionPeakKiB": 183644,
+            "adoptionMs": 358
+          }
+        ],
+        "current": [
+          {
+            "admissionMs": 124,
+            "admissionPeakKiB": 78036,
+            "adoptionMs": 223
+          },
+          {
+            "admissionMs": 133,
+            "admissionPeakKiB": 77888,
+            "adoptionMs": 308
+          },
+          {
+            "admissionMs": 126,
+            "admissionPeakKiB": 77752,
+            "adoptionMs": 186
+          }
+        ]
+      },
+      "medians": {
+        "prior": {
+          "admissionMs": 554,
+          "admissionPeakKiB": 183644,
+          "adoptionMs": 367
+        },
+        "current": {
+          "admissionMs": 126,
+          "admissionPeakKiB": 77888,
+          "adoptionMs": 223
+        }
+      }
+    }
+  ]
+}

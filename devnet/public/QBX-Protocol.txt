@@ -1,0 +1,41 @@
+﻿Quantum Bitcoin • QBX 0.5.0
+Private experimental protocol | QBX-testnet-v5
+
+Scope
+This is an independent proof-of-work experiment. It does not share state, addresses, consensus or funds with Bitcoin. V3 used another identifier and key encoding. V5 starts at an empty anchor with height, supply, work and time zero, and 128 zero hex characters as the previous hash. No genesis reward or reserved allocation exists.
+
+Encoding
+All protocol numbers are non-negative safe integers up to 2^53 - 1. One QBX is 100000000 units. Digests, keys and signatures use lower-case hexadecimal. Canonical arrays are UTF-8 encoded compact JSON with no whitespace. The network string N is QBX-testnet-v5. Protocol tags in quotes are literal ASCII strings. Keys in the JSON record itself can occur in any order. Additional fields are rejected.
+
+Wallet and transaction
+The address is SHA3-256 of exactly 2592 raw ML-DSA-87 public key bytes. A signature is 4627 bytes using pure ML-DSA-87 with an empty context. A payment contains exactly chain, pub, to, amount, nonce, sig. A fresh address starts with nonce 0. The destination must be a different address. The transfer amount must be positive and no greater than the sender's previous balance. Each confirmed spend increases the nonce by one.
+
+The optional qbx5:raw:check display format uses the first 8 hexadecimal digits of SHA3-256([N,"address-check",raw]). Only the 64 lowercase hex characters of raw enter a transaction. The checksum helps catch typing mistakes. It cannot identify the recipient. Raw input has no network information. Wallet requests and existing ledger records retain their original format.
+
+Signed message = [N,"transfer",pub,to,amount,nonce]
+Transaction ID = SHA3-256([N,"tx",pub,to,amount,nonce,sig])
+
+Block and clock
+Each block contains chain, height, prev, time, bits, miner, tx, nonce. The first block has height 1. The tx field contains one signed transfer or null. T is the transaction ID string or null. Time is Unix seconds, strictly greater than the prior timestamp and at most 120 seconds ahead of the verifier. Both chain fields must equal N.
+
+Block ID = SHA3-512([N,"header",height,prev,time,bits,miner,T,nonce])
+
+The digest must begin with at least bits zero bits. The initial setting is 12. Each accepted block adds 2^bits units of expected work. At heights divisible by 16, compare the last and first timestamps of that 16-block group. The nominal span is 15 times 600 seconds. Below 4500 seconds increment the next difficulty by one bit. Above 18000 seconds decrement it by one bit. Otherwise leave it unchanged. Clamp to [10,16]. This low-cost test rule does not enforce ten-minute intervals or secure public mining.
+
+Issuance
+Apply a transfer before the subsidy. Fees are zero. Credit the miner with floor(5000000000 / 2^floor((height - 1)/210000)) base units. Rewards eventually reach zero. The upper bound is 21000000 QBX. Actual scheduled issuance is slightly lower due to integer rounding. In the browser and CLI send flows the sender also mines the block, so the subsidy is credited separately.
+
+Validation and trust
+The hosted site uses a single append-only validator. A unique height and atomic database batch serialize simultaneous submissions. It does not automatically re-organize or poll outside nodes. The independent Python client replays full chains and selects strictly greater valid cumulative work among configured peers. Ties keep local state. A chain export lets either implementation independently reproduce the tip, work, signatures, supply and balances. Verification proves internal consistency, not network-wide agreement. Both implementations limit file exchange to 16 MiB.
+
+Browser vault
+A fresh 32-byte seed is encrypted with AES-256-GCM using a random 12-byte IV and a key derived from an NFC password with PBKDF2-HMAC-SHA256, 600000 iterations, and a random 16-byte salt. The format, network and address are bound as authenticated data. The browser only needs the password to create, restore or sign. Back up the encrypted JSON separately from its password. Browser software and the delivery origin are trusted. A compromised device or modified page can disclose keys. There is no recovery authority. The separate CLI uses encrypted PKCS#8 files.
+
+Release gates
+Private test only. Before a public testnet, specify compatible independent network discovery, resource accounting, durable fast sync, fork recovery, longer-running reliability checks and peer operations. Public deployment requires separate review and explicit scope. A production launch additionally needs a reviewed threat model, independent cryptographic and protocol review, reviewed monetary policy, reproducible signed distributions and operational governance. No public launch date, market, return or production security claim is made.
+
+Specifications
+NIST FIPS 204 https://csrc.nist.gov/pubs/fips/204/final
+NIST FIPS 202 https://csrc.nist.gov/pubs/fips/202/final
+Browser implementation https://github.com/paulmillr/noble-post-quantum
+Independent signature verification https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-DSA/

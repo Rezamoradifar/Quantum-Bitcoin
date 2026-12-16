@@ -1,0 +1,92 @@
+﻿QBX  /  RAPID AND RECEIPT CHECKS  /  快速模式与回执测试
+15 December 2026  ·  2026 年 12 月 15 日
+
+Private development networks on one Linux host
+Core 0.6 and 0.7 used separate ledgers and disposable keys. Web 0.5
+kept its own ledger. No public traffic or funds were involved.
+
+01   Did every node report the same payment?
+Five local nodes split into competing branches. The observer reported
+a majority, then a conflict, then unanimity after the chain switched,
+then a majority with one node offline. The displaced receipt disappeared.
+Both extracted kits passed on standard, capacity and rapid. Two concurrent
+lookups shared 15 API reads per run. Agreement is a snapshot. It cannot
+establish finality or replace independent validation.
+
+02   Can a full block propagate at the 30-second target?
+Three hybrid peers per kit, four senders and three rotating producers.
+Each run scheduled three 64-payment blocks at 30, 60 and 90 seconds.
+All peers agreed on balances, fees and nonces. No payments remained queued.
+
+Core    Payments    Window    Time from block command to matching tips
+0.6     192         90 s      286 / 247 / 236 ms
+0.7     192         90 s      270 / 361 / 237 ms
+
+The observed rate was 2.13 payments per second during each short, paced
+window. This measures neither maximum throughput nor public network speed.
+Rapid changes the calendar time between reward halvings. It requires fresh
+wallets and a separate genesis. Standard keeps its 600-second target.
+
+03   Can peers recover?
+Each Rapid run connected 16 peers over 120 links. Eight senders completed
+64 payments with four peers offline. The four restarted together. All tips
+matched in 283 ms on 0.6 and 231 ms on 0.7. All links recovered in 788 ms
+and 975 ms respectively. The two rounds of 16 signed reports per kit matched.
+
+In separate five-peer trials with 1.6 s relay delay and two interruptions,
+0.6 confirmed 256 payments and 0.7 confirmed 256 calls plus deployment.
+The node error counters stayed at zero. In separate standard tests the 0.6
+verifier replayed 2,048 transfers and re-opened the ledger. Another run
+reached height 1,032. A 0.7 contract branch resumed over 102 pages.
+
+04   How did the web read path behave?
+Eight clients made 4,096 loopback HTTP reads of a synthetic SQLite history
+in the same process. All eight observed the changed tip. There were no
+errors. The 95th percentile was 4.04 ms in this sample. Actual hosting,
+internet latency, distinct devices and concurrent users remain unmeasured.
+
+05   What still needs independent evidence?
+The extracted releases passed 69 tests on 0.6 and 47 on 0.7. The signing
+rehearsal used temporary ML-DSA-87 keys. No production signature, independent
+audit, independent operators or public launch approval is implied.
+See RAPID.md, OBSERVATIONS.md and API.md inside each kit.
+
+单台 Linux 主机上的私有开发网络
+核心版 0.6 和 0.7 分别使用独立账本与临时密钥。网页版 0.5 保留独立账本。
+测试不涉及公网交易或真实资金。
+
+01   节点对同一笔交易的记录是否一致？
+五个本机节点形成竞争分支。观察结果依次为多数一致、冲突、切换分支后全体一致、
+一个节点离线后多数一致。旧分支的回执消失。两个解压包均通过标准、容量和快速
+三种模式的测试。每次测试的两个并发查询共用 15 次接口读取。结果只反映当前状态，
+不能证明交易最终确认，也不能代替独立验证。
+
+02   满块能否按 30 秒的目标间隔传播？
+每个软件包使用三个混合通信节点、四个发送方，三个节点轮流出块。按计划在第 30、
+60、90 秒各生成一个含 64 笔转账的区块。每次共确认 192 笔，余额、手续费和交易
+序号一致，待处理队列为空。上表列出了从发出出块命令到三个节点链头一致的耗时。
+短期定时测试窗口内每秒约 2.13 笔。这不能代表最大吞吐量或公网速度。快速模式会
+缩短奖励减半的实际时间，必须使用新钱包和独立创世区块。标准模式仍以 600 秒为目标。
+
+03   节点能否恢复？
+两个版本的快速测试均建立 16 个节点和 120 条连接。四个节点离线期间，八个发送方
+完成 64 笔转账。四个节点同时重启后，0.6 和 0.7 版分别在 283 和 231 毫秒内达成
+链头一致，分别在 788 和 975 毫秒内恢复全部连接。每版两轮、每轮 16 份签名报告
+均通过核对。五节点独立测试加入 1.6 秒中继延迟和两次中断，0.6 版确认 256 笔
+转账，0.7 版确认 256 次调用与一次部署，错误计数均为零。另在标准模式下，0.6 版
+独立重放 2,048 笔转账并重新打开账本，另一轮达到高度 1,032。0.7 版合约分支
+通过 102 页恢复同步。
+
+04   网页读取测试
+八个客户端在同一进程内通过本机 HTTP 读取模拟 SQLite 历史 4,096 次，全部发现
+链头更新，未出现错误。本次第 95 百分位耗时为 4.04 毫秒。实际托管环境、互联网
+延迟、多台设备与大规模并发用户仍待测试。
+
+05   尚需独立验证的事项
+解压后 0.6 版通过 69 项测试，0.7 版通过 47 项。签名演练仅使用临时 ML-DSA-87
+密钥。正式签名、独立审计、独立运营节点和公网发布审批仍待完成。使用指南见包内的
+RAPID.md、OBSERVATIONS.md 和 API.md。
+
+SHA-256  /  压缩包摘要
+5be2ab8ad9127431afdd6c44f89344a2f798230c7b485d57816ab3c7920813b0  QBX-Core-0.6.0.zip
+5836079561ce92aab5d443d8df18ee07034df7b7f6e4358b5d95b9e7f13dc9fb  QBX-Core-0.7.0.zip

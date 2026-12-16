@@ -1,0 +1,114 @@
+﻿QBX  /  CORE ENGINEERING REPORT  /  核心工程测试报告
+15 December 2026  ·  2026 年 12 月 15 日
+
+Private test networks only. All runs used temporary keys on one Linux
+host. Each test stopped and removed its temporary peers. The figures
+describe this run. They cannot establish production or Internet capacity.
+
+01   Velocity at a scheduled 10-second cadence
+Each extracted kit used three hybrid TLS peers, four independent senders
+and rotating block producers. Each run confirmed 576 payments over nine
+64-payment blocks in a 90-second measurement window. Setup, funding and
+the final audit are outside that window. The producer read the live clock.
+
+Version  Transfer rate   Time from block command to three matching tips
+0.6      6.40/s          216  189  295  263  160  318  266  228  528 ms
+0.7      6.40/s          204  135  344  281  177  242  250  156  521 ms
+
+All balances, fees and sequence numbers matched. There were no pending
+transactions at the end. Velocity allows a two-second clock lead.
+It has its own genesis and shortens the reward calendar. Use a fresh
+test directory. Standard still targets 600 seconds.
+
+02   Two different recovery trials
+On each Velocity network 16 peers formed 120 connections. Eight senders
+completed 64 transfers while four peers were offline. After simultaneous
+restart the tips matched in 288 ms on 0.6 and 492 ms on 0.7. All peer
+links recovered in 681 and 886 ms respectively.
+
+On each standard network the five peers took turns going offline for
+ten blocks. Each run reached height 84 after eight forced stops, with
+320 payments from four senders. Independent Python replay matched a
+checkpoint from a different peer. The slowest observed return took
+1,317 ms on 0.6 and 3,428 ms on 0.7. Peak per-process figures in these
+samples were 92,576 and 93,332 KiB.
+
+All eight combinations of Core version and profile passed separate
+conflicting-branch and delayed-relay exercises. The latter confirmed
+256 payments or 256 program calls per run with two interruptions and
+a 1.6-second relay delay. No peer errors were recorded in these runs.
+
+03   Upgrade, contracts and operations
+A 0.7 upgrade from the prior private release preserved seven confirmed
+actions and one pending action. All three upgraded nodes rebuilt the
+holdings index and ended with 11 confirmed actions and nothing pending.
+Tests covered token and NFT ownership, offers, contract balances, branch
+changes and 73 NFTs across multiple pages. VM1 simulations used the same
+interpreter as local execution. No new VM instructions were introduced.
+
+The combined ZIP checked resources, set up three temporary identities,
+reused the same identities and checked the four local processes. The
+separate 0.5 wallet stayed at zero during a 48-payment Core 0.6 run.
+
+04   Web read tests
+Eight local HTTP clients issued 4,096 reads of an in-memory SQLite fixture.
+All eight observed a changed tip. The 95th percentile was 3.54 ms.
+A separate one-million-request test invoked the handler in process.
+83,335 replies contained full data and 916,665 were unchanged.
+Both reported zero errors. These requests do not represent a million users.
+
+05   Scope and release status
+The extracted 0.6 and 0.7 kits passed 73 and 62 tests respectively.
+Independent replay of 2,048 transfers passed. A separate 0.6 history run
+reached height 1,032. The 0.7 branch resumed synchronization over 102 pages.
+The signing checks used disposable keys. Independent audit, operator
+diversity, sustained external load, device validation and production
+key custody remain open. No mainnet or real assets are involved.
+
+私有测试网络。所有测试在单台 Linux 主机上使用临时密钥。每次测试后均停止并
+清理临时节点。数据仅代表本次测试，不能证明生产环境或互联网容量。
+
+01   极速模式的 10 秒定时测试
+每个解压包使用三个混合 TLS 节点、四个独立发送方，节点轮流出块。每次在 90 秒
+测量窗口内确认九个满块，每块 64 笔，共 576 笔，速率为每秒 6.40 笔。准备、
+测试账户初始余额和最终审计不计入测量窗口。出块使用真实时钟。上表列出从执行
+出块命令到三个节点链头一致的耗时。各节点余额、手续费和交易序号一致，最终没有
+待处理交易。极速模式允许时钟最多超前两秒，使用独立创世区块，奖励减半的实际
+时间缩短。请使用新测试目录。标准模式仍以 600 秒为目标。
+
+02   两类恢复测试
+两个版本的极速模式均使用 16 个节点和 120 条连接。四个节点离线期间，八个
+发送方完成 64 笔转账。四个节点同时重启后，0.6 和 0.7 版分别在 288 和 492
+毫秒后达到链头一致，分别在 681 和 886 毫秒后恢复全部连接。
+
+标准模式下，五个节点轮流离线，每次错过十个区块。每版经历八次强制停止后达到
+高度 84，四个发送方共完成 320 笔转账。Python 独立重放与另一节点的检查点一致。
+两个版本最长恢复时间分别为 1,317 和 3,428 毫秒，单个进程的采样内存峰值分别
+为 92,576 和 93,332 KiB。
+
+两个版本与四种模式的八个组合均通过分支冲突及中继延迟测试。在 1.6 秒中继延迟和
+两次中断条件下，每次确认 256 笔转账或 256 次程序调用，未记录节点错误。
+
+03   升级、合约与运维
+从上个私有版本升级 0.7 时，保留七笔已确认操作和一笔待处理操作。三个节点均重建
+资产索引，最终确认 11 笔操作，待处理数为零。测试覆盖代币与数字藏品所有权、挂单、
+合约余额、分支切换和 73 件藏品的分页。VM1 模拟与本机执行使用同一解释器，未添加
+新的虚拟机指令。整合包通过资源检查，创建并复用三个临时节点身份，核对四个本机
+进程。核心版 0.6 完成 48 笔转账期间，独立的 0.5 版钱包余额保持为零。
+
+04   网页读取测试
+八个本机 HTTP 客户端对内存 SQLite 模拟数据发出 4,096 次读取，全部观察到链头
+变化，第 95 百分位为 3.54 毫秒。另一轮直接在进程内调用处理器一百万次，完整
+响应 83,335 次，数据未变的响应 916,665 次。两次测试均无错误，不能据此推断
+可支持一百万名用户。
+
+05   测试范围和发布状态
+解压后的核心版 0.6 和 0.7 分别通过 73 项和 62 项测试。2,048 笔转账的独立重放
+成功。另一轮 0.6 版历史同步达到高度 1,032，0.7 版分支经过 102 页恢复同步。
+签名检查使用临时密钥。独立审计、运营者多样性、持续外部负载、真机验证和正式
+密钥保管仍待完成。本次测试不涉及主网或真实资产。
+
+SHA-256  /  压缩包摘要
+d449317478a3e40b05a6cb32657c6ec1c579ea6af7e4c61f3af2c908428e39eb  QBX-Core-0.6.0.zip
+6b94c9a04add46f9291dd2c777087197b8ebfd6effff72b31704f0eb07b25e82  QBX-Core-0.7.0.zip
+5977e2418a8d315a719badf18efc11d18e322e8f1422068a64d89a893086ede1  QBX-Server.zip
