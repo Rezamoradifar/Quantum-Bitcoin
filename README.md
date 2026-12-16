@@ -40,7 +40,7 @@ To check the packaged Core 0.7.0 separately, run `sha256sum -c QBX-Core-0.7.0.sh
 | Follow a block through the network | [Peers](devnet/lab/peer.mjs) · [Ledger](devnet/lab/ledger.mjs) · [Independent replay](devnet/lab/verify.py) |
 | Inspect the local explorer | [Dashboard](devnet/lab/dashboard.html) · [API schema](devnet/lab/openapi.json) · [Read example](devnet/lab/examples/read-core.mjs) |
 | Try a disposable wallet or a test contract | [Studio sandbox](devnet/lab/CONTRACTS.md) · [VM1](devnet/lab/VM-EDITOR.md) · [Asset tools](devnet/lab/ASSET-KIT.md) |
-| Review the web and mobile clients | [Web interface](devnet/app/) · [Mobile client](devnet/node/MOBILE.md) |
+| Review the web and mobile clients | [Core 0.7 web client](devnet/web7/) · [Local Web 0.5](devnet/app/) · [Mobile client](devnet/node/MOBILE.md) |
 | Reproduce measurements | [Test guide](devnet/scripts/lab/README.md) · [Lab results](devnet/review/) · [Core tests](devnet/lab/test/) |
 
 **Network boundaries.** Core 0.7, Core 0.6 and Web 0.5 use different ledgers. Keep wallets and data directories separate. Loopback results do not establish resilience across independent hosts. No public mainnet is available.
