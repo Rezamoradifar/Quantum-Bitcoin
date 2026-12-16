@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
 <meta name="referrer" content="no-referrer">
 <title>QBX · Private testnet explorer</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDcyIDcyIj48cmVjdCB4PSItNCIgeT0iLTQiIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgcng9IjEyIiBmaWxsPSIjMDkwOTA5Ii8+PHBhdGggZD0iTTIwIDNINDJMNTggMTlWNDFMNTIgNDdMNDUgNDBMNDggMzdWMjNMMzggMTNIMjRMMTMgMjRWMzhMMjQgNDlIMzRMNDQgNTlIMjBMMyA0MlYyMFogTTI1IDI5SDM4TDYzIDU0SDUwWiIgZmlsbD0iI2ZmNzAyZSIvPjwvc3ZnPgo=">
@@ -676,7 +676,7 @@ dialog .spread{padding:12px 16px 12px 24px;border-bottom:1px solid var(--line)}
 
   function translate() {
     document.documentElement.lang = chinese ? 'zh-CN' : 'en';
-    document.title = t('title');
+    if (!document.querySelector('link[rel=canonical]')) document.title = t('title');
     $('paper').href = 'https://qbxchain.org/whitepaper' + (chinese ? '-zh' : '');
     $('pdf').href = 'https://qbxchain.org/QBX-Whitepaper' + (chinese ? '-ZH' : '') + '.pdf';
     fields.forEach(el => txt(el,t(el.dataset.i)));
@@ -739,7 +739,12 @@ dialog .spread{padding:12px 16px 12px 24px;border-bottom:1px solid var(--line)}
     poll();
     timer = setInterval(poll,6000);
   }
-  $('language').addEventListener('click',() => {chinese = !chinese; translate()});
+  $('language').addEventListener('click', () => {
+    const target = new URL(location.href);
+    if (chinese) target.searchParams.delete('lang');
+    else target.searchParams.set('lang', 'zh-CN');
+    location.assign(target.href);
+  });
   $('tip').addEventListener('click',() => openDetails(data.blocks[0]));
   $('tipHash').addEventListener('click',() => openDetails(data.blocks[0]));
   $('filter').addEventListener('input',() => {page = 0; renderRows(true)});

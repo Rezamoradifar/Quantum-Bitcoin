@@ -59,7 +59,7 @@ const adminLink = (k, s = "") =>
   "https://" + hosts[k] + "/owner/" + (zh ? "?lang=zh-CN" : "") + s;
 const zh = new URLSearchParams(location.search).get("lang") === "zh-CN";
 const t = (a, b) => (zh ? b : a);
-document.documentElement.lang = zh ? "zh-CN" : "en";
+if (typeof document !== "undefined") document.documentElement.lang = zh ? "zh-CN" : "en";
 const link = (k, s = "") =>
   "https://" + hosts[k] + "/" + (zh ? "?lang=zh-CN" : "") + s;
 const paper = zh ? "/whitepaper-zh" : "/whitepaper";
@@ -475,8 +475,8 @@ function Home({ d }) {
           <Seal />
           <p>
             {t(
-              "Track blocks and balances on Core 0.7. Only the operator can send test QBX or mine blocks.",
-              "在核心 0.7 上查看区块和余额。仅管理员可发送测试币或挖矿。",
+              "Explore the QBX testnet, a private blockchain using ML-DSA-87 signatures. Track blocks and balances on Core 0.7.",
+              "查看采用 ML-DSA-87 签名的 QBX 私有测试网。在核心 0.7 上查询区块和余额。",
             )}
           </p>
           <div className="buttons">
@@ -510,6 +510,7 @@ function Home({ d }) {
           <small>QBX · Core 0.7</small>
           <h1>{t("Network", "网络")}</h1>
           <p>{chain} · ML-DSA-87 · SHA3-512</p>
+          <p>{t("Compare the three Core nodes, the common tip and the separate 72-hour endurance trial.", "查看三个核心节点的链头一致性与独立的 72 小时耐久测试。")}</p>
         </div>
       )}
       <Stats d={d} />
@@ -521,6 +522,11 @@ function Home({ d }) {
       </div>
       <Note error={feed.error} />
       <NetworkView d={d} snap={feed.data} full={page === "network"} />
+      {page === "home" && <section className="panel stack aboutQbx">
+        <h2>{t("About the QBX testnet", "关于 QBX 测试网")}</h2>
+        <p>{t("Quantum Bitcoin (QBX) is an experimental ledger independent of Bitcoin. Three nodes on one host verify payments, native assets and small VM1 contracts. Visitors can inspect blocks and addresses. Only the operator can send test payments or mine a block.", "量子比特币（QBX）是独立于比特币的实验性账本。同一主机上的三个节点验证付款、原生资产与小型 VM1 合约。访客可查看区块与地址，仅管理员可发送测试付款或出块。")}</p>
+        <div className="row"><a href={paper + "#security"}>{t("Security model", "安全模型")}</a><a href={paper + "#ai"}>{t("AI risks", "人工智能风险")}</a><a href={paper + "#unit"}>{t("Qit converter", "Qit 换算")}</a></div>
+      </section>}
       <section className="panel promo between">
         <div>
           <small>QBX Studio · Core 0.7</small>
@@ -618,10 +624,9 @@ function Watch({ d }) {
             : t("Wallet explorer", "钱包查询")
         }
       >
-        {t(
-          "View Core 0.7 activity. Only the operator can send test QBX or mine a block.",
-          "查看核心 0.7 活动。仅管理员可发送测试币或挖矿。",
-        )}
+        {page === "mine"
+          ? t("Follow the SHA3-512 proof of work difficulty and next block reward. Only the operator can mine test blocks.", "查看 SHA3-512 工作量证明难度与下一区块奖励。仅管理员可在此生成测试区块。")
+          : t("Look up a qbx7 address to see confirmed balances in QBX and Qit. Only the operator can submit payments.", "输入 qbx7 地址查询以 QBX 和 Qit 计量的已确认余额。仅管理员可提交付款。")}
       </PageIntro>
       <Stats d={d} />
       <div className="cols">
@@ -638,7 +643,7 @@ function Watch({ d }) {
           </a>
         </section>
       </div>
-      <a className="ownerLink" href={adminLink(page)}>
+      <a className="ownerLink" rel="nofollow" href={adminLink(page)}>
         <LockKeyhole />
         {t("Operator sign in", "管理员登录")}
       </a>
@@ -1275,10 +1280,11 @@ function Docs() {
     </>
   );
 }
-function App() {
+export function App() {
   const [info, reload] = useLoad(() => api("summary"), page, 6200);
   const d = info.data;
   useEffect(() => {
+    if (document.querySelector('link[rel="canonical"]')) return;
     document.title =
       page === "home"
         ? "QBX · Quantum Bitcoin"
@@ -1334,4 +1340,4 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+if (typeof document !== "undefined") createRoot(document.getElementById("root")).render(<App />);

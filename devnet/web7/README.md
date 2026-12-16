@@ -25,7 +25,23 @@ node --test web7/wallet.test.mjs
 node web7/build.mjs
 ```
 
-The build writes the site to `devnet/dist/web7`. The client uses the hostname to select the page. Serve `portal.html` on the explorer and testnet hosts and `index.html` on the other hosts. The build does not install a server, create a login or connect local peers to the hosted network.
+The build writes the site to `devnet/dist/web7`. It does not install a server, create a login or connect local peers to the hosted network.
+
+## Public pages and search
+
+The build renders public content before JavaScript runs. Browser code loads current block data and enables interactive controls. Use the seven host names in `web7/search/metadata.py` as an explicit allowlist. Reject other hosts. Choose the file for each request from the following table.
+
+| Public path | Build output |
+| --- | --- |
+| `/` | `<host>-en.html` |
+| `/?lang=zh-CN` | `<host>-zh.html` |
+| `/robots.txt` | `<host>-robots.txt` |
+| `/sitemap.xml` | `<host>-sitemap.xml` |
+| `/qbx-preview.jpg` | `qbx-preview.jpg` |
+
+Use the Playwright setup below to run `python3 web7/search/preview.py dist/web7` from `devnet`. After generating the PDFs, run `python3 web7/search/check.py dist/web7` to validate all 18 public URLs. Each sitemap lists pages on its own host. The primary site also lists both whitepaper pages and PDFs.
+
+Serve the generic `index.html` only behind the operator login for the wallet and mining hosts. Keep the operator and API paths out of sitemaps and enforce authorization on the server. Keep search verification files separate from the public source tree.
 
 ## Whitepaper editions
 

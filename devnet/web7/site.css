@@ -782,3 +782,5 @@ footer .wrap{flex-wrap:wrap}
 @media(min-width:981px) and (max-width:1170px){header nav{gap:12px}header>.wrap{gap:14px}.controls{gap:10px}}
 @media(max-width:760px){.hero .paperLinks{justify-content:center;margin-top:12px}.heroLinks{margin-top:10px}.unitLine{font-size:13px;gap:9px}.paperLinks{font-size:14px}}
 @media(max-width:370px){.paperLinks{font-size:13px;gap:9px}.paperLinks a:last-child{padding-inline:7px}}
+
+.aboutQbx{margin-top:20px}.aboutQbx .row{flex-wrap:wrap;font-size:14px}

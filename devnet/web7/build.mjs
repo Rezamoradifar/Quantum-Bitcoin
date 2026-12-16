@@ -77,3 +77,4 @@ writeFileSync(
 );
 
 execFileSync("python3", [join(base, "web7/paper/paper.py"), dst]);
+execFileSync(process.execPath, [join(base, "web7/search/render.mjs"), dst]);
