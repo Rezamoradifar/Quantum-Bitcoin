@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { build } from "esbuild";
 import { resolve, join } from "node:path";
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
@@ -60,7 +61,7 @@ let notes = [
   "@fontsource-variable/manrope",
 ].map((name) => name + "\n" + str("node_modules/" + name + "/LICENSE"));
 notes.push(str("app/type/DM-Mono-OFL.txt"));
-writeFileSync(join(dst, "NOTICE.txt"), notes.join("\n\n"));
+writeFileSync(join(dst, "NOTICE.txt"), notes.join("\n\n").replace(/ \(https:\/\/(?:www\.)?github\.com\/googlefonts\/[\w-]+\)/g, ""));
 const integrity = (f) =>
   "sha384-" +
   createHash("sha384")
@@ -74,3 +75,5 @@ writeFileSync(
     integrity("site.js") +
     '" defer></script></body></html>',
 );
+
+execFileSync("python3", [join(base, "web7/paper/paper.py"), dst]);

@@ -1,0 +1,35 @@
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:DM;src:url(dm-mono.woff2);font-display:swap}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:82px}
+body{margin:0;color:#171c1b;background:#101311;font:500 17px/1.53 Manrope,"Noto Sans CJK SC",sans-serif}
+a{color:#00634f;text-decoration:none;font-weight:750}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ec7633;outline-offset:3px}
+nav,.live,header,footer,.covergrid,.refs div,.calculator{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{position:sticky;z-index:3;top:0;background:#0a0c0b;padding:12px max(16px,calc((100vw - 830px) / 2));border-bottom:1px solid #353936}
+nav a,.cover a{color:white}nav a{font-size:15px}#switch{margin-left:auto}.download{background:#ff803f;padding:9px 16px;border-radius:6px;color:#0b0b0b}
+.brand{font-weight:800;letter-spacing:-.055em;font-size:23px;display:inline-flex;align-items:center;gap:7px}.brand img{width:29px;height:29px}
+.book{width:min(830px,100%);margin:0 auto 60px}article,details,.live{background:#fbfbf8;margin:18px 0;padding:40px 58px}
+.live,details{padding:22px 28px}.live{background:#192922;color:white;gap:24px}.live div:first-child{flex:0 0 165px}.live small,.live a{color:#91f0c4}.live a{display:block;font-size:20px}.live p{font-size:13px;margin:6px 0 0;color:#cee0d4}.live code{color:white;font-size:13px}
+summary{font-weight:800;cursor:pointer}details div{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}details b{font:14px DM,monospace;color:#985023}
+header{padding-bottom:16px;border-bottom:1px solid #b6beba}header .brand{color:#151b18}small,footer,.legend{font:normal 13px/1.4 DM,"Noto Sans CJK SC",monospace;letter-spacing:.025em}small{text-transform:uppercase;letter-spacing:.07em;color:#46605b}header small{color:#894019;text-align:right}
+main{padding:28px 0 12px}h1,h2,h3,p{margin:0}h2{font-weight:800;letter-spacing:-.048em;line-height:1.13;font-size:43px}h3{font-size:20px;line-height:1.3;letter-spacing:-.016em;margin:19px 0 6px}p{margin:10px 0;overflow-wrap:anywhere}h3+p,aside p{margin:4px 0 0}.lead{font-size:19px;font-weight:650;line-height:1.48;margin:14px 0 22px;color:#38524e}aside{background:#e8f2ed;border-left:4px solid #1d7b62;padding:16px 21px;margin-top:20px;font-size:16px}.band{background:#12221d;color:#fff;padding:19px 22px;margin:16px 0}.band small{color:#97eac6}.band div{font:25px DM,monospace;margin-top:6px}
+.field{background:#edf0ec;margin:12px 0;padding:12px 18px}.field small{color:#33524c}code{display:block;word-break:break-all;font:14px/1.45 DM,monospace;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:16px 0;text-align:left;line-height:1.42}th,td{padding:10px 11px;vertical-align:top}th{background:#1b2926;color:#fcfdfc;font-size:14px}td{border-bottom:1px solid #cdd3d0}td:first-child{font-weight:750}td:last-child{width:67%}#unit td:last-child{width:44%}#payment td:last-child{width:30%}#checkpoint td:last-child{width:54%}#checkpoint td:nth-child(2){white-space:nowrap}#roadmap td:last-child{width:70%}
+.refs div{padding:10px 0;border-bottom:1px solid #d5dad6;gap:14px;justify-content:flex-start}.refs small{width:140px;flex-shrink:0}.refs a{font-size:15px}
+.calculator{margin:26px 0 2px;background:#e8eee8;padding:18px;flex-wrap:wrap}.calculator label{font-weight:700;flex:1 1 190px}.calculator input{font:18px DM,monospace;width:100%;display:block;padding:12px;margin-top:5px;border:1px solid #8e9b90;border-radius:5px;color:#152420;background:white}.calculator span:empty{display:none}.calculator span{color:#953013;width:100%}
+footer{padding-top:14px;border-top:1px solid #b6beba;color:#506460;margin-top:18px}footer b{white-space:nowrap}
+.cover{background:#090c0b;color:#f6faf8}.cover header,.cover footer{border-color:#37403d}.cover small,.cover header small,.cover footer{color:#adc0b7}.cover main>small{color:#ff945a}.cover main{padding-top:40px}.cover h1{font-size:86px;font-weight:800;line-height:.98;letter-spacing:-.062em;margin:16px 0}.cover em{font-style:normal;color:#ff803f}.cover p{max-width:540px;font-size:21px;color:#cfdbd6}.print{display:block;width:100%;margin-top:32px}.legend{color:#adc0b7;margin-top:12px}.covergrid{margin-top:32px;justify-content:flex-start;gap:68px}.covergrid b{display:block;font-size:20px}
+:lang(zh-CN) h2{letter-spacing:0}:lang(zh-CN) main p{line-height:1.75}:lang(zh-CN) main h3{margin-top:24px}
+@media screen and (max-width:650px){
+ body{font-size:16px}article,details,.live{padding:22px 17px;margin:10px 0}nav{gap:12px;padding:10px 12px}nav a{font-size:13px}.brand{font-size:20px}.brand img{width:25px;height:25px}.download{padding:9px 11px}.cover h1{font-size:17vw}.cover p,.lead{font-size:17px}.covergrid{gap:18px}.covergrid b{font-size:15px}.cover main{padding-top:25px}h2{font-size:32px}h3{font-size:18px}small,.legend,footer{font-size:11px}footer span{display:none}.live{display:block}.live div:first-child{display:flex;justify-content:space-between;align-items:center}.live a{font-size:16px}.live code{font-size:12px;margin-top:8px}table{font-size:13px}th,td{padding:8px 4px;overflow-wrap:anywhere}th{font-size:12px}td:last-child,#checkpoint td:last-child,#unit td:last-child,#payment td:last-child,#roadmap td:last-child{width:auto}#checkpoint table{font-size:12px}#unit table,#payment table{font-size:clamp(11px,3.3vw,14px)}.band div{font-size:clamp(15px,4.7vw,21px)}.band{padding:14px}.field code{font-size:12px}.field,aside{padding:12px}.refs div{display:block}.refs a{display:block}.refs small{width:auto}details div{font-size:14px}
+}
+@page{size:A4;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;font-size:16.5px}nav,details,.live,.calculator{display:none!important}.book{width:auto;margin:0}
+ article{position:relative;width:210mm;height:296.8mm;margin:0;break-after:page;padding:12mm 15mm 11mm;display:flex;flex-direction:column}article:last-child{break-after:auto}
+ article>*{flex-shrink:0}main{padding:30px 0 16px}footer{margin-top:auto}a{color:#155b4c}.cover .print{width:95%}.cover main{padding-top:40px}.cover .covergrid{margin-top:31px}
+ :lang(zh-CN) main{font-size:18.5px}:lang(zh-CN) .lead{font-size:21px}:lang(zh-CN) main table{font-size:17px}:lang(zh-CN) aside{font-size:17px}
+}
+.cover header .brand{color:#fff}
+.cover p:lang(zh-CN){max-width:640px}
+@media print{#sources .refs div{padding:8px 0}#checkpoint .field{margin:10px 0;padding:10px 16px}#ai main,#quantum main{font-size:18px}#ai main:lang(zh-CN),#quantum main:lang(zh-CN){font-size:20px}#ai main h3,#quantum main h3{margin-top:28px}#ai aside,#quantum aside{font-size:17px}}

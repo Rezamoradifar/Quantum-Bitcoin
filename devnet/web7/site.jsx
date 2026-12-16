@@ -62,7 +62,17 @@ const t = (a, b) => (zh ? b : a);
 document.documentElement.lang = zh ? "zh-CN" : "en";
 const link = (k, s = "") =>
   "https://" + hosts[k] + "/" + (zh ? "?lang=zh-CN" : "") + s;
-const github = "https://github.com/Rezamoradifar/Quantum-Bitcoin";
+const paper = zh ? "/whitepaper-zh" : "/whitepaper";
+const pdf = zh ? "/QBX-Whitepaper-ZH.pdf" : "/QBX-Whitepaper.pdf";
+const paperLabel = t("Whitepaper", "白皮书");
+function PaperLinks() {
+  return (
+    <div className="paperLinks">
+      <a href={paper}><BookOpen />{paperLabel}</a>
+      <a href={pdf} download><Download />{t("Download PDF", "下载 PDF")}</a>
+    </div>
+  );
+}
 const names = {
   home: t("Home", "首页"),
   wallet: t("Wallet", "钱包"),
@@ -267,6 +277,7 @@ function Header({ live }) {
           </a>
           <nav className={opened ? "open" : ""}>
             {nav(["home", "explorer", "mine", "network", "docs"])}
+            <a href={paper}><BookOpen />{paperLabel}</a>
             <a href={link("testnet")}>
               {names.testnet} <ArrowUpRight />
             </a>
@@ -478,6 +489,7 @@ function Home({ d }) {
               {names.explorer}
             </a>
           </div>
+          <PaperLinks />
           <div className="heroLinks row">
             <a href={link("mine")}>
               <Pickaxe />
@@ -501,6 +513,12 @@ function Home({ d }) {
         </div>
       )}
       <Stats d={d} />
+      <div className="unitLine">
+        <a href={paper + "#unit"}>1 QBX = 100,000,000 Qit <ArrowUpRight /></a>
+        {d && <a href={link("explorer", "#block-" + d.height)}>
+          {t("Latest block", "最新区块")} #{num(d.height)} <ArrowUpRight />
+        </a>}
+      </div>
       <Note error={feed.error} />
       <NetworkView d={d} snap={feed.data} full={page === "network"} />
       <section className="panel promo between">
@@ -584,6 +602,7 @@ function Lookup() {
         <>
           <Address value={id} />
           <h3>{coins(data.data.balance)} QBX</h3>
+          <span className="mono">{num(data.data.balance)} Qit</span>
         </>
       )}
     </section>
@@ -911,7 +930,7 @@ function Pay({ v, account, onSent, enabled }) {
             ].map(([k, v]) => (
               <div key={k} className="between">
                 <span>{k}</span>
-                <b>{coins(v)} QBX</b>
+                <b>{coins(v)} QBX <small>({num(v)} Qit)</small></b>
               </div>
             ))}
           </div>
@@ -996,6 +1015,7 @@ function WalletPage({ d, reload }) {
             {t("Confirmed balance", "已确认余额")} · {coins(account?.balance)}{" "}
             QBX
           </div>
+          {account && <span className="mono">{num(account.balance)} Qit</span>}
           <Note error={result.error} />
           <div className="qr">
             <QRCodeSVG size={142} value={from} marginSize={3} />
@@ -1208,23 +1228,16 @@ function Docs() {
       <div className="cols">
         <div className="panel stack">
           <h2>{t("Network tools", "网络工具")}</h2>
+          <PaperLinks />
           {[
             [link("explorer"), t("Block explorer", "区块浏览器")],
             [link("wallet"), t("Address lookup", "地址查询")],
             [link("network"), t("Node status", "节点状态")],
-            [github, t("Source & setup", "源码和安装")],
-            [
-              github + "/blob/main/devnet/lab/NETWORK-RULES.md",
-              t("Network rules", "网络规则"),
-            ],
-            [
-              github + "/blob/main/devnet/lab/API.md",
-              t("Local API reference", "本机 API 文档"),
-            ],
-            [
-              github + "/blob/main/devnet/lab/CONTRACTS.md",
-              t("Contracts & VM1", "合约与 VM1"),
-            ],
+            [paper + "#unit", t("Qit converter", "Qit 换算")],
+            [paper + "#blocks", t("Network rules", "网络规则")],
+            [paper + "#contracts", t("Contracts & VM1", "合约与 VM1")],
+            [paper + "#security", t("Security model", "安全模型")],
+            [paper + "#ai", t("AI risks", "人工智能风险")],
           ].map(([url, label]) => (
             <a href={url} key={url} className="between item">
               {label}
@@ -1312,8 +1325,8 @@ function App() {
             QBX
           </a>
           <a href={link("docs")}>{names.docs}</a>
-          <a href={github}>
-            GitHub <ArrowUpRight />
+          <a href={paper}>
+            {paperLabel} <ArrowUpRight />
           </a>
           <a href={link("network")}>{names.network}</a>
         </div>

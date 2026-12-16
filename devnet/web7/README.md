@@ -16,7 +16,7 @@ A locally launched Lab has its own ledger. The browser does not import balances 
 
 ## Build and test
 
-Run the following from the repository root with Node.js 24 and npm. The wallet compatibility tests need native ML-DSA-87 support.
+Run the following from the repository root with Node.js 24, npm and Python 3.10+. The wallet compatibility tests need native ML-DSA-87 support.
 
 ```sh
 cd devnet
@@ -26,6 +26,14 @@ node web7/build.mjs
 ```
 
 The build writes the site to `devnet/dist/web7`. The client uses the hostname to select the page. Serve `portal.html` on the explorer and testnet hosts and `index.html` on the other hosts. The build does not install a server, create a login or connect local peers to the hosted network.
+
+## Whitepaper editions
+
+For PDF downloads, also install Playwright for Python, its Chromium build and Noto Sans CJK SC. Run `python3 web7/paper/render.py` from `devnet` after the site build. Optionally point the `CHROMIUM` environment variable at a compatible Chromium executable. Rendering reads local files only.
+
+Serve `/whitepaper` and `/whitepaper-zh` as HTML from the corresponding files with the `.html` extension. Expose `paper.css`, `paper.js`, both fonts and the favicon at the root. Serve `QBX-Whitepaper.pdf` and `QBX-Whitepaper-ZH.pdf` as PDF attachments. The explorer uses the primary domain for the paper.
+
+The fixed block 4 checkpoint belongs to edition 01. The on-screen tip is read separately from the same-origin snapshot. The converter displays whole Qit using integer arithmetic. It never submits a transaction.
 
 ## Integration
 

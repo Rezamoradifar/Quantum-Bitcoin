@@ -1,0 +1,60 @@
+{
+  "network": "QBX-devnet-v7",
+  "capturedAt": "2026-12-16T12:06:56.986Z",
+  "blocks": [
+    {
+      "height": 4,
+      "hash": "000b7ad8c24800260bb94724c7e868c5baabac46a19f2c0b7754d8f8352cad1fa6ce2dccb81c60f95642f8cb95795e0083913e2a89bba8c9dda3d6f163600094",
+      "timestamp": 1797388637000,
+      "transactions": [
+        {
+          "id": "ed4e40324d2c4a0b50e6f857772bd51897c16fff998c29b6c745b997edd3c39f",
+          "type": "transfer"
+        },
+        {
+          "id": "cf063c197f508b673983370831cd2d88269ffe6050565937a60a5b080644a5bf",
+          "type": "call"
+        }
+      ]
+    },
+    {
+      "height": 3,
+      "hash": "000bca6317f301a0027dd49b0d24f58d655403b0620dee21565c49d5376602e5e99a3056bd26951509b57c89508b84955447e87c0de4d92ea9dede9daa803dce",
+      "timestamp": 1797388636000,
+      "transactions": [
+        {
+          "id": "6964a89219225f87d185a0e7694283bb08628e9225105f45779f8f0ec0507598",
+          "type": "pay"
+        },
+        {
+          "id": "44b29e83b1283ec2fc8ff17db293cc85fb75ad6f4a7ab8c30d162bb95d4f04eb",
+          "type": "token"
+        },
+        {
+          "id": "265e0d9bfc6ebbcbb363cb8211197d6ebd360ea160694ebc32b7a744ed6a7cd1",
+          "type": "deploy"
+        }
+      ]
+    },
+    {
+      "height": 2,
+      "hash": "000b0896184e4ee26a76a2d5edcadc0e4c5efb46d9942e8acfeb6457c80c717701843672658bd7cc5a5a807fabfb2eba75c33c5ec241983f66d7d6a011e0d9d5",
+      "timestamp": 1797388635000,
+      "transactions": [
+        {
+          "id": "18423559750d49d8f74b39e91a6b750f1e1138769ce93ea09b53d0159b7b948c",
+          "type": "pay"
+        }
+      ]
+    },
+    {
+      "height": 1,
+      "hash": "000de93776d04f2284de42de7b0cbb3184ef04d4c13969bde9d521c9851eb899bc6051ebcbedad34a1de6619424f472fbf178eca8777d92f0a15174663efe7fc",
+      "timestamp": 1797388634000,
+      "transactions": []
+    }
+  ],
+  "issued": 20000000000,
+  "unit": 100000000,
+  "bits": 12
+}

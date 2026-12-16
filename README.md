@@ -7,13 +7,18 @@ QBX is an experimental blockchain you can run on a single Linux computer. Three 
 > [!IMPORTANT]
 > This is an unaudited development network. Test balances have no cash value. Use disposable keys, keep all ports local and never send real funds. QBX has its own ledger and is independent of Bitcoin.
 
+## QBX Whitepaper
+
+[Read in English](https://qbxchain.org/whitepaper) · [简体中文](https://qbxchain.org/whitepaper-zh) · [Latest block](https://explorer.qbxchain.org/)
+
+One QBX contains 100,000,000 Qit. The Qit is the existing integer base unit. This display name leaves the ledger, fees and signatures unchanged.
+
 ## Run three peers locally
 
-Use a regular Linux account with Git, Python 3.10+, Node.js 24 with SQLite and ML-DSA-87 support, OpenSSL 3.5+ and `sha256sum`. The lab runs without installing npm dependencies.
+From the repository root, use a regular Linux account with Python 3.10+, Node.js 24 with SQLite and ML-DSA-87 support, OpenSSL 3.5+ and `sha256sum`. The lab runs without installing npm dependencies.
 
 ```sh
-git clone https://github.com/Rezamoradifar/Quantum-Bitcoin.git
-cd Quantum-Bitcoin/devnet
+cd devnet
 python3 -B scripts/release-lab.py &&
 cd public &&
 sha256sum -c QBX-Lab.sha256 &&
@@ -45,7 +50,7 @@ To check the packaged Core 0.7.0 separately, run `sha256sum -c QBX-Core-0.7.0.sh
 
 **Network boundaries.** Core 0.7, Core 0.6 and Web 0.5 use different ledgers. Keep wallets and data directories separate. Loopback results do not establish resilience across independent hosts. No public mainnet is available.
 
-**Earlier versions.** The Python files at the repository root belong to [v0.3](LEGACY-v0.3.md), which stores unencrypted test keys. The [v0.4 consensus branch](https://github.com/Rezamoradifar/Quantum-Bitcoin/tree/v0.4-consensus) preserves an earlier prototype. Use [devnet/](devnet/) for current development.
+**Earlier versions.** The Python files at the repository root belong to [v0.3](LEGACY-v0.3.md), which stores unencrypted test keys. The v0.4 consensus branch preserves an earlier prototype. Use [devnet/](devnet/) for current development.
 
 ## 简体中文
 
