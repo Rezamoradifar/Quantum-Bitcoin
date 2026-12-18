@@ -15,6 +15,8 @@ QBX Chain studies how a post-quantum signature becomes part of a verifiable paym
 
 **Testnet disclosure · 18 December 2026.** QBX Chain has held no presale. No mainnet tokens have been allocated to the team. The [network rules](devnet/lab/NETWORK-RULES.md) describe the experimental ledger. Test balances have no monetary value.
 
+[Post-Quantum Blockchains watchlist request](https://github.com/Balance0014/post-quantum-blockchains/issues/111) · Project verification code `pqb-verify-111`
+
 ## QBX Whitepaper
 
 [Read in English](https://qbxchain.org/whitepaper) · [简体中文](https://qbxchain.org/whitepaper-zh) · [Latest block](https://explorer.qbxchain.org/)
