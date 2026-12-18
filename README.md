@@ -13,6 +13,8 @@ QBX is an experimental blockchain you can run on a single Linux computer. Three 
 
 QBX Chain studies how a post-quantum signature becomes part of a verifiable payment record. To follow one example, open the [testnet report](https://qbxchain.org/news/progress), find a transaction in the [block archive](https://explorer.qbxchain.org/records), and compare it with the [ledger rules](devnet/lab/NETWORK-RULES.md).
 
+**Testnet disclosure · 18 December 2026.** QBX Chain has held no presale. No mainnet tokens have been allocated to the team. The [network rules](devnet/lab/NETWORK-RULES.md) describe the experimental ledger. Test balances have no monetary value.
+
 ## QBX Whitepaper
 
 [Read in English](https://qbxchain.org/whitepaper) · [简体中文](https://qbxchain.org/whitepaper-zh) · [Latest block](https://explorer.qbxchain.org/)
