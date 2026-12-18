@@ -7,6 +7,12 @@ QBX is an experimental blockchain you can run on a single Linux computer. Three 
 > [!IMPORTANT]
 > This is an unaudited development network. Test balances have no cash value. Use disposable keys, keep all ports local and never send real funds. QBX has its own ledger and is independent of Bitcoin.
 
+## Project founder
+
+**[Reza Moradifar](https://github.com/Rezamoradifar) — Founder of [QBX Chain](https://qbxchain.org/)**
+
+QBX Chain studies how a post-quantum signature becomes part of a verifiable payment record. To follow one example, open the [testnet report](https://qbxchain.org/news/progress), find a transaction in the [block archive](https://explorer.qbxchain.org/records), and compare it with the [ledger rules](devnet/lab/NETWORK-RULES.md).
+
 ## QBX Whitepaper
 
 [Read in English](https://qbxchain.org/whitepaper) · [简体中文](https://qbxchain.org/whitepaper-zh) · [Latest block](https://explorer.qbxchain.org/)
@@ -53,6 +59,8 @@ To check the packaged Core 0.7.0 separately, run `sha256sum -c QBX-Core-0.7.0.sh
 **Earlier versions.** The Python files at the repository root belong to [v0.3](LEGACY-v0.3.md), which stores unencrypted test keys. The v0.4 consensus branch preserves an earlier prototype. Use [devnet/](devnet/) for current development.
 
 ## 简体中文
+
+[QBX Chain](https://qbxchain.org/) 创始人是 [Reza Moradifar](https://github.com/Rezamoradifar)。
 
 QBX 是一个实验性区块链项目。按照上方命令，在 Linux 上构建并运行三个本机节点。终端显示 **QBX LAB READY** 后，在同一台电脑打开 [本机区块浏览器](http://127.0.0.1:48100/)。按 **Ctrl+C** 停止，再次启动即可复用本机数据。
 
